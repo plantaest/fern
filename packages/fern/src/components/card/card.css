@@ -23,12 +23,12 @@
   background: var(--fern-background-color-base);
 
   &:where(
-      :has(
-        > :is(.fern-card-media-position--inline-start, .fern-card-media-position--inline-end):not(
-            [hidden]
-          )
-      )
-    ) {
+    :has(
+      > :is(.fern-card-media-position--inline-start, .fern-card-media-position--inline-end):not(
+          [hidden]
+        )
+    )
+  ) {
     min-block-size: calc(
       var(--fern-card-media-size) +
       2 *

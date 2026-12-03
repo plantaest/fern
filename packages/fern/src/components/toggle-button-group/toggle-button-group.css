@@ -45,11 +45,11 @@
     }
 
     &:where(
-        :enabled[aria-pressed="true"]:has(
-          + .fern-toggle-button-group-item:enabled[aria-pressed="true"]
-        ),
-        :disabled:has(+ .fern-toggle-button-group-item:disabled)
-      ) {
+      :enabled[aria-pressed="true"]:has(
+        + .fern-toggle-button-group-item:enabled[aria-pressed="true"]
+      ),
+      :disabled:has(+ .fern-toggle-button-group-item:disabled)
+    ) {
       --fern-toggle-button-group-divider-end: var(--fern-toggle-button-group-inverted-divider);
     }
   }

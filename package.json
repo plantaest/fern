@@ -21,9 +21,9 @@
     "@solidjs/compiler": "2.0.3",
     "@solidjs/babel-plugin": "2.0.3",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0",
-    "@biomejs/biome": "2.6.9",
-    "prettier": "3.10.1"
+    "vite": "^8.4.1",
+    "@biomejs/biome": "2.6.10",
+    "prettier": "3.10.2"
   },
   "pnpm": {
     "overrides": {

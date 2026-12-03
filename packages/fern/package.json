@@ -118,7 +118,7 @@
     "solid-js": "2.0.4"
   },
   "dependencies": {
-    "@kobalte/core": "2.0.0-alpha.5",
+    "@kobalte/core": "2.0.0",
     "@wikimedia/codex-icons": "2.8.0",
     "class-variance-authority": "0.7.1"
   },

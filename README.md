@@ -43,4 +43,4 @@ The private root workspace is named `fern`. The package `@taxonlabs/fern` is an 
 
 Fern is licensed under `GPL-2.0-or-later`. See [LICENSE](LICENSE).
 
-Fern uses Solid 2 and Kobalte alpha. See [package compatibility](packages/fern/README.md#compatibility-and-license) for the versions verified with strict peer resolution. Docs uses static rendering and hydration. The package's SSR and hydration support in other applications still needs verification.
+Fern uses Solid 2 and Kobalte 2. See [package compatibility](packages/fern/README.md#compatibility-and-license) for the versions verified with strict peer resolution. Docs uses static rendering and hydration. The package's SSR and hydration support in other applications still needs verification.
