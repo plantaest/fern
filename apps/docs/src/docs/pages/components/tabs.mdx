@@ -1,0 +1,122 @@
+---
+title: Tabs
+description: Switch between related sections of content.
+---
+
+import { Example } from '../../ui';
+import {
+  tabsBasicExample,
+  tabsDisabledExample,
+  tabsKeepMountedExample,
+  tabsLinksExample,
+  tabsOrientationExample,
+  tabsOverflowExample,
+  tabsSizesExample,
+  tabsVariantsExample,
+  tabsWithIconsExample,
+} from './tabs-examples';
+
+## Examples
+
+### Basic
+
+Give each trigger and its panel the same `value`. Set `defaultValue` to choose the panel shown initially.
+
+<Example demo={tabsBasicExample} />
+
+### Variants
+
+<Example demo={tabsVariantsExample} />
+
+### Sizes
+
+<Example demo={tabsSizesExample} />
+
+### With icons
+
+<Example demo={tabsWithIconsExample} />
+
+### Orientation
+
+Use `orientation="vertical"` to put the list beside the panel. Up and Down move between tabs.
+
+<Example demo={tabsOrientationExample} />
+
+### Overflow
+
+When a horizontal list runs out of space, use the chevrons to reveal more tabs. Keyboard focus brings the focused tab into view.
+
+<Example demo={tabsOverflowExample} />
+
+### Disabled
+
+Arrow keys skip disabled tabs. Set `disabled` on `Tabs` to disable the entire list.
+
+<Example demo={tabsDisabledExample} />
+
+### Keep mounted
+
+Type an edit summary, switch to Sources, then return to Draft. The input keeps its value because the Draft panel uses `keepMounted`.
+
+<Example demo={tabsKeepMountedExample} />
+
+### Links
+
+Set `as="a"` and `href` for a link trigger. Derive the selected tab from the URL so reloads and browser history restore the selection. Use `activationMode="manual"` to move focus with the arrow keys before following a link.
+
+<Example demo={tabsLinksExample} />
+
+## API Reference
+
+### Tabs
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="tabs" tabindex="0">
+
+| Prop             | Type                         | Default        | Description                                                                                                                |
+| ---------------- | ---------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `value`          | `string`                     | —              | Controls the selected tab.                                                                                                 |
+| `defaultValue`   | `string`                     | —              | Selects the initial tab. When both `value` and `defaultValue` are omitted, Tabs selects the first enabled tab after mount. |
+| `onChange`       | `(value: string) => void`    | —              | Receives the requested selection.                                                                                          |
+| `variant`        | `"underline" \| "segmented"` | `"underline"`  | Sets the visual style.                                                                                                     |
+| `size`           | `"sm" \| "default" \| "lg"`  | `"default"`    | Sets the trigger and icon sizes.                                                                                           |
+| `orientation`    | `"horizontal" \| "vertical"` | `"horizontal"` | Sets the layout and arrow keys.                                                                                            |
+| `activationMode` | `"automatic" \| "manual"`    | `"automatic"`  | Selects a tab on focus or waits for activation.                                                                            |
+| `disabled`       | `boolean`                    | `false`        | Disables all triggers.                                                                                                     |
+| `...props`       | Native `div` props           | —              | Forwards attributes and the ref to the root.                                                                               |
+
+</div>
+
+### TabsList
+
+Groups triggers and accepts native `div` props. Use `aria-label` or `aria-labelledby` to name the list.
+
+### TabsTrigger
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="tabstrigger" tabindex="0">
+
+| Prop       | Type                           | Default    | Description                                                                            |
+| ---------- | ------------------------------ | ---------- | -------------------------------------------------------------------------------------- |
+| `value`    | `string`                       | —          | Matches the associated panel.                                                          |
+| `as`       | Element tag or Solid component | `"button"` | Changes the element. Use an anchor or an anchor-rendering router component for a link. |
+| `disabled` | `boolean`                      | `false`    | Skips the tab during keyboard navigation and prevents activation.                      |
+| `...props` | Native props for `as`          | —          | Forwards applicable props such as `href` and `aria-label` to the trigger.              |
+
+</div>
+
+### TabsContent
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="tabscontent" tabindex="0">
+
+| Prop          | Type               | Default | Description                                              |
+| ------------- | ------------------ | ------- | -------------------------------------------------------- |
+| `value`       | `string`           | —       | Matches the associated trigger.                          |
+| `keepMounted` | `boolean`          | `false` | Keeps the panel in the DOM while hidden.                 |
+| `...props`    | Native `div` props | —       | Forwards applicable attributes and the ref to the panel. |
+
+</div>
+
+## Accessibility
+
+- Name the list for the content it groups. Give an icon-only trigger an `aria-label`.
+- When focus enters the tab list, it lands on the current tab. Use Left and Right in a horizontal list or Up and Down in a vertical list. Home and End move to the first and last enabled tabs.
+- Automatic activation suits panels that appear immediately. Use manual activation for content that takes time to load and for linked tabs. In manual mode, press Enter or Space to activate the focused tab.

@@ -87,6 +87,11 @@
       "solid": "./dist/source/components/spinner/spinner.jsx",
       "default": "./dist/spinner.js"
     },
+    "./tabs": {
+      "types": "./dist/source/components/tabs/tabs.d.ts",
+      "solid": "./dist/source/components/tabs/tabs.jsx",
+      "default": "./dist/tabs.js"
+    },
     "./toggle-button": {
       "types": "./dist/source/components/toggle-button/toggle-button.d.ts",
       "solid": "./dist/source/components/toggle-button/toggle-button.jsx",

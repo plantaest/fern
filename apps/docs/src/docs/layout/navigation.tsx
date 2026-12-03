@@ -18,7 +18,7 @@ export function DocsNavigation(props: { currentPath?: string; onSelect?: () => v
                   aria-[current=page]:text-content-progressive aria-[current=page]:font-medium
                 "
                 href={item.path}
-                aria-current={props.currentPath === item.path ? 'page' : undefined}
+                aria-current={props.currentPath === item.path ? 'page' : 'false'}
                 onClick={props.onSelect}
               >
                 {item.title}

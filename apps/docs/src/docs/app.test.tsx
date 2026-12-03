@@ -43,6 +43,30 @@ it('keeps navigation correct for a trailing slash', () => {
   expect(host.querySelectorAll('nav[aria-label="On this page"] a')).toHaveLength(4);
 });
 
+it('keeps Tabs navigation selected when linked tabs change the query', async () => {
+  const host = mount('/components/spinner');
+  const navigation = host.querySelector('nav[aria-label="Main navigation"]')!;
+  const tabsLink = navigation.querySelector<HTMLAnchorElement>('a[href="/components/tabs"]')!;
+
+  tabsLink.click();
+  await vi.waitFor(() => {
+    flush();
+    expect(document.title).toBe('Tabs · Fern Docs');
+    expect(tabsLink.getAttribute('aria-current')).toBe('page');
+  });
+
+  for (const view of ['article', 'history']) {
+    host.querySelector<HTMLAnchorElement>(`main a[href="?view=${view}#links"]`)!.click();
+
+    await vi.waitFor(() => {
+      flush();
+      expect(location.search).toBe(`?view=${view}`);
+      expect(tabsLink.getAttribute('aria-current')).toBe('page');
+      expect(document.title).toBe('Tabs · Fern Docs');
+    });
+  }
+});
+
 it('navigates through a polymorphic Button and focuses main', async () => {
   const host = mount('/components/button');
   host.querySelector<HTMLAnchorElement>('main a.fern-button')!.click();

@@ -99,6 +99,18 @@ export type { SpinnerProps, SpinnerSize } from './components/spinner/spinner.jsx
 export { Spinner } from './components/spinner/spinner.jsx';
 
 export type {
+  TabsActivationMode,
+  TabsContentProps,
+  TabsListProps,
+  TabsOrientation,
+  TabsProps,
+  TabsSize,
+  TabsTriggerProps,
+  TabsVariant,
+} from './components/tabs/tabs.jsx';
+export { Tabs, TabsContent, TabsList, TabsTrigger } from './components/tabs/tabs.jsx';
+
+export type {
   ToggleButtonProps,
   ToggleButtonVariant,
 } from './components/toggle-button/toggle-button.jsx';

@@ -18,6 +18,7 @@ import ProgressPage, { frontmatter as progressMetadata } from './pages/component
 import SeparatorPage, { frontmatter as separatorMetadata } from './pages/components/separator.mdx';
 import SkeletonPage, { frontmatter as skeletonMetadata } from './pages/components/skeleton.mdx';
 import SpinnerPage, { frontmatter as spinnerMetadata } from './pages/components/spinner.mdx';
+import TabsPage, { frontmatter as tabsMetadata } from './pages/components/tabs.mdx';
 import ToggleButtonPage, {
   frontmatter as toggleButtonMetadata,
 } from './pages/components/toggle-button.mdx';
@@ -189,6 +190,14 @@ export const pages = [
     description: spinnerMetadata.description,
     sections: ['Examples', 'API Reference', 'Accessibility'],
     component: SpinnerPage,
+  },
+  {
+    path: '/components/tabs',
+    group: 'Components',
+    title: tabsMetadata.title,
+    description: tabsMetadata.description,
+    sections: ['Examples', 'API Reference', 'Accessibility'],
+    component: TabsPage,
   },
   {
     path: '/components/toggle-button',

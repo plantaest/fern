@@ -73,6 +73,7 @@ render(() => <div class="fern"><Button {...props}>Save</Button></div>, document.
 import { render } from '@solidjs/web';
 import { Button } from '@taxonlabs/fern/button';
 import { Icon } from '@taxonlabs/fern/icon';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@taxonlabs/fern/tabs';
 import { ToggleButton } from '@taxonlabs/fern/toggle-button';
 import { cdxIconEdit } from '@wikimedia/codex-icons';
 import { createSignal, flush } from 'solid-js';
@@ -85,6 +86,14 @@ it('renders packed exports and updates a reactive prop', () => {
     <>
       <Button disabled={disabled()} aria-label="Edit"><Icon icon={cdxIconEdit} /></Button>
       <ToggleButton>Bookmark</ToggleButton>
+      <Tabs defaultValue="article">
+        <TabsList aria-label="Page sections">
+          <TabsTrigger value="article">Article</TabsTrigger>
+          <TabsTrigger value="talk">Talk</TabsTrigger>
+        </TabsList>
+        <TabsContent value="article">Read the article</TabsContent>
+        <TabsContent value="talk">Discuss the article</TabsContent>
+      </Tabs>
     </>
   ), host);
 
@@ -100,6 +109,11 @@ it('renders packed exports and updates a reactive prop', () => {
     toggle.click();
     flush();
     expect(toggle.getAttribute('aria-pressed')).toBe('true');
+
+    expect(host.querySelector('[role="tabpanel"]:not([hidden])')?.textContent).toBe('Read the article');
+    host.querySelector<HTMLButtonElement>('button[role="tab"]:last-child')?.click();
+    flush();
+    expect(host.querySelector('[role="tabpanel"]:not([hidden])')?.textContent).toBe('Discuss the article');
   } finally {
     dispose();
     host.remove();
@@ -145,6 +159,7 @@ it('renders packed exports and updates a reactive prop', () => {
 
   const css = await readFile(join(assets, stylesheet), 'utf8');
   assert.match(css, /\.fern-button\b/);
+  assert.match(css, /\.fern-tabs\b/);
   assert.doesNotMatch(css, /@(?:apply|theme|reference)\b|--spacing\(/);
 
   console.log('Package check passed: packed imports, types, reactivity, and standalone CSS.');
