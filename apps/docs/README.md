@@ -52,6 +52,8 @@ PORT=8000 pnpm --filter fern-docs start
 
 During the build, `prerender-crawler` follows the navigation links rendered from `navigation.ts` to write a static HTML file per route. The build also generates `404.html`. Solid hydrates the interactive controls in the browser.
 
+For demos that store state in the query string, prerender the default state and read the query after hydration. The sidebar identifies the current page by `pathname`. When changing these demos, check a direct URL with query parameters, reload, and Back/Forward.
+
 `serve` reads `PORT` and serves `apps/docs/dist/client`. Check direct URLs and reloads at `/components/button` and `/foundations/colors`, and confirm that an unknown URL returns HTTP 404. With JavaScript disabled, content and page links should still work. With JavaScript enabled, check the playgrounds, theme controls, and syntax highlighting.
 
 After changing the shared Docs layout, theme, or prerendering, open a page directly in the production build at a narrow viewport with JavaScript disabled. Check that the content is readable and the **Browse docs** links work. Then enable JavaScript, select Dark, and reload to check that the first paint uses the saved theme.

@@ -18,7 +18,7 @@ try {
   const tarball = (await readdir(temp)).find((name) => name.endsWith('.tgz'));
   assert.ok(tarball, 'Expected a packed Fern tarball');
 
-  const solid = '2.0.4';
+  const solid = '2.0.5';
   const files = {
     'package.json': JSON.stringify({
       name: 'fern-clean-consumer',
@@ -129,6 +129,8 @@ it('renders packed exports and updates a reactive prop', () => {
   run([
     'install',
     '--ignore-scripts',
+    '--cache-dir',
+    join(temp, 'pnpm-cache'),
     ...(process.argv.includes('--strict-peers') ? ['--strict-peer-dependencies'] : []),
   ]);
 

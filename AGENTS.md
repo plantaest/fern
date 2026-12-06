@@ -106,6 +106,8 @@ Test component-specific behavior in the component tests. The clean consumer chec
 
 For visual or interaction changes, check Light and Dark, narrow screens, and keyboard behavior. Give icon-only controls accessible names. Test reactive props and ensure ordinary buttons do not submit forms.
 
+For direction-dependent styles, test the built CSS in a `lang="en"` document with `dir="rtl"` on an ancestor. For components that adapt to their container, try a narrow container at a wide viewport and check the documented combinations of optional parts.
+
 When adding or changing animations, check that loading and other states remain recognizable with reduced motion enabled.
 
 When changing joined buttons, check both ends of the dividers and verify that buttons stay in place as states change.
