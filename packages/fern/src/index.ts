@@ -81,6 +81,25 @@ export type { MessageProps, MessageType, MessageVariant } from './components/mes
 export { Message } from './components/message/message.jsx';
 
 export type {
+  PaginationFirstProps,
+  PaginationLastProps,
+  PaginationLayout,
+  PaginationLinkProps,
+  PaginationNextProps,
+  PaginationPreviousProps,
+  PaginationProps,
+  PaginationSize,
+} from './components/pagination/pagination.jsx';
+export {
+  Pagination,
+  PaginationFirst,
+  PaginationItems,
+  PaginationLast,
+  PaginationNext,
+  PaginationPrevious,
+} from './components/pagination/pagination.jsx';
+
+export type {
   ProgressColor,
   ProgressLabelProps,
   ProgressProps,

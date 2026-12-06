@@ -23,6 +23,7 @@ const styles = (
       'src/components/card/card.css',
       'src/components/kbd/kbd.css',
       'src/components/message/message.css',
+      'src/components/pagination/pagination.css',
       'src/components/progress/progress.css',
       'src/components/separator/separator.css',
       'src/components/skeleton/skeleton.css',
@@ -148,9 +149,12 @@ test('used color pairs meet their contrast thresholds in both themes', () => {
   }
 });
 
-test('style references resolve to declared tokens and upstream colors, without hex literals or Preflight', () => {
+test('style references resolve to declared tokens and upstream colors, without hex literals or Preflight', async () => {
+  const pagination = await readFile('src/components/pagination/pagination.tsx', 'utf8');
   const declared = new Set(
-    [...`${css}\n${styles}`.matchAll(/--fern-([\w-]+):/g)].map(([, name]) => name),
+    [...`${css}\n${styles}\n${pagination}`.matchAll(/--fern-([\w-]+)['"]?:/g)].map(
+      ([, name]) => name,
+    ),
   );
 
   for (const [, token] of styles.matchAll(/var\(--fern-([\w-]+)/g)) {

@@ -1,0 +1,139 @@
+---
+title: Pagination
+description: Navigate between pages of results.
+---
+
+import { Example } from '../../ui';
+import {
+  paginationBasicExample,
+  paginationBoundariesExample,
+  paginationControlledExample,
+  paginationDisabledExample,
+  paginationFirstAndLastExample,
+  paginationLinksExample,
+  paginationPageNumbersOnlyExample,
+  paginationPageSizeExample,
+  paginationResponsiveExample,
+  paginationSiblingsExample,
+  paginationSizesExample,
+} from './pagination-examples';
+
+## Examples
+
+### Basic
+
+Pass the total number of pages to `count` and place `PaginationItems` between the previous and next controls. By default, the list keeps the first and last pages visible and uses an ellipsis for longer gaps.
+
+<Example demo={paginationBasicExample} />
+
+### Page numbers only
+
+Use `PaginationItems` on its own to let users jump straight to a page.
+
+<Example demo={paginationPageNumbersOnlyExample} />
+
+### Siblings
+
+Use `siblingCount` to set how many page numbers appear on each side of the current page.
+
+<Example demo={paginationSiblingsExample} />
+
+### Boundaries
+
+Use `boundaryCount` to set how many page numbers stay visible at each end.
+
+<Example demo={paginationBoundariesExample} />
+
+### Controlled
+
+Pass `page` and `onPageChange` to control the current page. Use the same state to calculate the visible range of results.
+
+<Example demo={paginationControlledExample} />
+
+### Page size
+
+Calculate `count` from the total results and page size. This example returns to page 1 when the page size changes.
+
+<Example demo={paginationPageSizeExample} />
+
+### Sizes
+
+The `sm`, `default`, and `lg` controls use the same heights as Button.
+
+<Example demo={paginationSizesExample} />
+
+### First and last
+
+Add `PaginationFirst` and `PaginationLast` to jump directly to the first and last pages.
+
+<Example demo={paginationFirstAndLastExample} />
+
+### Disabled
+
+Set `disabled` to disable every control.
+
+<Example demo={paginationDisabledExample} />
+
+### Responsive
+
+With Previous and Next controls, `layout="responsive"` replaces page numbers with a “Page X of Y” label in narrow containers. Use `formatLabel` to change the text. Drag the resize handle to try it.
+
+<Example demo={paginationResponsiveExample} />
+
+In a flex row, let the pager take up the remaining width with `class="flex-1 min-w-0"`.
+
+### Links
+
+Return an `href` from `getControlProps` to render links. Read the current `page` from the URL.
+
+<Example demo={paginationLinksExample} />
+
+## API Reference
+
+### Pagination
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="pagination" tabindex="0">
+
+| Prop              | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Default     | Description                                                                                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `count`           | `number`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | —           | Total number of pages. Pagination is hidden when there are no pages.                                                                                                         |
+| `children`        | `JSX.Element`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | —           | Controls to render in the navigation list, in order.                                                                                                                         |
+| `page`            | `number`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | —           | Controlled page, starting at 1. Required with `getControlProps`.                                                                                                             |
+| `defaultPage`     | `number`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | `1`         | Initial page in uncontrolled mode.                                                                                                                                           |
+| `onPageChange`    | `(page: number) => void`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | —           | Receives a selection made with the button controls.                                                                                                                          |
+| `getControlProps` | `(details: {`<br /><code>&nbsp;&nbsp;type:</code><br /><code>&nbsp;&nbsp;&nbsp;&nbsp;&#124; "page"</code><br /><code>&nbsp;&nbsp;&nbsp;&nbsp;&#124; "first"</code><br /><code>&nbsp;&nbsp;&nbsp;&nbsp;&#124; "previous"</code><br /><code>&nbsp;&nbsp;&nbsp;&nbsp;&#124; "next"</code><br /><code>&nbsp;&nbsp;&nbsp;&nbsp;&#124; "last";</code><br /><code>&nbsp;&nbsp;page: number;</code><br />`}) => {`<br /><code>&nbsp;&nbsp;href: string;</code><br /><code>&nbsp;&nbsp;as?:</code><br /><code>&nbsp;&nbsp;&nbsp;&nbsp;&#124; "a"</code><br /><code>&nbsp;&nbsp;&nbsp;&nbsp;&#124; Component;</code><br />`}` | —           | Returns link props for every enabled control, including numbered pages and First, Previous, Next, and Last. The `as` component forwards `PaginationLinkProps` to its anchor. |
+| `siblingCount`    | `number`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | `1`         | Number of page controls to show on either side of the current page.                                                                                                          |
+| `boundaryCount`   | `number`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | `1`         | Number of page controls to keep at each end. Use `0` for no fixed edge pages.                                                                                                |
+| `size`            | `"sm"` \| `"default"` \| `"lg"`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | `"default"` | Sets control height to 24, 32, or 44px at a 16px root size.                                                                                                                  |
+| `layout`          | `"default"` \| `"responsive"`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | `"default"` | Enables the compact page label in narrow containers when responsive.                                                                                                         |
+| `formatLabel`     | `(details: {`<br /><code>&nbsp;&nbsp;page: number;</code><br /><code>&nbsp;&nbsp;totalPages: number;</code><br />`}) => string`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | —           | Formats the compact label. The default is “Page X of Y”.                                                                                                                     |
+| `disabled`        | `boolean`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | `false`     | Disables all controls.                                                                                                                                                       |
+| `...props`        | Native `nav` props                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | —           | Forwards attributes and the ref to the navigation region.                                                                                                                    |
+
+</div>
+
+### PaginationItems
+
+Renders the page numbers, ellipses, and compact label.
+
+### PaginationFirst
+
+Jumps to the first page. Accepts the same props as `PaginationPrevious`.
+
+### PaginationPrevious
+
+Goes to the previous page. Pass `children` to replace the default icon. Native HTML attributes and the ref go to the button or link.
+
+### PaginationNext
+
+Goes to the next page. Accepts the same props as `PaginationPrevious`.
+
+### PaginationLast
+
+Jumps to the last page. Accepts the same props as `PaginationPrevious`.
+
+## Accessibility
+
+- Give each pager a distinct name with `aria-label` or `aria-labelledby` when a page has multiple pagers. The current page number is marked with `aria-current="page"`.
+- Use Tab and Shift+Tab to move between controls. Enter activates a link. Enter and Space activate a button.
+- When results update in place, announce the new result range if it helps users follow the change, as shown in **Controlled**.

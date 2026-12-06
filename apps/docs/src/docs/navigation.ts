@@ -14,6 +14,9 @@ import CollapsiblePage, {
 } from './pages/components/collapsible.mdx';
 import KbdPage, { frontmatter as kbdMetadata } from './pages/components/kbd.mdx';
 import MessagePage, { frontmatter as messageMetadata } from './pages/components/message.mdx';
+import PaginationPage, {
+  frontmatter as paginationMetadata,
+} from './pages/components/pagination.mdx';
 import ProgressPage, { frontmatter as progressMetadata } from './pages/components/progress.mdx';
 import SeparatorPage, { frontmatter as separatorMetadata } from './pages/components/separator.mdx';
 import SkeletonPage, { frontmatter as skeletonMetadata } from './pages/components/skeleton.mdx';
@@ -158,6 +161,14 @@ export const pages = [
     description: messageMetadata.description,
     sections: ['Playground', 'Examples', 'API Reference', 'Accessibility'],
     component: MessagePage,
+  },
+  {
+    path: '/components/pagination',
+    group: 'Components',
+    title: paginationMetadata.title,
+    description: paginationMetadata.description,
+    sections: ['Examples', 'API Reference', 'Accessibility'],
+    component: PaginationPage,
   },
   {
     path: '/components/progress',

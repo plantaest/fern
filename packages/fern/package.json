@@ -67,6 +67,11 @@
       "solid": "./dist/source/components/message/message.jsx",
       "default": "./dist/message.js"
     },
+    "./pagination": {
+      "types": "./dist/source/components/pagination/pagination.d.ts",
+      "solid": "./dist/source/components/pagination/pagination.jsx",
+      "default": "./dist/pagination.js"
+    },
     "./progress": {
       "types": "./dist/source/components/progress/progress.d.ts",
       "solid": "./dist/source/components/progress/progress.jsx",
