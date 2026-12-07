@@ -63,6 +63,29 @@
     }
   }
 
+  /* Let prose determine its reading direction while it stays right-aligned in the RTL layout. */
+  .fern-docs[dir="rtl"]
+    :where(
+      .fern-docs-description,
+      .fern-docs-api-table td:last-child,
+      .fern-docs-content :is(p, li, figcaption):not([dir], .fern-not-prose, .fern-not-prose *)
+    ) {
+    unicode-bidi: plaintext;
+    text-align: right;
+  }
+
+  /* Keep raw code blocks in prose in their source direction. */
+  .fern-docs-content :where(pre:has(> code):not([dir], .fern-not-prose, .fern-not-prose *)) {
+    direction: ltr;
+    text-align: start;
+  }
+
+  /* Keep CSS tokens and other code in table cells in their source order. */
+  .fern-docs-content :where(td code) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
   .fern-docs-code-block {
     & pre {
       margin: 0;
@@ -95,7 +118,7 @@
       width: 100%;
       margin: 0;
       border-collapse: collapse;
-      text-align: left;
+      text-align: start;
       font-size: var(--fern-font-size-x-small);
       line-height: var(--fern-line-height-small);
     }
@@ -151,5 +174,11 @@
     & td:not(:last-child) code {
       white-space: nowrap;
     }
+  }
+
+  /* Type signatures read left to right even when the table columns follow RTL. */
+  .fern-docs-api-table :is(th, td):nth-child(2) {
+    direction: ltr;
+    text-align: start;
   }
 }

@@ -84,6 +84,35 @@ it('keeps the playground mounted when changing theme', () => {
   expect(host.querySelector('.playground button')?.textContent?.trim()).toBe('Publish draft');
 });
 
+it('toggles RTL and keeps the direction when navigating between Docs pages', async () => {
+  const host = mount('/components/button');
+  const layout = host.querySelector('.fern-docs')!;
+  const direction = host.querySelector<HTMLButtonElement>('button[aria-label="RTL layout"]')!;
+
+  expect(layout.getAttribute('dir')).toBe('ltr');
+
+  direction.click();
+  flush();
+  expect(layout.getAttribute('dir')).toBe('rtl');
+  expect(direction.getAttribute('aria-pressed')).toBe('true');
+
+  host
+    .querySelector<HTMLAnchorElement>(
+      'nav[aria-label="Main navigation"] a[href="/components/tabs"]',
+    )!
+    .click();
+  await vi.waitFor(() => {
+    flush();
+    expect(location.pathname).toBe('/components/tabs');
+    expect(host.querySelector('.fern-docs')?.getAttribute('dir')).toBe('rtl');
+  });
+
+  direction.click();
+  flush();
+  expect(layout.getAttribute('dir')).toBe('ltr');
+  expect(direction.getAttribute('aria-pressed')).toBe('false');
+});
+
 it.each(['/foundations/colors', '/components/button'])(
   'closes mobile navigation after selecting %s',
   async (path) => {

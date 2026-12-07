@@ -11,7 +11,7 @@ export default function MessageVariantsDemo() {
           <>
             <span class="text-extra-small text-content-subtle capitalize">{variant}</span>
             <Message variant={variant} type="warning">
-              This page is protected.
+              <bdi dir="ltr">This page is protected.</bdi>
             </Message>
           </>
         )}

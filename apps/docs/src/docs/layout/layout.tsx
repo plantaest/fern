@@ -2,7 +2,7 @@ import { useLocation } from '@solidjs/router';
 import { type JSX, useHead } from '@solidjs/web';
 import { Icon } from '@taxonlabs/fern/icon';
 import { cdxIconClose } from '@wikimedia/codex-icons';
-import { createEffect, onSettled } from 'solid-js';
+import { createEffect, createSignal, onSettled } from 'solid-js';
 import { pages } from '../navigation';
 import { type Theme, themeBootScript } from '../theme';
 import { Header } from './header';
@@ -25,6 +25,7 @@ export function Layout(props: {
 }) {
   const current = useLocation();
   const page = () => pages.find((item) => item.path === current.pathname.replace(/\/$/, ''));
+  const [rtl, setRtl] = createSignal(false);
 
   let main: HTMLElement | undefined;
   let mobileMenu: HTMLDialogElement | undefined;
@@ -81,11 +82,11 @@ export function Layout(props: {
   );
 
   return (
-    <div class="fern fern-docs min-h-screen" data-theme={props.theme}>
+    <div class="fern fern-docs min-h-screen" data-theme={props.theme} dir={rtl() ? 'rtl' : 'ltr'}>
       <script innerHTML={themeBootScript} />
       <a
         class="
-          fixed top-[-6.25rem] left-4 z-20 px-4 py-2 bg-surface-base
+          fixed top-[-6.25rem] start-4 z-20 px-4 py-2 bg-surface-base
           border border-line-base text-content-progressive no-underline hover:underline focus:top-2
         "
         href={`${current.pathname}#main`}
@@ -95,6 +96,8 @@ export function Layout(props: {
       <Header
         theme={props.theme}
         onThemeChange={props.onThemeChange}
+        rtl={rtl()}
+        onToggleDirection={() => setRtl((value) => !value)}
         onOpenNavigation={() => mobileMenu?.showModal()}
       />
       <dialog
@@ -153,7 +156,7 @@ export function Layout(props: {
         <aside
           class="
             sticky top-18 h-[calc(100dvh-4.5rem)] overflow-y-auto py-10 px-6
-            border-r border-line-subtle screen-small:hidden
+            border-e border-line-subtle screen-small:hidden
           "
         >
           <nav aria-label="Main navigation">

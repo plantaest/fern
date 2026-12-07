@@ -38,7 +38,9 @@ export default function SkeletonSearchResultsDemo() {
               {(article) => (
                 <li class={resultLayout}>
                   <p class="font-semibold">{article.title}</p>
-                  <p class="text-content-subtle">{article.description}</p>
+                  <p class="text-content-subtle">
+                    <bdi dir="ltr">{article.description}</bdi>
+                  </p>
                 </li>
               )}
             </For>

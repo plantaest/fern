@@ -22,7 +22,9 @@ export default function CardWithActionsDemo() {
           <Icon icon={cdxIconArticle} class="me-2 -translate-y-px text-content-subtle" />
           Review article changes
         </CardTitle>
-        <CardDescription>Check the latest changes to Ashtamudi Lake.</CardDescription>
+        <CardDescription>
+          <bdi dir="ltr">Check the latest changes to Ashtamudi Lake.</bdi>
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <Badge role="status" status={reviewed() ? 'success' : 'warning'}>

@@ -19,7 +19,7 @@ export default function MessageInlineValidationDemo() {
       </label>
       <Show when={invalid()}>
         <Message id="article-title-error" type="error" inline>
-          Enter an article title.
+          <bdi dir="ltr">Enter an article title.</bdi>
         </Message>
       </Show>
     </div>

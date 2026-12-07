@@ -59,7 +59,7 @@ export function PageIntro(props: { title: string; description: string; category:
     <header class="mb-8">
       <p class="text-content-subtle text-extra-small mb-3">{props.category}</p>
       <h1 class="font-serif font-semibold text-heading-1">{props.title}</h1>
-      <p class="text-content-subtle mt-3 text-body">{props.description}</p>
+      <p class="fern-docs-description text-content-subtle mt-3 text-body">{props.description}</p>
     </header>
   );
 }
@@ -152,7 +152,7 @@ export function CodeBlock(props: { code: string; language?: string; embedded?: b
           {status() === 'Copied' ? 'Copied' : 'Copy'}
         </button>
       </div>
-      <pre>
+      <pre dir="ltr">
         <code class={props.language ? `language-${props.language}` : undefined}>
           <Show when={tokens()} fallback={props.code}>
             {(items) => (

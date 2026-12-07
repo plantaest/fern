@@ -24,8 +24,12 @@ export default function TabsLinksDemo() {
           History
         </TabsTrigger>
       </TabsList>
-      <TabsContent value="article">Read the current version of the page.</TabsContent>
-      <TabsContent value="history">Browse earlier versions of the page.</TabsContent>
+      <TabsContent value="article">
+        <bdi dir="ltr">Read the current version of the page.</bdi>
+      </TabsContent>
+      <TabsContent value="history">
+        <bdi dir="ltr">Browse earlier versions of the page.</bdi>
+      </TabsContent>
     </Tabs>
   );
 }

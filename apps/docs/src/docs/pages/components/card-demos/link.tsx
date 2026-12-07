@@ -11,7 +11,9 @@ export default function CardLinkDemo() {
     >
       <CardHeader>
         <CardTitle>Editing Wikipedia</CardTitle>
-        <CardDescription>Learn how to improve an article.</CardDescription>
+        <CardDescription>
+          <bdi dir="ltr">Learn how to improve an article.</bdi>
+        </CardDescription>
       </CardHeader>
     </Card>
   );

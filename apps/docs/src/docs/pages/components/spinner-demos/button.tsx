@@ -6,15 +6,15 @@ export default function SpinnerButtonDemo() {
     <>
       <Button size="sm" disabled aria-busy="true">
         <Spinner size="sm" aria-hidden="true" />
-        Saving…
+        <bdi dir="ltr">Saving…</bdi>
       </Button>
       <Button disabled aria-busy="true">
         <Spinner aria-hidden="true" />
-        Saving…
+        <bdi dir="ltr">Saving…</bdi>
       </Button>
       <Button size="lg" disabled aria-busy="true">
         <Spinner size="lg" aria-hidden="true" />
-        Saving…
+        <bdi dir="ltr">Saving…</bdi>
       </Button>
     </>
   );

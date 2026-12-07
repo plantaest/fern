@@ -16,8 +16,12 @@ export default function TabsWithIconsDemo() {
             Talk
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="article">Read the article and check its sources.</TabsContent>
-        <TabsContent value="talk">Read the discussion about the article.</TabsContent>
+        <TabsContent value="article">
+          <bdi dir="ltr">Read the article and check its sources.</bdi>
+        </TabsContent>
+        <TabsContent value="talk">
+          <bdi dir="ltr">Read the discussion about the article.</bdi>
+        </TabsContent>
       </Tabs>
       <Tabs defaultValue="article" variant="segmented">
         <TabsList aria-label="Page tools">
@@ -31,9 +35,15 @@ export default function TabsWithIconsDemo() {
             <Icon icon={cdxIconHistory} />
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="article">Read the current version of the article.</TabsContent>
-        <TabsContent value="talk">Discuss changes to the article.</TabsContent>
-        <TabsContent value="history">Browse earlier versions of the article.</TabsContent>
+        <TabsContent value="article">
+          <bdi dir="ltr">Read the current version of the article.</bdi>
+        </TabsContent>
+        <TabsContent value="talk">
+          <bdi dir="ltr">Discuss changes to the article.</bdi>
+        </TabsContent>
+        <TabsContent value="history">
+          <bdi dir="ltr">Browse earlier versions of the article.</bdi>
+        </TabsContent>
       </Tabs>
     </div>
   );

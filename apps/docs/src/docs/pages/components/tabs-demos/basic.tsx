@@ -8,9 +8,15 @@ export default function TabsBasicDemo() {
         <TabsTrigger value="revisions">Revisions</TabsTrigger>
         <TabsTrigger value="discussion">Discussion</TabsTrigger>
       </TabsList>
-      <TabsContent value="overview">Read the summary and sources for the article.</TabsContent>
-      <TabsContent value="revisions">Review the latest edits to the article.</TabsContent>
-      <TabsContent value="discussion">See what editors are discussing.</TabsContent>
+      <TabsContent value="overview">
+        <bdi dir="ltr">Read the summary and sources for the article.</bdi>
+      </TabsContent>
+      <TabsContent value="revisions">
+        <bdi dir="ltr">Review the latest edits to the article.</bdi>
+      </TabsContent>
+      <TabsContent value="discussion">
+        <bdi dir="ltr">See what editors are discussing.</bdi>
+      </TabsContent>
     </Tabs>
   );
 }

@@ -18,7 +18,11 @@ export default function TabsOverflowDemo() {
                 </For>
               </TabsList>
               <For each={sections}>
-                {(section) => <TabsContent value={section}>{section} appear here.</TabsContent>}
+                {(section) => (
+                  <TabsContent value={section}>
+                    <bdi dir="ltr">{section} appear here.</bdi>
+                  </TabsContent>
+                )}
               </For>
             </Tabs>
           </div>

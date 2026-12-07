@@ -15,8 +15,12 @@ export default function TabsVariantsDemo() {
                 <TabsTrigger value="article">Article</TabsTrigger>
                 <TabsTrigger value="talk">Talk</TabsTrigger>
               </TabsList>
-              <TabsContent value="article">Read the article about the lake.</TabsContent>
-              <TabsContent value="talk">Discuss changes to the article.</TabsContent>
+              <TabsContent value="article">
+                <bdi dir="ltr">Read the article about the lake.</bdi>
+              </TabsContent>
+              <TabsContent value="talk">
+                <bdi dir="ltr">Discuss changes to the article.</bdi>
+              </TabsContent>
             </Tabs>
           </div>
         )}

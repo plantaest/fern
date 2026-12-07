@@ -101,14 +101,14 @@ ${message.replace(/^/gm, '      ')}
               role="none"
               aria-live="off"
             >
-              {text()}
+              <bdi>{text()}</bdi>
             </Message>
           </Show>
         </Preview>
         <div
           class="
             flex flex-col gap-4 p-5 bg-surface-neutral-subtle border-t border-line-subtle
-            @min-[35rem]:border-t-0 @min-[35rem]:border-l
+            @min-[35rem]:border-t-0 @min-[35rem]:border-s
           "
         >
           <Field label="Variant" for="message-variant">

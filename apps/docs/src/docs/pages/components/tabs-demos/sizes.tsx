@@ -23,8 +23,12 @@ export default function TabsSizesDemo() {
                   History
                 </TabsTrigger>
               </TabsList>
-              <TabsContent value="article">Read the current revision.</TabsContent>
-              <TabsContent value="history">Compare earlier revisions.</TabsContent>
+              <TabsContent value="article">
+                <bdi dir="ltr">Read the current revision.</bdi>
+              </TabsContent>
+              <TabsContent value="history">
+                <bdi dir="ltr">Compare earlier revisions.</bdi>
+              </TabsContent>
             </Tabs>
           </div>
         )}

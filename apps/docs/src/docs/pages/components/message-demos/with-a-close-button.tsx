@@ -28,7 +28,7 @@ export default function MessageWithACloseButtonDemo() {
         withCloseButton
         onClose={() => setVisible(false)}
       >
-        Your watchlist was updated.
+        <bdi dir="ltr">Your watchlist was updated.</bdi>
       </Message>
     </Show>
   );

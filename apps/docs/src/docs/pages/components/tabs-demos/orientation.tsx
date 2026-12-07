@@ -14,10 +14,14 @@ export default function TabsOrientationDemo() {
               <TabsTrigger value="editing">Editing</TabsTrigger>
               <TabsTrigger value="watchlist">Watchlist</TabsTrigger>
             </TabsList>
-            <TabsContent value="general">Set the language for your workspace.</TabsContent>
-            <TabsContent value="editing">Choose your preferred editor.</TabsContent>
+            <TabsContent value="general">
+              <bdi dir="ltr">Set the language for your workspace.</bdi>
+            </TabsContent>
+            <TabsContent value="editing">
+              <bdi dir="ltr">Choose your preferred editor.</bdi>
+            </TabsContent>
             <TabsContent value="watchlist">
-              Choose which changes appear in your watchlist.
+              <bdi dir="ltr">Choose which changes appear in your watchlist.</bdi>
             </TabsContent>
           </Tabs>
         )}

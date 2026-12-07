@@ -16,8 +16,12 @@ export function RadiusDefault() {
         "
       />
       <div>
-        <code class="font-mono text-xs">4px · 0.25rem</code>
-        <p class="text-content-subtle text-small mt-2">The default for controls and panels.</p>
+        <code class="font-mono text-xs" dir="ltr">
+          4px · 0.25rem
+        </code>
+        <p class="text-content-subtle text-small mt-2">
+          <bdi dir="ltr">The default for controls and panels.</bdi>
+        </p>
       </div>
     </div>
   );

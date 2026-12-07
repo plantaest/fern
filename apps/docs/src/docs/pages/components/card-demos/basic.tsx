@@ -5,10 +5,14 @@ export default function CardBasicDemo() {
     <Card as="article" class="w-full max-w-sm">
       <CardHeader>
         <CardTitle>Wiki Loves Monuments</CardTitle>
-        <CardDescription>An annual photo competition for cultural heritage.</CardDescription>
+        <CardDescription>
+          <bdi dir="ltr">An annual photo competition for cultural heritage.</bdi>
+        </CardDescription>
       </CardHeader>
       <CardContent class="text-small">
-        Contributors photograph historic places and share their images on Wikimedia Commons.
+        <bdi dir="ltr">
+          Contributors photograph historic places and share their images on Wikimedia Commons.
+        </bdi>
       </CardContent>
     </Card>
   );

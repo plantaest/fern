@@ -25,7 +25,9 @@ export default function CardThumbnailPositionsDemo() {
             </CardMedia>
             <CardHeader>
               <CardTitle>Ashtamudi Lake</CardTitle>
-              <CardDescription>A lake and wetland in Kerala, India.</CardDescription>
+              <CardDescription>
+                <bdi dir="ltr">A lake and wetland in Kerala, India.</bdi>
+              </CardDescription>
             </CardHeader>
           </Card>
         )}

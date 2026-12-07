@@ -6,6 +6,8 @@ import type { Theme } from '../theme';
 export function Header(props: {
   theme: Theme;
   onThemeChange: (theme: Theme) => void;
+  rtl: boolean;
+  onToggleDirection: () => void;
   onOpenNavigation: () => void;
 }) {
   return (
@@ -21,11 +23,12 @@ export function Header(props: {
           text-lg leading-md font-semibold text-content-base no-underline
         "
         href="/foundations/colors"
+        dir="ltr"
       >
         Fern{' '}
         <span
           class="
-            pl-3 ml-3 border-l border-line-subtle text-small font-normal
+            ps-3 ms-3 border-s border-line-subtle text-small font-normal
             text-content-subtle screen-small:hidden
           "
         >
@@ -61,6 +64,20 @@ export function Header(props: {
             )}
           </For>
         </fieldset>
+        <button
+          class="
+            h-8 @max-[20rem]:h-7 shrink-0 px-2 rounded-base border border-line-subtle
+            text-extra-small font-medium text-content-subtle bg-transparent
+            hover:text-content-base hover:bg-surface-interactive-subtle-hover
+            aria-pressed:text-content-base aria-pressed:bg-surface-neutral
+          "
+          type="button"
+          aria-label="RTL layout"
+          aria-pressed={props.rtl ? 'true' : 'false'}
+          onClick={props.onToggleDirection}
+        >
+          RTL
+        </button>
         <button
           class="
             hidden size-9 items-center justify-center

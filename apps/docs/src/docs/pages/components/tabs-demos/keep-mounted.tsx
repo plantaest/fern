@@ -16,7 +16,9 @@ export default function TabsKeepMountedDemo() {
           />
         </label>
       </TabsContent>
-      <TabsContent value="sources">Check the references before saving your edit.</TabsContent>
+      <TabsContent value="sources">
+        <bdi dir="ltr">Check the references before saving your edit.</bdi>
+      </TabsContent>
     </Tabs>
   );
 }

@@ -102,12 +102,16 @@ export function TypographyTextStyles() {
               border-b border-line-subtle screen-small:grid-cols-1 screen-small:gap-2
             "
           >
-            <p class={style.class}>{style.sample}</p>
-            <div class="text-extra-small text-content-subtle text-right screen-small:text-left">
-              <code class="font-mono text-xs">
+            <p class={style.class}>
+              <bdi dir="ltr">{style.sample}</bdi>
+            </p>
+            <div class="text-extra-small text-content-subtle text-end screen-small:text-start">
+              <code class="font-mono text-xs" dir="ltr">
                 {style.name} · {style.metrics}
               </code>
-              <p>{style.family}</p>
+              <p>
+                <bdi dir="ltr">{style.family}</bdi>
+              </p>
             </div>
           </div>
         )}
@@ -119,9 +123,15 @@ export function TypographyTextStyles() {
 export function TypographyInterfaceText() {
   return (
     <div class="fern-not-prose border border-line-subtle rounded-base p-5 space-y-3">
-      <p class="text-sm leading-sm font-medium">Save changes</p>
-      <p class="text-xs leading-sm text-content-subtle">Last edited a few minutes ago.</p>
-      <code class="block font-mono text-sm leading-sm">const enabled = true;</code>
+      <p class="text-sm leading-sm font-medium">
+        <bdi dir="ltr">Save changes</bdi>
+      </p>
+      <p class="text-xs leading-sm text-content-subtle">
+        <bdi dir="ltr">Last edited a few minutes ago.</bdi>
+      </p>
+      <code class="block font-mono text-sm leading-sm">
+        <bdi dir="ltr">const enabled = true;</bdi>
+      </code>
     </div>
   );
 }

@@ -18,9 +18,15 @@ export default function TabsDisabledDemo() {
                 </TabsTrigger>
                 <TabsTrigger value="notes">Notes</TabsTrigger>
               </TabsList>
-              <TabsContent value="overview">Reports are unavailable for this page.</TabsContent>
-              <TabsContent value="reports">Read the reports for this page.</TabsContent>
-              <TabsContent value="notes">See notes from other reviewers.</TabsContent>
+              <TabsContent value="overview">
+                <bdi dir="ltr">Reports are unavailable for this page.</bdi>
+              </TabsContent>
+              <TabsContent value="reports">
+                <bdi dir="ltr">Read the reports for this page.</bdi>
+              </TabsContent>
+              <TabsContent value="notes">
+                <bdi dir="ltr">See notes from other reviewers.</bdi>
+              </TabsContent>
             </Tabs>
           </div>
         )}

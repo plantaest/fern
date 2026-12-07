@@ -57,7 +57,9 @@ export default function CardGroupDemo() {
                   </CardMedia>
                   <CardHeader>
                     <CardTitle id={titleId}>{page.title}</CardTitle>
-                    <CardDescription>{page.description}</CardDescription>
+                    <CardDescription>
+                      <bdi dir="ltr">{page.description}</bdi>
+                    </CardDescription>
                   </CardHeader>
                 </Card>
               </li>

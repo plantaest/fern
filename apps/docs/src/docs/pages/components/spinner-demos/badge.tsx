@@ -6,15 +6,15 @@ export default function SpinnerBadgeDemo() {
     <>
       <Badge status="progressive" size="sm">
         <Spinner size="xs" aria-hidden="true" />
-        Syncing…
+        <bdi dir="ltr">Syncing…</bdi>
       </Badge>
       <Badge status="progressive">
         <Spinner size="sm" aria-hidden="true" />
-        Syncing…
+        <bdi dir="ltr">Syncing…</bdi>
       </Badge>
       <Badge status="progressive" size="lg">
         <Spinner aria-hidden="true" />
-        Syncing…
+        <bdi dir="ltr">Syncing…</bdi>
       </Badge>
     </>
   );
