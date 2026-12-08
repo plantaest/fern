@@ -36,6 +36,11 @@
   --fern-radius-pill: 999rem;
   --fern-radius-circle: 50%;
 
+  --fern-box-shadow-color-alpha-base: var(--fern-color-opacity-lowest-dark);
+  --fern-box-shadow-large:
+    0 4px 8px 0 var(--fern-box-shadow-color-alpha-base),
+    0 0 16px 0 var(--fern-box-shadow-color-alpha-base);
+
   --fern-transition-duration-base: 100ms;
   --fern-transition-easing-base: ease;
 
@@ -50,4 +55,8 @@
   & *::after {
     box-sizing: border-box;
   }
+}
+
+.fern[data-theme="dark"] {
+  --fern-box-shadow-color-alpha-base: var(--fern-color-opacity-high-dark);
 }

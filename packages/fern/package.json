@@ -97,6 +97,11 @@
       "solid": "./dist/source/components/tabs/tabs.jsx",
       "default": "./dist/tabs.js"
     },
+    "./toast": {
+      "types": "./dist/source/components/toast/toast.d.ts",
+      "solid": "./dist/source/components/toast/toast.jsx",
+      "default": "./dist/toast.js"
+    },
     "./toggle-button": {
       "types": "./dist/source/components/toggle-button/toggle-button.d.ts",
       "solid": "./dist/source/components/toggle-button/toggle-button.jsx",

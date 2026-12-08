@@ -1,0 +1,177 @@
+---
+title: Toast
+description: Show brief feedback after an action or background task.
+---
+
+import { ToastProvider } from '@taxonlabs/fern/toast';
+import { Example } from '../../ui';
+import { renderToast } from './toast-demos/custom-rendering';
+import {
+  toastAutoDismissExample,
+  toastBasicExample,
+  toastCustomRenderingExample,
+  toastDeduplicationExample,
+  toastPlacementExample,
+  toastPromisesExample,
+  toastQueueExample,
+  toastTypesExample,
+  toastUpdatingExample,
+  toastWithAnActionExample,
+} from './toast-examples';
+
+## Examples
+
+### Basic
+
+Mount one `ToastProvider` inside the themed `.fern` container. Import `toast` wherever client code needs to show a notification. The examples on this page share one provider.
+
+```tsx
+import '@taxonlabs/fern/styles.css';
+import { ToastProvider } from '@taxonlabs/fern/toast';
+import type { ParentProps } from 'solid-js';
+
+export function AppLayout(props: ParentProps) {
+  return (
+    <div class="fern" data-theme="light">
+      {props.children}
+      <ToastProvider />
+    </div>
+  );
+}
+```
+
+<Example demo={toastBasicExample} />
+
+### Types
+
+Use the type that matches the feedback. Trigger the four types to compare their colors and icons in one stack.
+
+<Example demo={toastTypesExample} />
+
+### With an action
+
+Keep a toast with an action open until the user acts or closes it. Here, Undo removes the article from the watchlist. Use Reset to try the example again after closing the toast.
+
+<Example demo={toastWithAnActionExample} />
+
+### Auto-dismiss
+
+For a brief confirmation users can verify elsewhere, start with 4–5 seconds. Omit `duration` when users need time to read or act. The countdown pauses while the toast is hovered, has focus, or the page is hidden.
+
+<Example demo={toastAutoDismissExample} />
+
+### Promises
+
+Use `toast.promise()` to show a spinner while an operation is pending and update the same toast when it finishes. It returns the toast ID. If you close the toast while it is loading, the result will not appear.
+
+<Example demo={toastPromisesExample} />
+
+### Updating a toast
+
+Keep the ID returned by `toast.create()` and pass it to `toast.update()` to change the existing toast as the task progresses.
+
+<Example demo={toastUpdatingExample} />
+
+### Deduplication
+
+Call `toast.create()` with the same `id` to replace an existing toast in place and restart its timer.
+
+<Example demo={toastDeduplicationExample} />
+
+### Queue
+
+Toasts appear in insertion order, up to five at a time. Close a toast to see the next one. Clear waiting and Clear all apply to the shared queue, including toasts from other examples on this page.
+
+<Example demo={toastQueueExample} />
+
+### Placement
+
+Set `placement` in `toast.create()` to show a toast at a specific position. Try two positions to see both at once. Start and end follow the reading direction. On narrow screens, positions along the same edge share one column.
+
+<Example demo={toastPlacementExample} />
+
+### Custom rendering
+
+Pass the `renderToast` function from the example to your app's provider. It gives watchlist updates a star icon, a pink background, and a matching border.
+
+```tsx
+<ToastProvider renderToast={renderToast} />
+```
+
+<Example demo={toastCustomRenderingExample} />
+
+<ToastProvider renderToast={renderToast} />
+
+## API Reference
+
+### ToastProvider
+
+Configure where notifications appear, how many are visible, and how they are rendered on the provider.
+
+<div class="fern-docs-api-table" role="region" aria-label="ToastProvider props" tabindex="0">
+
+| Prop               | Type                                                                                                                 | Default    | Description                                                     |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------- |
+| `manager`          | `ToastManager`                                                                                                       | `toast`    | Selects the queue to display. Mount one provider per manager.   |
+| `placement`        | `"top"`<br />`\| "top-start"`<br />`\| "top-end"`<br />`\| "bottom"`<br />`\| "bottom-start"`<br />`\| "bottom-end"` | `"bottom"` | Sets the default position for new toasts.                       |
+| `maxVisible`       | `number`                                                                                                             | `5`        | Limits visible toasts across all positions.                     |
+| `closeButtonLabel` | `string`                                                                                                             | `"Close"`  | Names the close button for assistive technology.                |
+| `renderToast`      | `(`<br /><code>&nbsp;&nbsp;item: ToastRenderItem</code><br />`) => JSX.Element`                                      | `Toast`    | Customizes how each toast is rendered.                          |
+| `...props`         | Native section props                                                                                                 | —          | Forwarded to the viewport. Set `aria-label` to name the region. |
+
+</div>
+
+### toast and createToastManager
+
+Use the exported `toast` manager for the default provider. Call `createToastManager()` when a separate provider needs its own queue. Both expose the same methods for creating, updating, and dismissing notifications.
+
+<div class="fern-docs-api-table" role="region" aria-label="Toast manager methods" tabindex="0">
+
+| Method       | Type                                                                                                                                                    | Description                                                                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `create`     | `(options: ToastOptions) => string`                                                                                                                     | Adds a toast and returns its ID. Reusing an active ID replaces that toast in the same position and restarts its timer.                                               |
+| `update`     | `(`<br /><code>&nbsp;&nbsp;id: string,</code><br /><code>&nbsp;&nbsp;patch: ToastUpdate</code><br />`) => void`                                         | Updates a toast in place. Changing its content alone preserves the remaining time.                                                                                   |
+| `promise`    | `<T>(`<br /><code>&nbsp;&nbsp;task: PromiseLike&lt;T&gt;,</code><br /><code>&nbsp;&nbsp;options: ToastPromiseOptions&lt;T&gt;</code><br />`) => string` | Shows a loading toast that updates on success or error. Set `placement` once for all stages. The `success` and `error` options can also be functions of the outcome. |
+| `dismiss`    | `(id: string) => void`                                                                                                                                  | Removes one visible or waiting toast.                                                                                                                                |
+| `clearQueue` | `() => void`                                                                                                                                            | Removes waiting toasts.                                                                                                                                              |
+| `clear`      | `() => void`                                                                                                                                            | Removes every toast in the manager.                                                                                                                                  |
+
+</div>
+
+Pass `ToastOptions` to `create()` to set the content and behavior of a toast. Use the ID with `update()` and pass only the fields you want to change.
+
+<div class="fern-docs-api-table" role="region" aria-label="Toast options" tabindex="0">
+
+| Option      | Type                                                                                                         | Default          | Description                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------------------------ | ---------------- | ----------------------------------------------------------------------------------------------- |
+| `id`        | `string`                                                                                                     | Generated        | Identifies the toast for updates and dismissal.                                                 |
+| `title`     | `string`                                                                                                     | —                | Short heading. Supply a title, a message, or both.                                              |
+| `message`   | `string`                                                                                                     | —                | Feedback text.                                                                                  |
+| `type`      | `"notice"`<br />`\| "success"`<br />`\| "warning"`<br />`\| "error"`                                         | `"notice"`       | Sets the feedback colors and icon.                                                              |
+| `placement` | `ToastPlacement`                                                                                             | Provider default | Sets the position for this toast.                                                               |
+| `duration`  | `number`                                                                                                     | No auto-dismiss  | Positive finite time in milliseconds before dismissal, starting when the toast becomes visible. |
+| `loading`   | `boolean`                                                                                                    | `false`          | Shows a spinner and keeps the toast open while it is loading.                                   |
+| `action`    | `{`<br /><code>&nbsp;&nbsp;label: string;</code><br /><code>&nbsp;&nbsp;onClick: () => void;</code><br />`}` | —                | Adds an action button. The toast closes after the callback runs.                                |
+| `onClose`   | `(reason: ToastCloseReason) => void`                                                                         | —                | Runs when the toast is removed. Reasons are `close`, `timeout`, `action`, and `programmatic`.   |
+
+</div>
+
+### Toast
+
+Use `Toast` in `renderToast` to customize the built-in surface or status icon.
+
+<div class="fern-docs-api-table" role="region" aria-label="Toast props" tabindex="0">
+
+| Prop       | Type              | Default | Description                                    |
+| ---------- | ----------------- | ------- | ---------------------------------------------- |
+| `toast`    | `ToastRenderItem` | —       | Item passed to the provider's render callback. |
+| `icon`     | Codex icon        | By type | Replaces the status icon.                      |
+| `...props` | Native div props  | —       | Forwarded to the toast surface.                |
+
+</div>
+
+## Accessibility
+
+- Keep toast text brief. Use a persistent [Message](/components/message) when users need the information to complete a task.
+- Use automatic dismissal for confirmations users can verify elsewhere. Keep toasts with actions available until users act or close them.
+- Use Tab to reach the controls and Escape to close a focused toast. New toasts are announced without moving focus.

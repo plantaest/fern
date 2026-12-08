@@ -24,6 +24,7 @@ export default defineConfig({
         skeleton: 'src/components/skeleton/skeleton.tsx',
         spinner: 'src/components/spinner/spinner.tsx',
         tabs: 'src/components/tabs/tabs.tsx',
+        toast: 'src/components/toast/toast.tsx',
         'toggle-button': 'src/components/toggle-button/toggle-button.tsx',
         'toggle-button-group': 'src/components/toggle-button-group/toggle-button-group.tsx',
       },

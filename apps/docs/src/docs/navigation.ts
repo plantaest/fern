@@ -22,6 +22,7 @@ import SeparatorPage, { frontmatter as separatorMetadata } from './pages/compone
 import SkeletonPage, { frontmatter as skeletonMetadata } from './pages/components/skeleton.mdx';
 import SpinnerPage, { frontmatter as spinnerMetadata } from './pages/components/spinner.mdx';
 import TabsPage, { frontmatter as tabsMetadata } from './pages/components/tabs.mdx';
+import ToastPage, { frontmatter as toastMetadata } from './pages/components/toast.mdx';
 import ToggleButtonPage, {
   frontmatter as toggleButtonMetadata,
 } from './pages/components/toggle-button.mdx';
@@ -209,6 +210,14 @@ export const pages = [
     description: tabsMetadata.description,
     sections: ['Examples', 'API Reference', 'Accessibility'],
     component: TabsPage,
+  },
+  {
+    path: '/components/toast',
+    group: 'Components',
+    title: toastMetadata.title,
+    description: toastMetadata.description,
+    sections: ['Examples', 'API Reference', 'Accessibility'],
+    component: ToastPage,
   },
   {
     path: '/components/toggle-button',
