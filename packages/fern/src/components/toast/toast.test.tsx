@@ -368,7 +368,7 @@ it.each([true, false])('honors motion preference when advancing the queue (%s)',
   expect(contents(host)).toEqual(['Second']);
 });
 
-it.each([true, false])('slides the existing toast only when motion is allowed (%s)', (motion) => {
+it.each([true, false])('slides both toasts together only when motion is allowed (%s)', (motion) => {
   vi.stubGlobal('matchMedia', () => ({ matches: motion }));
   const manager = createToastManager();
   const host = mount(() => <ToastProvider manager={manager} />);
@@ -377,9 +377,10 @@ it.each([true, false])('slides the existing toast only when motion is allowed (%
 
   const list = host.querySelector('ol') as HTMLOListElement;
   const first = list.firstElementChild as HTMLElement;
-  const animate = vi.fn(() => ({ cancel() {} }));
+  const animate = vi.fn(() => ({ cancel() {}, onfinish() {} }));
   Object.assign(list, { animate });
-  Object.assign(first, { animate });
+  Object.assign(HTMLLIElement.prototype, { animate });
+  cleanups.push(() => Reflect.deleteProperty(HTMLLIElement.prototype, 'animate'));
   const measure = () => new DOMRect(0, 300 - list.children.length * 60, 320, 50);
   vi.spyOn(list, 'getBoundingClientRect').mockImplementation(measure);
   vi.spyOn(first, 'getBoundingClientRect').mockImplementation(measure);
@@ -388,11 +389,20 @@ it.each([true, false])('slides the existing toast only when motion is allowed (%
   flush();
 
   expect(contents(host)).toEqual(['First', 'Second']);
+  const second = list.lastElementChild!;
+  expect(second.hasAttribute('data-stacked')).toBe(motion);
   if (motion) {
-    expect(animate).toHaveBeenCalledExactlyOnceWith(
+    expect(animate.mock.contexts).toEqual([first, second]);
+    const slide = [
       [{ transform: 'translateY(60px)' }, { transform: 'translateY(0)' }],
       expect.objectContaining({ duration: 180 }),
-    );
+    ];
+    expect(animate.mock.calls).toEqual([slide, slide]);
+    expect(list.hasAttribute('data-sliding')).toBe(true);
+    for (const animation of animate.mock.results) {
+      animation.value.onfinish();
+    }
+    expect(list.hasAttribute('data-sliding')).toBe(false);
   } else {
     expect(animate).not.toHaveBeenCalled();
   }
