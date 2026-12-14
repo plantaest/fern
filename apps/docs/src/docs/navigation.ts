@@ -12,6 +12,7 @@ import CardPage, { frontmatter as cardMetadata } from './pages/components/card.m
 import CollapsiblePage, {
   frontmatter as collapsibleMetadata,
 } from './pages/components/collapsible.mdx';
+import InputPage, { frontmatter as inputMetadata } from './pages/components/input.mdx';
 import KbdPage, { frontmatter as kbdMetadata } from './pages/components/kbd.mdx';
 import MessagePage, { frontmatter as messageMetadata } from './pages/components/message.mdx';
 import PaginationPage, {
@@ -146,6 +147,14 @@ export const pages = [
     description: collapsibleMetadata.description,
     sections: ['Examples', 'API Reference', 'Accessibility'],
     component: CollapsiblePage,
+  },
+  {
+    path: '/components/input',
+    group: 'Components',
+    title: inputMetadata.title,
+    description: inputMetadata.description,
+    sections: ['Playground', 'Examples', 'API Reference', 'Accessibility'],
+    component: InputPage,
   },
   {
     path: '/components/kbd',

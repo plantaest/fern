@@ -16,6 +16,7 @@ export default defineConfig({
         card: 'src/components/card/card.tsx',
         collapsible: 'src/components/collapsible/collapsible.tsx',
         icon: 'src/components/icon/icon.tsx',
+        input: 'src/components/input/input.tsx',
         kbd: 'src/components/kbd/kbd.tsx',
         message: 'src/components/message/message.tsx',
         pagination: 'src/components/pagination/pagination.tsx',

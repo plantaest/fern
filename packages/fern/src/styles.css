@@ -10,6 +10,7 @@
 @import "./components/button-group/button-group.css" layer(components);
 @import "./components/card/card.css" layer(components);
 @import "./components/collapsible/collapsible.css" layer(components);
+@import "./components/input/input.css" layer(components);
 @import "./components/kbd/kbd.css" layer(components);
 @import "./components/message/message.css" layer(components);
 @import "./components/pagination/pagination.css" layer(components);

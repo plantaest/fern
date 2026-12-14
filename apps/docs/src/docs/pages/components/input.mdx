@@ -1,0 +1,94 @@
+---
+title: Input
+description: Enter text, numbers, dates, or times in a single field.
+---
+
+import { Example } from '../../ui';
+import {
+  InputPlayground,
+  inputControlledExample,
+  inputDateAndTimeExample,
+  inputDisabledAndReadOnlyExample,
+  inputNumberExample,
+  inputSizesExample,
+  inputUncontrolledExample,
+  inputValidationExample,
+  inputVariantsExample,
+} from './input-examples';
+
+## Playground
+
+<InputPlayground />
+
+## Examples
+
+### Variants
+
+`outline` uses a border on the base background. `soft` uses a neutral tint with a transparent border at rest.
+
+<Example demo={inputVariantsExample} />
+
+### Sizes
+
+<Example demo={inputSizesExample} />
+
+### Disabled and read-only
+
+Read-only inputs use a muted background. They can receive focus, and you can copy their values or submit them with the form. Disabled inputs are skipped by Tab and omitted from form submission.
+
+<Example demo={inputDisabledAndReadOnlyExample} />
+
+### Uncontrolled
+
+Read the query with `FormData` when the form is submitted.
+
+<Example demo={inputUncontrolledExample} />
+
+### Controlled
+
+Use `value` and `onInput` to preview the article URL as you type.
+
+<Example demo={inputControlledExample} />
+
+### Number
+
+Use `min`, `max`, and `step` to set native constraints on a quantity.
+
+<Example demo={inputNumberExample} />
+
+### Date and time
+
+Native pickers vary by browser. The format you see may differ from the value submitted with the form.
+
+<Example demo={inputDateAndTimeExample} />
+
+### Validation
+
+The browser checks the URL syntax. The form accepts only links to `en.wikipedia.org`. Enter `https://example.org` and choose **Check** to see the error.
+
+<Example demo={inputValidationExample} />
+
+## API Reference
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="api-reference" tabindex="0">
+
+| Prop           | Type                                                                                                                                                                                                                  | Default     | Description                                                                                              |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------- |
+| `variant`      | `"outline" \| "soft"`                                                                                                                                                                                                 | `"outline"` | Selects the visual style.                                                                                |
+| `size`         | `"sm"`<br />`\| "default"`<br />`\| "lg"`<br />`\| number`                                                                                                                                                            | `"default"` | Presets set the height to 24, 32, or 44px. A number sets the HTML `size` attribute with default styling. |
+| `type`         | `"text"`<br />`\| "search"`<br />`\| "email"`<br />`\| "password"`<br />`\| "tel"`<br />`\| "url"`<br />`\| "number"`<br />`\| "date"`<br />`\| "time"`<br />`\| "datetime-local"`<br />`\| "week"`<br />`\| "month"` | `"text"`    | Selects the value format and browser behavior.                                                           |
+| `value`        | `string \| number`                                                                                                                                                                                                    | —           | Sets the controlled value.                                                                               |
+| `defaultValue` | `string \| number`                                                                                                                                                                                                    | —           | Sets the initial value of an uncontrolled input.                                                         |
+| `onInput`      | `(event: InputEvent) => void`                                                                                                                                                                                         | —           | Runs when the user edits the value.                                                                      |
+| `placeholder`  | `string`                                                                                                                                                                                                              | —           | Shows a hint when the input is empty.                                                                    |
+| `disabled`     | `boolean`                                                                                                                                                                                                             | `false`     | Prevents interaction and excludes the value from form submission.                                        |
+| `readonly`     | `boolean`                                                                                                                                                                                                             | `false`     | Prevents editing while allowing focus and form submission.                                               |
+| `aria-invalid` | `boolean`<br />`\| "true"`<br />`\| "false"`                                                                                                                                                                          | —           | Applies error styles when set to `true` or `"true"`.                                                     |
+| `...props`     | Native input props                                                                                                                                                                                                    | —           | Forwards other native attributes, events, and the ref.                                                   |
+
+</div>
+
+## Accessibility
+
+- Give the input a visible `label`. Use `placeholder` only for a hint or example.
+- Set `aria-invalid="true"` for invalid values and associate a visible error message with the input using `aria-describedby`. Do not rely on color alone.

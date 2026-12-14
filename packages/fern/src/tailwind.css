@@ -129,6 +129,7 @@
   --color-content-progressive: var(--fern-color-progressive);
   --color-content-progressive-hover: var(--fern-color-progressive--hover);
   --color-content-progressive-active: var(--fern-color-progressive--active);
+  --color-content-error: var(--fern-color-error);
   --color-surface-base: var(--fern-background-color-base);
   --color-surface-neutral: var(--fern-background-color-neutral);
   --color-surface-neutral-subtle: var(--fern-background-color-neutral-subtle);
