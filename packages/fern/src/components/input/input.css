@@ -16,9 +16,7 @@
   background: var(--fern-input-background);
   color: var(--fern-color-base);
 
-  font: inherit;
-  font-size: var(--fern-font-size-small);
-  line-height: normal;
+  font: var(--fern-font-weight-normal) var(--fern-font-size-small) / normal var(--fern-font-sans);
 
   &::placeholder {
     color: var(--fern-color-subtle);

@@ -23,6 +23,7 @@ const styles = (
       'src/components/card/card.css',
       'src/components/input/input.css',
       'src/components/kbd/kbd.css',
+      'src/components/label/label.css',
       'src/components/message/message.css',
       'src/components/pagination/pagination.css',
       'src/components/progress/progress.css',

@@ -1,0 +1,80 @@
+---
+title: Label
+description: Give a form control a descriptive name.
+---
+
+import { Example } from '../../ui';
+import {
+  labelBasicExample,
+  labelRequiredAndOptionalExample,
+  labelWrappingAControlExample,
+  labelWithAnIconExample,
+  labelDisabledExample,
+  labelVisuallyHiddenExample,
+} from './label-examples';
+
+## Examples
+
+### Basic
+
+Match the label's `for` to the [Input](/components/input) `id`. Click the label to focus the input.
+
+<Example demo={labelBasicExample} />
+
+### Required and optional
+
+Place `LabelRequired` or `LabelOptional` next to the label text. Set `required` on the input to enable browser validation.
+
+<Example demo={labelRequiredAndOptionalExample} />
+
+### Wrapping a control
+
+Wrap the input in `Label` to associate them without `for` and `id`.
+
+<Example demo={labelWrappingAControlExample} />
+
+### With an icon
+
+Place a decorative icon alongside the label text.
+
+<Example demo={labelWithAnIconExample} />
+
+### Disabled
+
+Set `disabled` on both the label and the control. The label changes color, and the control stops accepting input.
+
+<Example demo={labelDisabledExample} />
+
+### Visually hidden
+
+When the purpose of a control is clear from context, use Tailwind's `sr-only` class to keep the label available to screen readers.
+
+<Example demo={labelVisuallyHiddenExample} />
+
+## API Reference
+
+### Label
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="api-reference" tabindex="0">
+
+| Prop       | Type                 | Default | Description                                                            |
+| ---------- | -------------------- | ------- | ---------------------------------------------------------------------- |
+| `for`      | `string`             | —       | The `id` of the associated control.                                    |
+| `children` | Text or JSX          | —       | The label text, indicators, and any decorative icon.                   |
+| `disabled` | `boolean`            | `false` | Applies disabled styling to the label and its indicator.               |
+| `...props` | Native `label` props | —       | Forwards other attributes, events, and the ref to the `label` element. |
+
+</div>
+
+### LabelRequired
+
+Renders a decorative asterisk in a `<span>` hidden from screen readers. Accepts native span props except `children` and `aria-hidden`.
+
+### LabelOptional
+
+Renders `(optional)` by default. Pass text or JSX as `children` to replace the entire note, including punctuation. Accepts native `<bdi>` props to keep the note's text direction independent of the label.
+
+## Accessibility
+
+- Give each control a short, visible label whenever possible. When using `for`, make sure the control's `id` is unique.
+- Mark required or optional fields consistently throughout a form. If you use an asterisk, explain its meaning at the start of the form.

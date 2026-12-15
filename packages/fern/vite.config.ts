@@ -18,6 +18,7 @@ export default defineConfig({
         icon: 'src/components/icon/icon.tsx',
         input: 'src/components/input/input.tsx',
         kbd: 'src/components/kbd/kbd.tsx',
+        label: 'src/components/label/label.tsx',
         message: 'src/components/message/message.tsx',
         pagination: 'src/components/pagination/pagination.tsx',
         progress: 'src/components/progress/progress.tsx',

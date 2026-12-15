@@ -1,0 +1,20 @@
+.fern-label {
+  font:
+    var(--fern-font-weight-medium) var(--fern-font-size-small) / var(--fern-line-height-small)
+    var(--fern-font-sans);
+  color: var(--fern-color-base);
+}
+
+.fern-label-required {
+  color: var(--fern-color-error);
+}
+
+.fern-label-optional {
+  font-weight: var(--fern-font-weight-normal);
+  color: var(--fern-color-subtle);
+}
+
+.fern-label[data-disabled],
+.fern-label[data-disabled] :is(.fern-label-required, .fern-label-optional) {
+  color: var(--fern-color-disabled);
+}

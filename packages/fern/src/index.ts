@@ -80,6 +80,13 @@ export { Input } from './components/input/input.jsx';
 export type { KbdProps, KbdSize } from './components/kbd/kbd.jsx';
 export { Kbd } from './components/kbd/kbd.jsx';
 
+export type {
+  LabelOptionalProps,
+  LabelProps,
+  LabelRequiredProps,
+} from './components/label/label.jsx';
+export { Label, LabelOptional, LabelRequired } from './components/label/label.jsx';
+
 export type { MessageProps, MessageType, MessageVariant } from './components/message/message.jsx';
 export { Message } from './components/message/message.jsx';
 

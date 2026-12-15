@@ -67,6 +67,11 @@
       "solid": "./dist/source/components/kbd/kbd.jsx",
       "default": "./dist/kbd.js"
     },
+    "./label": {
+      "types": "./dist/source/components/label/label.d.ts",
+      "solid": "./dist/source/components/label/label.jsx",
+      "default": "./dist/label.js"
+    },
     "./message": {
       "types": "./dist/source/components/message/message.d.ts",
       "solid": "./dist/source/components/message/message.jsx",

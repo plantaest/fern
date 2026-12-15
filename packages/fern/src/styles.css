@@ -12,6 +12,7 @@
 @import "./components/collapsible/collapsible.css" layer(components);
 @import "./components/input/input.css" layer(components);
 @import "./components/kbd/kbd.css" layer(components);
+@import "./components/label/label.css" layer(components);
 @import "./components/message/message.css" layer(components);
 @import "./components/pagination/pagination.css" layer(components);
 @import "./components/progress/progress.css" layer(components);
