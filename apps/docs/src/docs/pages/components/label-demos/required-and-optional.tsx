@@ -3,7 +3,7 @@ import { Label, LabelOptional, LabelRequired } from '@taxonlabs/fern/label';
 
 export default function LabelRequiredAndOptionalDemo() {
   return (
-    <div class="grid w-full max-w-xs gap-4">
+    <div class="grid w-full max-w-xs gap-6">
       <div class="grid gap-2">
         <Label for="new-title">
           New title <LabelRequired />

@@ -71,6 +71,23 @@ export {
   CollapsibleTrigger,
 } from './components/collapsible/collapsible.jsx';
 
+export type {
+  FieldContentProps,
+  FieldDescriptionProps,
+  FieldGroupProps,
+  FieldMessageProps,
+  FieldOrientation,
+  FieldProps,
+  FieldStatus,
+} from './components/field/field.jsx';
+export {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldMessage,
+} from './components/field/field.jsx';
+
 export type { IconProps } from './components/icon/icon.jsx';
 export { Icon } from './components/icon/icon.jsx';
 

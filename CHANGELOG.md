@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- A reusable Solid package with AspectRatio, Avatar, Badge, Button, ButtonGroup, Card, Collapsible, Input, Kbd, Label, Message, Pagination, Progress, Separator, Skeleton, Spinner, Tabs, Toast, ToggleButton, ToggleButtonGroup, decorative Codex Icons, public types, and compiled CSS.
+- A reusable Solid package with AspectRatio, Avatar, Badge, Button, ButtonGroup, Card, Collapsible, Field, Input, Kbd, Label, Message, Pagination, Progress, Separator, Skeleton, Spinner, Tabs, Toast, ToggleButton, ToggleButtonGroup, decorative Codex Icons, public types, and compiled CSS.
 - Light and Dark themes preserving Codex 2.8.0 colors and semantic roles, scoped to `.fern`. Independent typography tokens, shared spacing, radius, and transition tokens, document styles with visited link states and adjustable block spacing through `.fern-prose`, color data, and an optional Tailwind 4 adapter.
 - The Tailwind adapter provides utilities for the Codex palette and semantic color roles.
 - Avatar with image fallbacks, presence indicators, overlapping groups, and polymorphic rendering.
@@ -11,6 +11,7 @@
 - ButtonGroup with joined buttons in horizontal or vertical layouts.
 - Card with composable sections, a CardMedia component with three positions, and native link rendering.
 - Collapsible disclosures that preserve content and form values when closed.
+- Field with linked labels, descriptions, validation messages, and responsive form layouts.
 - Input with outline and soft variants, three sizes, and native text, number, date, and time fields.
 - Label with composable LabelRequired and LabelOptional indicators and disabled styling.
 - Message with five block variants, four feedback types, an inline layout, optional titles and custom icons, and an app-controlled close button.

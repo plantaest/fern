@@ -1,0 +1,59 @@
+.fern-field-group,
+.fern-field,
+.fern-field-content {
+  display: grid;
+  min-inline-size: 0;
+  gap: calc(var(--fern-spacing) * 2);
+  overflow-wrap: anywhere;
+}
+
+.fern-field-group,
+.fern-field-content {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fern-field-group {
+  container: fern-field-group / inline-size;
+  gap: calc(var(--fern-spacing) * 6);
+}
+
+.fern-field-description {
+  color: var(--fern-field-description-color, var(--fern-color-subtle));
+  font:
+    var(--fern-font-weight-normal) var(--fern-font-size-small) / var(--fern-line-height-small)
+    var(--fern-font-sans);
+}
+
+.fern-field {
+  --fern-field-columns: minmax(0, 1fr);
+  --fern-field-column: auto;
+  --fern-field-description-color: var(--fern-color-subtle);
+
+  grid-template-columns: var(--fern-field-columns);
+  column-gap: calc(var(--fern-spacing) * 4);
+  align-items: start;
+
+  & > :not(:first-child) {
+    grid-column: var(--fern-field-column);
+  }
+
+  & > .fern-label:first-child {
+    align-self: center;
+  }
+
+  &[data-disabled] {
+    --fern-field-description-color: var(--fern-color-disabled);
+  }
+}
+
+.fern-field-orientation--horizontal {
+  --fern-field-columns: minmax(0, 1fr) minmax(0, 2fr);
+  --fern-field-column: 2;
+}
+
+@container fern-field-group (min-width: 30rem) {
+  .fern-field-orientation--responsive {
+    --fern-field-columns: minmax(0, 1fr) minmax(0, 2fr);
+    --fern-field-column: 2;
+  }
+}

@@ -1,0 +1,110 @@
+---
+title: Field
+description: Connect a form control with its label, instructions, and validation messages.
+---
+
+import { Example } from '../../ui';
+import {
+  fieldBasicExample,
+  fieldRequiredAndOptionalExample,
+  fieldDescriptionsExample,
+  fieldValidationExample,
+  fieldStatusesExample,
+  fieldDisabledExample,
+  fieldOrientationExample,
+  fieldResponsiveExample,
+  fieldCharacterCounterExample,
+} from './field-examples';
+
+## Examples
+
+### Basic
+
+Place a [Label](/components/label) and an [Input](/components/input) inside `Field`. Click the label to focus the input.
+
+<Example demo={fieldBasicExample} />
+
+### Required and optional
+
+Use `LabelRequired` or `LabelOptional` to mark a field. Set `required` on the input for browser validation.
+
+<Example demo={fieldRequiredAndOptionalExample} />
+
+### Descriptions
+
+Place a `FieldDescription` above the input to explain its purpose and another below it for formatting rules or limits.
+
+<Example demo={fieldDescriptionsExample} />
+
+### Validation
+
+Check the empty field, then enter a title and try again. The form sets `status` on submit and clears the feedback as you type.
+
+<Example demo={fieldValidationExample} />
+
+### Statuses
+
+`FieldMessage` uses the field's status to display an inline [Message](/components/message). Only `"error"` marks the input as invalid.
+
+<Example demo={fieldStatusesExample} />
+
+### Disabled
+
+Set `disabled` on the field to disable the input and dim its label and description. For a value users can still focus and copy, set `readonly` on the input.
+
+<Example demo={fieldDisabledExample} />
+
+### Orientation
+
+Fields stack vertically by default. Use `orientation="horizontal"` to place the label beside the input.
+
+<Example demo={fieldOrientationExample} />
+
+### Responsive
+
+Set `orientation="responsive"` to switch to two columns when the `FieldGroup` is at least 30rem wide. Resize the group to try it.
+
+<Example demo={fieldResponsiveExample} />
+
+### Character counter
+
+Combine a hint and a live character count in `FieldDescription`.
+
+<Example demo={fieldCharacterCounterExample} />
+
+## API Reference
+
+### Field
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="api-reference" tabindex="0">
+
+| Prop          | Type                                                                       | Default      | Description                                                                                              |
+| ------------- | -------------------------------------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------- |
+| `orientation` | <code>"vertical"<br />\| "horizontal"<br />\| "responsive"</code>          | `"vertical"` | Controls the layout. Responsive fields stay vertical outside a `FieldGroup`.                             |
+| `status`      | <code>"default"<br />\| "error"<br />\| "warning"<br />\| "success"</code> | `"default"`  | Set by the application to display validation feedback. An error sets `aria-invalid="true"` on the input. |
+| `disabled`    | `boolean`                                                                  | `false`      | Disables the input and dims the label and description.                                                   |
+| `children`    | JSX                                                                        | —            | One control with its label, descriptions, and feedback.                                                  |
+| `...props`    | Native `div` props                                                         | —            | Forwards attributes, events, and the ref to the field container.                                         |
+
+</div>
+
+### FieldGroup
+
+Groups fields with consistent spacing and provides the container for responsive layouts. Use a native `fieldset` and `legend` when controls need a shared accessible name.
+
+### FieldContent
+
+Stacks its children in one column. Use it on either side of a horizontal field.
+
+### FieldDescription
+
+Renders supporting text or JSX. Each description contributes to the input's accessible description.
+
+### FieldMessage
+
+Displays feedback for `"error"`, `"warning"`, or `"success"`. The default status hides the message and removes its automatic link to the input.
+
+## Accessibility
+
+- Use one Fern `Input` per `Field`. Fern pairs the label and input automatically. To choose your own ID, set both `for` on the label and `id` on the input.
+- After hydration, Fern links descriptions and visible messages to the input automatically. For static HTML, give each one an `id` and list those IDs in the input's `aria-describedby`.

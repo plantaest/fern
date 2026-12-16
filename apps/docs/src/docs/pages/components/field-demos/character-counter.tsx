@@ -1,0 +1,22 @@
+import { Field, FieldDescription } from '@taxonlabs/fern/field';
+import { Input } from '@taxonlabs/fern/input';
+import { Label } from '@taxonlabs/fern/label';
+import { createSignal } from 'solid-js';
+
+export default function FieldCharacterCounterDemo() {
+  const [length, setLength] = createSignal(0);
+  const limit = 100;
+
+  return (
+    <Field class="w-full max-w-sm">
+      <Label>Edit summary</Label>
+      <Input maxlength={limit} onInput={(event) => setLength(event.currentTarget.value.length)} />
+      <FieldDescription class="flex justify-between gap-2">
+        <bdi>Keep it brief.</bdi>
+        <span dir="ltr">
+          {length()} / {limit}
+        </span>
+      </FieldDescription>
+    </Field>
+  );
+}

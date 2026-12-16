@@ -1,5 +1,6 @@
 import type { JSX } from '@solidjs/web';
-import { omit } from 'solid-js';
+import { omit, useContext } from 'solid-js';
+import { FieldContext } from '../field/field-context.js';
 
 export type LabelProps = JSX.IntrinsicElements['label'] & {
   disabled?: boolean;
@@ -10,14 +11,15 @@ export type LabelOptionalProps = JSX.IntrinsicElements['bdi'];
 
 /** A native label for a form control. */
 export function Label(props: LabelProps) {
+  const field = useContext(FieldContext);
   const rest = omit(props, 'for', 'class', 'children', 'disabled');
 
   return (
     <label
       {...rest}
-      for={props.for}
+      for={props.for ?? field?.controlId()}
       class={['fern-label', props.class]}
-      data-disabled={props.disabled ? '' : undefined}
+      data-disabled={props.disabled || field?.disabled() ? '' : undefined}
     >
       {props.children}
     </label>

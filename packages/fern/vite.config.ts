@@ -15,6 +15,7 @@ export default defineConfig({
         'button-group': 'src/components/button-group/button-group.tsx',
         card: 'src/components/card/card.tsx',
         collapsible: 'src/components/collapsible/collapsible.tsx',
+        field: 'src/components/field/field.tsx',
         icon: 'src/components/icon/icon.tsx',
         input: 'src/components/input/input.tsx',
         kbd: 'src/components/kbd/kbd.tsx',

@@ -52,6 +52,11 @@
       "solid": "./dist/source/components/collapsible/collapsible.jsx",
       "default": "./dist/collapsible.js"
     },
+    "./field": {
+      "types": "./dist/source/components/field/field.d.ts",
+      "solid": "./dist/source/components/field/field.jsx",
+      "default": "./dist/field.js"
+    },
     "./icon": {
       "types": "./dist/source/components/icon/icon.d.ts",
       "solid": "./dist/source/components/icon/icon.jsx",
