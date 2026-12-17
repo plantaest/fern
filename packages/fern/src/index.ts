@@ -88,6 +88,9 @@ export {
   FieldMessage,
 } from './components/field/field.jsx';
 
+export type { FieldsetLegendProps, FieldsetProps } from './components/fieldset/fieldset.jsx';
+export { Fieldset, FieldsetLegend } from './components/fieldset/fieldset.jsx';
+
 export type { IconProps } from './components/icon/icon.jsx';
 export { Icon } from './components/icon/icon.jsx';
 

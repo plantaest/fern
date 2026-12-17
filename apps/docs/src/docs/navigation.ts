@@ -13,6 +13,7 @@ import CollapsiblePage, {
   frontmatter as collapsibleMetadata,
 } from './pages/components/collapsible.mdx';
 import FieldPage, { frontmatter as fieldMetadata } from './pages/components/field.mdx';
+import FieldsetPage, { frontmatter as fieldsetMetadata } from './pages/components/fieldset.mdx';
 import InputPage, { frontmatter as inputMetadata } from './pages/components/input.mdx';
 import KbdPage, { frontmatter as kbdMetadata } from './pages/components/kbd.mdx';
 import LabelPage, { frontmatter as labelMetadata } from './pages/components/label.mdx';
@@ -157,6 +158,14 @@ export const pages = [
     description: fieldMetadata.description,
     sections: ['Examples', 'API Reference', 'Accessibility'],
     component: FieldPage,
+  },
+  {
+    path: '/components/fieldset',
+    group: 'Components',
+    title: fieldsetMetadata.title,
+    description: fieldsetMetadata.description,
+    sections: ['Examples', 'API Reference', 'Accessibility'],
+    component: FieldsetPage,
   },
   {
     path: '/components/input',

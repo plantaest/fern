@@ -1,0 +1,33 @@
+.fern-fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(var(--fern-spacing) * 4);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  /* Native disabled fieldsets leave controls in the first legend enabled. */
+  &:disabled > :not(legend:first-of-type) {
+    &:is(.fern-label, .fern-field-description),
+    & :is(.fern-label, .fern-label-required, .fern-label-optional, .fern-field-description) {
+      color: var(--fern-color-disabled);
+    }
+  }
+}
+
+.fern-fieldset-legend {
+  max-inline-size: 100%;
+  margin-block-end: calc(var(--fern-spacing) * 4);
+  padding: 0;
+  overflow-wrap: anywhere;
+
+  font:
+    var(--fern-font-weight-semibold) var(--fern-font-size-medium) / var(--fern-line-height-medium)
+    var(--fern-font-sans);
+  color: var(--fern-color-base);
+
+  &:has(+ .fern-field-description) {
+    margin-block-end: calc(var(--fern-spacing) * 2);
+  }
+}

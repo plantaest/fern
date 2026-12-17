@@ -1,0 +1,54 @@
+---
+title: Fieldset
+description: Group related form controls under a shared name.
+---
+
+import { Example } from '../../ui';
+import {
+  fieldsetBasicExample,
+  fieldsetDisabledExample,
+  fieldsetWithADescriptionExample,
+} from './fieldset-examples';
+
+## Examples
+
+### Basic
+
+Use `FieldsetLegend` to name the group and [FieldGroup](/components/field#fieldgroup) to space the fields.
+
+<Example demo={fieldsetBasicExample} />
+
+### Disabled
+
+Set `disabled` on the fieldset to disable its controls together. Enable the filters, enter a value, then disable them again.
+
+<Example demo={fieldsetDisabledExample} />
+
+### With a description
+
+Link shared instructions to the fieldset with `aria-describedby`. Use the `id` of the [FieldDescription](/components/field#fielddescription) as its value.
+
+<Example demo={fieldsetWithADescriptionExample} />
+
+## API Reference
+
+### Fieldset
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="api-reference" tabindex="0">
+
+| Prop       | Type                    | Default | Description                                                         |
+| ---------- | ----------------------- | ------- | ------------------------------------------------------------------- |
+| `disabled` | `boolean`               | `false` | Disables form controls except those inside the first `legend`.      |
+| `children` | JSX                     | —       | A legend followed by the group's content.                           |
+| `...props` | Native `fieldset` props | —       | Forwards attributes, events, and the ref to the `fieldset` element. |
+
+</div>
+
+### FieldsetLegend
+
+Renders a native `legend` and accepts its HTML attributes, events, and ref.
+
+## Accessibility
+
+- Place `FieldsetLegend` first inside `Fieldset`. Give each control its own [Label](/components/label).
+- Disabled controls leave the Tab order and their values are omitted from form submissions. Keep the control that enables the group outside the fieldset or inside its first legend.

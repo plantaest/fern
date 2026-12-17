@@ -22,6 +22,7 @@ const styles = (
       'src/components/button-group/button-group.css',
       'src/components/card/card.css',
       'src/components/field/field.css',
+      'src/components/fieldset/fieldset.css',
       'src/components/input/input.css',
       'src/components/kbd/kbd.css',
       'src/components/label/label.css',

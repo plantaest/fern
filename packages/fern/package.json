@@ -57,6 +57,11 @@
       "solid": "./dist/source/components/field/field.jsx",
       "default": "./dist/field.js"
     },
+    "./fieldset": {
+      "types": "./dist/source/components/fieldset/fieldset.d.ts",
+      "solid": "./dist/source/components/fieldset/fieldset.jsx",
+      "default": "./dist/fieldset.js"
+    },
     "./icon": {
       "types": "./dist/source/components/icon/icon.d.ts",
       "solid": "./dist/source/components/icon/icon.jsx",
