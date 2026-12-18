@@ -1,6 +1,6 @@
 import { render } from '@solidjs/web';
 import { createSignal, flush } from 'solid-js';
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createToastManager, Toast, ToastProvider, toast } from './toast';
 
 const cleanups: (() => void)[] = [];
@@ -30,6 +30,11 @@ function mount(view: Parameters<typeof render>[0]) {
 function contents(host: HTMLElement) {
   return [...host.querySelectorAll('.fern-toast-message')].map((item) => item.textContent);
 }
+
+beforeEach(() => {
+  // Keep dismissals synchronous unless the test opts into motion.
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+});
 
 afterEach(() => {
   for (const cleanup of cleanups.splice(0)) {

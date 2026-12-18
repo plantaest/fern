@@ -32,7 +32,7 @@ Import components and their types from `@taxonlabs/fern` or a component subpath 
 
 ## Styling
 
-Keep components inside `.fern` and select `data-theme="light"` or `data-theme="dark"`. Both themes share the same `--fern-*` contract and preserve Codex 2.8.0 color values and semantic roles. Numbered color tokens use names such as `--fern-color-red-300`.
+Keep components inside `.fern` and select `data-theme="light"` or `data-theme="dark"`. Both themes share the same `--fern-*` contract and preserve Codex 2.9.0 color values and semantic roles. Numbered color tokens use names such as `--fern-color-red-300`.
 
 Component `class` props accept Solid's class syntax, including strings, arrays, and conditional objects such as `class={['preview', { muted: isMuted() }]}`. Custom components passed to `as` forward the Solid `class` value to their element.
 

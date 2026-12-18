@@ -3,7 +3,7 @@
 ## Unreleased
 
 - A reusable Solid package with AspectRatio, Avatar, Badge, Button, ButtonGroup, Card, Collapsible, Field, Fieldset, Input, Kbd, Label, Message, Pagination, Progress, Separator, Skeleton, Spinner, Tabs, Textarea, Toast, ToggleButton, ToggleButtonGroup, decorative Codex Icons, public types, and compiled CSS.
-- Light and Dark themes preserving Codex 2.8.0 colors and semantic roles, scoped to `.fern`. Independent typography tokens, shared spacing, radius, and transition tokens, document styles with visited link states and adjustable block spacing through `.fern-prose`, color data, and an optional Tailwind 4 adapter.
+- Light and Dark themes preserving Codex 2.9.0 colors and semantic roles, scoped to `.fern`. Independent typography tokens, shared spacing, radius, and transition tokens, document styles with visited link states and adjustable block spacing through `.fern-prose`, color data, and an optional Tailwind 4 adapter.
 - The Tailwind adapter provides utilities for the Codex palette and semantic color roles.
 - Avatar with image fallbacks, presence indicators, overlapping groups, and polymorphic rendering.
 - Badge with five variants, six statuses, three sizes, icon composition, and native link rendering.

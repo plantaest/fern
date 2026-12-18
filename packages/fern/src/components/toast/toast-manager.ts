@@ -5,12 +5,7 @@ import type { MessageType } from '../message/message.jsx';
 export type ToastType = MessageType;
 export type ToastCloseReason = 'close' | 'timeout' | 'action' | 'programmatic';
 export type ToastPlacement =
-  | 'top'
-  | 'top-start'
-  | 'top-end'
-  | 'bottom'
-  | 'bottom-start'
-  | 'bottom-end';
+  'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end';
 
 type ToastContent = { title: string; message?: string } | { title?: string; message: string };
 
