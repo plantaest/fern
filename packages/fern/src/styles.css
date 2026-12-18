@@ -12,6 +12,7 @@
 @import "./components/collapsible/collapsible.css" layer(components);
 @import "./components/field/field.css" layer(components);
 @import "./components/fieldset/fieldset.css" layer(components);
+@import "./components/input/input-base.css" layer(components);
 @import "./components/input/input.css" layer(components);
 @import "./components/kbd/kbd.css" layer(components);
 @import "./components/label/label.css" layer(components);
@@ -22,6 +23,7 @@
 @import "./components/skeleton/skeleton.css" layer(components);
 @import "./components/spinner/spinner.css" layer(components);
 @import "./components/tabs/tabs.css" layer(components);
+@import "./components/textarea/textarea.css" layer(components);
 @import "./components/toast/toast.css" layer(components);
 @import "./components/toggle-button/toggle-button.css" layer(components);
 @import "./components/toggle-button-group/toggle-button-group.css" layer(components);

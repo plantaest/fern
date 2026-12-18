@@ -3,27 +3,19 @@ import { createSignal, flush, Show } from 'solid-js';
 import { expect, it } from 'vitest';
 import { Input } from '../input/input';
 import { Label } from '../label/label';
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldMessage,
-  type FieldStatus,
-} from './field';
+import { Field, FieldDescription, FieldGroup, FieldMessage, type FieldStatus } from './field';
 
-it('links each label and description only to its own input across layout changes', () => {
+it('links each label and description only to its own input', () => {
   const host = document.createElement('div');
-  const [horizontal, setHorizontal] = createSignal(false);
   const dispose = render(
     () => (
       <FieldGroup>
-        <Field orientation={horizontal() ? 'horizontal' : 'vertical'}>
+        <Field>
           <Label>Title</Label>
-          <FieldContent>
+          <div>
             <Input />
             <FieldDescription>Enter a title.</FieldDescription>
-          </FieldContent>
+          </div>
         </Field>
         <Field>
           <Label>Summary</Label>
@@ -44,12 +36,6 @@ it('links each label and description only to its own input across layout changes
     expect(title.id).not.toBe(summary.id);
     expect(title.getAttribute('aria-describedby')).toBe(description.id);
     expect(summary.hasAttribute('aria-describedby')).toBe(false);
-
-    title.value = 'Hanoi';
-    setHorizontal(true);
-    flush();
-    expect(host.querySelector('.fern-field-orientation--horizontal input')).toBe(title);
-    expect(title.value).toBe('Hanoi');
   } finally {
     dispose();
   }

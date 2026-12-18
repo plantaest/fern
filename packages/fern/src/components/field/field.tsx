@@ -1,35 +1,20 @@
 import type { JSX } from '@solidjs/web';
-import { cva, type VariantProps } from 'class-variance-authority';
 import { createEffect, createSignal, createUniqueId, omit, Show, useContext } from 'solid-js';
 import { Message } from '../message/message.jsx';
 import { FieldContext, type FieldStatus } from './field-context.js';
 
 export type { FieldStatus };
 
-const fieldVariants = cva('fern-field', {
-  variants: {
-    orientation: {
-      vertical: null,
-      horizontal: 'fern-field-orientation--horizontal',
-      responsive: 'fern-field-orientation--responsive',
-    },
-  },
-  defaultVariants: { orientation: 'vertical' },
-});
-
-export type FieldOrientation = NonNullable<VariantProps<typeof fieldVariants>['orientation']>;
 export type FieldProps = JSX.HTMLAttributes<HTMLDivElement> & {
-  orientation?: FieldOrientation;
   status?: FieldStatus;
   disabled?: boolean;
 };
 export type FieldGroupProps = JSX.HTMLAttributes<HTMLDivElement>;
-export type FieldContentProps = JSX.HTMLAttributes<HTMLDivElement>;
 export type FieldDescriptionProps = JSX.HTMLAttributes<HTMLDivElement>;
 export type FieldMessageProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'title' | 'onClose'>;
 
 export function Field(props: FieldProps) {
-  const rest = omit(props, 'class', 'orientation', 'status', 'disabled', 'children');
+  const rest = omit(props, 'class', 'status', 'disabled', 'children');
   const fallbackId = createUniqueId();
   const [inputId, setInputId] = createSignal<string>();
   const [descriptions, setDescriptions] = createSignal<{ element: HTMLElement; id: string }[]>([]);
@@ -42,7 +27,7 @@ export function Field(props: FieldProps) {
     };
   }
 
-  function describedBy(external?: string) {
+  function ariaDescribedBy(external?: string) {
     // A conditional description can mount before an existing one in the reading order.
     const items = [...descriptions()].sort((a, b) =>
       a.element.compareDocumentPosition(b.element) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
@@ -60,14 +45,14 @@ export function Field(props: FieldProps) {
     disabled: () => !!props.disabled,
     status: () => props.status ?? 'default',
     register,
-    describedBy,
+    ariaDescribedBy,
   };
 
   return (
     <FieldContext value={context}>
       <div
         {...rest}
-        class={[fieldVariants({ orientation: props.orientation }), props.class]}
+        class={['fern-field', props.class]}
         data-disabled={props.disabled ? '' : undefined}
         data-status={context.status()}
       >
@@ -80,11 +65,6 @@ export function Field(props: FieldProps) {
 export function FieldGroup(props: FieldGroupProps) {
   const rest = omit(props, 'class');
   return <div {...rest} class={['fern-field-group', props.class]} />;
-}
-
-export function FieldContent(props: FieldContentProps) {
-  const rest = omit(props, 'class');
-  return <div {...rest} class={['fern-field-content', props.class]} />;
 }
 
 function useDescription(props: FieldDescriptionProps, visible = () => true) {

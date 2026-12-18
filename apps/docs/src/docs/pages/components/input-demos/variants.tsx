@@ -1,20 +1,22 @@
+import { Field, FieldGroup } from '@taxonlabs/fern/field';
 import { Input } from '@taxonlabs/fern/input';
+import { Label } from '@taxonlabs/fern/label';
 
 export default function InputVariantsDemo() {
   return (
-    <div class="flex flex-wrap justify-center gap-4">
-      <label for="input-outline" class="grid w-52 max-w-full gap-2 text-small">
-        <span>
+    <FieldGroup class="w-full max-w-sm">
+      <Field>
+        <Label>
           Page title <code>outline</code>
-        </span>
-        <Input id="input-outline" defaultValue="Wikipedia" />
-      </label>
-      <label for="input-soft" class="grid w-52 max-w-full gap-2 text-small">
-        <span>
+        </Label>
+        <Input defaultValue="Wikipedia" />
+      </Field>
+      <Field>
+        <Label>
           Page title <code>soft</code>
-        </span>
-        <Input id="input-soft" variant="soft" defaultValue="Wikipedia" />
-      </label>
-    </div>
+        </Label>
+        <Input variant="soft" defaultValue="Wikipedia" />
+      </Field>
+    </FieldGroup>
   );
 }

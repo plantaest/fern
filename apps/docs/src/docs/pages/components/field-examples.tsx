@@ -6,12 +6,8 @@ import FieldDescriptionsDemo from './field-demos/descriptions';
 import descriptionsSource from './field-demos/descriptions.tsx?raw';
 import FieldDisabledDemo from './field-demos/disabled';
 import disabledSource from './field-demos/disabled.tsx?raw';
-import FieldOrientationDemo from './field-demos/orientation';
-import orientationSource from './field-demos/orientation.tsx?raw';
 import FieldRequiredAndOptionalDemo from './field-demos/required-and-optional';
 import requiredAndOptionalSource from './field-demos/required-and-optional.tsx?raw';
-import FieldResponsiveDemo from './field-demos/responsive';
-import responsiveSource from './field-demos/responsive.tsx?raw';
 import FieldStatusesDemo from './field-demos/statuses';
 import statusesSource from './field-demos/statuses.tsx?raw';
 import FieldValidationDemo from './field-demos/validation';
@@ -45,16 +41,6 @@ export const fieldStatusesExample = {
 export const fieldDisabledExample = {
   component: FieldDisabledDemo,
   source: disabledSource,
-};
-
-export const fieldOrientationExample = {
-  component: FieldOrientationDemo,
-  source: orientationSource,
-};
-
-export const fieldResponsiveExample = {
-  component: FieldResponsiveDemo,
-  source: responsiveSource,
 };
 
 export const fieldCharacterCounterExample = {

@@ -1,0 +1,28 @@
+.fern-textarea {
+  --fern-textarea-padding: calc(var(--fern-spacing) * 2);
+  --fern-textarea-rows: 3;
+
+  /* Keep all rows visible, including padding and both borders. */
+  min-block-size: calc(var(--fern-textarea-rows) * 1lh + 2 * var(--fern-textarea-padding) + 2px);
+  padding-block: var(--fern-textarea-padding);
+  line-height: var(--fern-line-height-small);
+  resize: vertical;
+}
+
+.fern-textarea-size--sm {
+  --fern-textarea-padding: var(--fern-spacing);
+}
+
+.fern-textarea-size--lg {
+  --fern-textarea-padding: calc(var(--fern-spacing) * 3);
+
+  line-height: var(--fern-line-height-medium);
+}
+
+@supports (field-sizing: content) {
+  .fern-textarea[data-autosize] {
+    field-sizing: content;
+    inline-size: 100%;
+    resize: none;
+  }
+}

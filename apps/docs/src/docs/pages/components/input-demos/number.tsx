@@ -1,10 +1,12 @@
+import { Field } from '@taxonlabs/fern/field';
 import { Input } from '@taxonlabs/fern/input';
+import { Label } from '@taxonlabs/fern/label';
 
 export default function InputNumberDemo() {
   return (
-    <label for="results-per-page" class="grid w-52 max-w-full gap-2 text-small">
-      Results per page
-      <Input id="results-per-page" type="number" min={10} max={100} step={10} defaultValue={20} />
-    </label>
+    <Field class="w-52 max-w-full">
+      <Label>Results per page</Label>
+      <Input type="number" min={10} max={100} step={10} defaultValue={20} />
+    </Field>
   );
 }

@@ -7,6 +7,6 @@ export const FieldContext = createContext<{
   setInputId: (id: string | undefined) => void;
   disabled: () => boolean;
   status: () => FieldStatus;
-  describedBy: (external?: string) => string | undefined;
+  ariaDescribedBy: (external?: string) => string | undefined;
   register: (element: HTMLElement, id: string) => () => void;
 } | null>(null);

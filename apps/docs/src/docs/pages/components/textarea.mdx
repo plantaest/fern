@@ -1,0 +1,111 @@
+---
+title: Textarea
+description: Enter and edit multiple lines of plain text.
+---
+
+import { Example } from '../../ui';
+import {
+  TextareaPlayground,
+  textareaVariantsExample,
+  textareaSizesExample,
+  textareaDisabledAndReadOnlyExample,
+  textareaUncontrolledExample,
+  textareaControlledExample,
+  textareaCustomRowsExample,
+  textareaResizeExample,
+  textareaAutosizeExample,
+  textareaCharacterCounterExample,
+  textareaValidationExample,
+} from './textarea-examples';
+
+## Playground
+
+<TextareaPlayground />
+
+## Examples
+
+### Variants
+
+<Example demo={textareaVariantsExample} />
+
+### Sizes
+
+`size` changes the text size and padding. All three textareas start with three rows.
+
+<Example demo={textareaSizesExample} />
+
+### Disabled and read-only
+
+You can focus a read-only textarea, copy its text, and submit its value. Disabled textareas are skipped by Tab and omitted from form submissions.
+
+<Example demo={textareaDisabledAndReadOnlyExample} />
+
+### Uncontrolled
+
+Use `defaultValue` for the initial note and read it from `FormData` when the form is submitted.
+
+<Example demo={textareaUncontrolledExample} />
+
+### Controlled
+
+Use `value` and `onInput` to update the preview as you type.
+
+<Example demo={textareaControlledExample} />
+
+### Custom rows
+
+Set `rows` to reserve space for a longer draft. Users can make the textarea taller but cannot shrink it below that minimum.
+
+<Example demo={textareaCustomRowsExample} />
+
+### Resize
+
+Textareas resize vertically by default. Use the CSS `resize` property to control how users can resize them.
+
+<Example demo={textareaResizeExample} />
+
+### Autosize
+
+Paste several lines, then delete them to see the textarea grow and shrink back to two rows. Browsers without [field-sizing: content](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing) keep the usual scrolling and resizing behavior.
+
+<Example demo={textareaAutosizeExample} />
+
+### Character counter
+
+Use `maxlength` to limit the note and [FieldDescription](/components/field#fielddescription) to show the count.
+
+<Example demo={textareaCharacterCounterExample} />
+
+### Validation
+
+Check an empty reply to see the error. [Field](/components/field) links the message to the textarea and marks it as invalid.
+
+<Example demo={textareaValidationExample} />
+
+## API Reference
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="api-reference" tabindex="0">
+
+| Prop           | Type                                         | Default     | Description                                                                             |
+| -------------- | -------------------------------------------- | ----------- | --------------------------------------------------------------------------------------- |
+| `variant`      | `"outline" \| "soft"`                        | `"outline"` | Selects the visual style.                                                               |
+| `size`         | `"sm"`<br />`\| "default"`<br />`\| "lg"`    | `"default"` | Sets the text size and padding.                                                         |
+| `rows`         | `number`                                     | `3`         | Sets the initial and minimum number of visible rows.                                    |
+| `autosize`     | `boolean`                                    | `false`     | Adjusts the height to fit the text and turns off manual resizing in supported browsers. |
+| `value`        | `string`                                     | —           | Sets the controlled text.                                                               |
+| `defaultValue` | `string`                                     | —           | Sets the initial text of an uncontrolled textarea.                                      |
+| `onInput`      | `(event: InputEvent) => void`                | —           | Runs when the user edits the text.                                                      |
+| `placeholder`  | `string`                                     | —           | Shows a hint when the textarea is empty.                                                |
+| `maxlength`    | `number`                                     | —           | Limits the length of user input in UTF-16 code units.                                   |
+| `disabled`     | `boolean`                                    | `false`     | Prevents interaction and excludes the value from form submission.                       |
+| `readonly`     | `boolean`                                    | `false`     | Prevents editing while allowing focus and form submission.                              |
+| `aria-invalid` | `boolean`<br />`\| "true"`<br />`\| "false"` | —           | Applies error styles when set to `true` or `"true"`.                                    |
+| `...props`     | Native textarea props                        | —           | Forwards other native attributes, events, and the ref.                                  |
+
+</div>
+
+## Accessibility
+
+- Give the textarea a visible label. Use `placeholder` for a hint or example.
+- Associate instructions and errors using `aria-describedby` or [Field](/components/field#accessibility).
+- Choose enough rows for the expected text. Some mobile browsers do not provide a resize handle.

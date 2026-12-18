@@ -72,17 +72,14 @@ export {
 } from './components/collapsible/collapsible.jsx';
 
 export type {
-  FieldContentProps,
   FieldDescriptionProps,
   FieldGroupProps,
   FieldMessageProps,
-  FieldOrientation,
   FieldProps,
   FieldStatus,
 } from './components/field/field.jsx';
 export {
   Field,
-  FieldContent,
   FieldDescription,
   FieldGroup,
   FieldMessage,
@@ -158,6 +155,13 @@ export type {
   TabsVariant,
 } from './components/tabs/tabs.jsx';
 export { Tabs, TabsContent, TabsList, TabsTrigger } from './components/tabs/tabs.jsx';
+
+export type {
+  TextareaProps,
+  TextareaSize,
+  TextareaVariant,
+} from './components/textarea/textarea.jsx';
+export { Textarea } from './components/textarea/textarea.jsx';
 
 export type {
   ToastCloseReason,

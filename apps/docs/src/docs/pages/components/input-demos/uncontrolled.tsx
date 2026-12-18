@@ -1,5 +1,7 @@
 import { Button } from '@taxonlabs/fern/button';
+import { Field } from '@taxonlabs/fern/field';
 import { Input } from '@taxonlabs/fern/input';
+import { Label } from '@taxonlabs/fern/label';
 import { createSignal } from 'solid-js';
 
 export default function InputUncontrolledDemo() {
@@ -15,10 +17,10 @@ export default function InputUncontrolledDemo() {
       }}
     >
       <div class="flex items-end gap-2">
-        <label for="search-query" class="grid min-w-0 flex-1 gap-2 text-small">
-          Page title
-          <Input id="search-query" type="search" name="query" placeholder="e.g. Hanoi" required />
-        </label>
+        <Field class="flex-1">
+          <Label>Page title</Label>
+          <Input type="search" name="query" placeholder="e.g. Hanoi" required />
+        </Field>
         <Button type="submit" variant="surface">
           Search
         </Button>

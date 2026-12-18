@@ -1,20 +1,22 @@
+import { Field, FieldGroup } from '@taxonlabs/fern/field';
 import { Input } from '@taxonlabs/fern/input';
+import { Label } from '@taxonlabs/fern/label';
 
 export default function InputSizesDemo() {
   return (
-    <div class="flex flex-wrap items-end justify-center gap-4">
-      <label for="input-small" class="grid w-40 max-w-full gap-2 text-small">
-        Small
-        <Input id="input-small" size="sm" defaultValue="Wikipedia" />
-      </label>
-      <label for="input-default" class="grid w-40 max-w-full gap-2 text-small">
-        Default
-        <Input id="input-default" defaultValue="Wikipedia" />
-      </label>
-      <label for="input-large" class="grid w-40 max-w-full gap-2 text-small">
-        Large
-        <Input id="input-large" size="lg" defaultValue="Wikipedia" />
-      </label>
-    </div>
+    <FieldGroup class="w-full max-w-sm">
+      <Field>
+        <Label>Small</Label>
+        <Input size="sm" defaultValue="Wikipedia" />
+      </Field>
+      <Field>
+        <Label>Default</Label>
+        <Input defaultValue="Wikipedia" />
+      </Field>
+      <Field>
+        <Label>Large</Label>
+        <Input size="lg" defaultValue="Wikipedia" />
+      </Field>
+    </FieldGroup>
   );
 }

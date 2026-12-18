@@ -1,7 +1,7 @@
 import type { JSX } from '@solidjs/web';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { createEffect, omit, useContext } from 'solid-js';
-import { FieldContext } from '../field/field-context.js';
+import { omit } from 'solid-js';
+import { useFieldControl } from '../field/field-control.js';
 
 const inputVariants = cva('fern-input', {
   variants: {
@@ -43,7 +43,7 @@ export interface InputProps
 
 /** A native single-line input for text, numbers, and date or time values. */
 export function Input(props: InputProps) {
-  const field = useContext(FieldContext);
+  const field = useFieldControl(props);
   const rest = omit(
     props,
     'variant',
@@ -56,36 +56,14 @@ export function Input(props: InputProps) {
     'aria-describedby',
   );
 
-  if (field) {
-    createEffect(
-      () => props.id,
-      (id) => {
-        field.setInputId(id || undefined);
-        return () => field.setInputId(undefined);
-      },
-    );
-  }
-
-  const ariaInvalid = () => {
-    if (field?.status() === 'error') {
-      return 'true';
-    }
-    const value = props['aria-invalid'];
-    return typeof value === 'boolean' ? (value ? 'true' : 'false') : value;
-  };
-
   return (
     <input
       type={props.type ?? 'text'}
       {...rest}
-      id={props.id || field?.controlId()}
-      disabled={props.disabled || field?.disabled()}
-      aria-describedby={
-        field
-          ? field.describedBy(props['aria-describedby'] || undefined)
-          : props['aria-describedby']
-      }
-      aria-invalid={ariaInvalid()}
+      id={field.id()}
+      disabled={field.disabled()}
+      aria-describedby={field.ariaDescribedBy()}
+      aria-invalid={field.ariaInvalid()}
       size={typeof props.size === 'number' ? props.size : undefined}
       class={[
         inputVariants({

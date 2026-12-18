@@ -1,0 +1,78 @@
+.fern-input,
+.fern-textarea {
+  --fern-input-border: var(--fern-border-color-interactive);
+  --fern-input-border-hover: var(--fern-border-color-interactive--hover);
+  --fern-input-border-error: var(--fern-border-color-error);
+  --fern-input-border-disabled: var(--fern-border-color-disabled);
+  --fern-input-background: var(--fern-background-color-base);
+
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-inline: calc(var(--fern-spacing) * 3);
+
+  border: 1px solid var(--fern-input-border);
+  border-radius: var(--fern-radius-base);
+  background: var(--fern-input-background);
+  color: var(--fern-color-base);
+
+  font: var(--fern-font-weight-normal) var(--fern-font-size-small) / normal var(--fern-font-sans);
+
+  &::placeholder {
+    color: var(--fern-color-subtle);
+    opacity: 1;
+  }
+
+  &:where(:hover) {
+    border-color: var(--fern-input-border-hover);
+  }
+
+  &:where(:focus) {
+    outline: 2px solid var(--fern-border-color-progressive--focus);
+    outline-offset: -2px;
+  }
+
+  &:where(:read-only) {
+    background: var(--fern-background-color-neutral-subtle);
+  }
+
+  &:where([aria-invalid="true"]) {
+    border-color: var(--fern-input-border-error);
+    background: var(--fern-background-color-error-subtle);
+    color: var(--fern-color-error);
+
+    &:where(:hover:not(:focus)) {
+      border-color: var(--fern-border-color-error--hover);
+    }
+  }
+
+  &:where(:disabled) {
+    border-color: var(--fern-input-border-disabled);
+    background: var(--fern-background-color-disabled-subtle);
+    color: var(--fern-color-disabled-emphasized);
+
+    &::placeholder {
+      color: inherit;
+    }
+  }
+}
+
+.fern-input-variant--soft,
+.fern-textarea-variant--soft {
+  --fern-input-border: transparent;
+  --fern-input-border-hover: var(--fern-border-color-input--hover);
+  --fern-input-border-error: transparent;
+  --fern-input-border-disabled: transparent;
+  --fern-input-background: var(--fern-background-color-neutral);
+}
+
+.fern-input-size--sm,
+.fern-textarea-size--sm {
+  padding-inline: calc(var(--fern-spacing) * 2);
+  font-size: var(--fern-font-size-x-small);
+}
+
+.fern-input-size--lg,
+.fern-textarea-size--lg {
+  padding-inline: calc(var(--fern-spacing) * 4);
+  font-size: var(--fern-font-size-medium);
+}
