@@ -93,7 +93,7 @@ Component styles are in the `components` layer; utilities in the later `utilitie
 
 ## Compatibility and license
 
-The packed package passes strict peer checks in a clean client-rendered app with `solid-js`, `@solidjs/web`, and `@solidjs/signals` `2.0.5` and Kobalte `2.1.0`. SSR and hydration in other applications still need verification.
+The packed package passes strict peer checks in a clean client-rendered app with `solid-js`, `@solidjs/web`, and `@solidjs/signals` `2.0.6` and Kobalte `2.1.1`. SSR and hydration in other applications still need verification.
 
 Run `pnpm release:check` from the repository root to verify strict peer resolution for the packed package.
 

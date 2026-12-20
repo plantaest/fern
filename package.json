@@ -18,8 +18,8 @@
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "3.0.1",
-    "@solidjs/compiler": "2.0.4",
-    "@solidjs/babel-plugin": "2.0.4",
+    "@solidjs/compiler": "2.0.5",
+    "@solidjs/babel-plugin": "2.0.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "@biomejs/biome": "2.6.11",
@@ -27,11 +27,11 @@
   },
   "pnpm": {
     "overrides": {
-      "solid-js": "2.0.5",
-      "@solidjs/web": "2.0.5",
-      "@solidjs/signals": "2.0.5",
-      "@solidjs/compiler": "2.0.4",
-      "@solidjs/babel-plugin": "2.0.4"
+      "solid-js": "2.0.6",
+      "@solidjs/web": "2.0.6",
+      "@solidjs/signals": "2.0.6",
+      "@solidjs/compiler": "2.0.5",
+      "@solidjs/babel-plugin": "2.0.5"
     }
   }
 }

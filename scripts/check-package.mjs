@@ -18,7 +18,7 @@ try {
   const tarball = (await readdir(temp)).find((name) => name.endsWith('.tgz'));
   assert.ok(tarball, 'Expected a packed Fern tarball');
 
-  const solid = '2.0.5';
+  const solid = '2.0.6';
   const files = {
     'package.json': JSON.stringify({
       name: 'fern-clean-consumer',
