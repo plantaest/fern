@@ -87,6 +87,11 @@
       "solid": "./dist/source/components/message/message.jsx",
       "default": "./dist/message.js"
     },
+    "./native-select": {
+      "types": "./dist/source/components/native-select/native-select.d.ts",
+      "solid": "./dist/source/components/native-select/native-select.jsx",
+      "default": "./dist/native-select.js"
+    },
     "./pagination": {
       "types": "./dist/source/components/pagination/pagination.d.ts",
       "solid": "./dist/source/components/pagination/pagination.jsx",

@@ -18,6 +18,9 @@ import InputPage, { frontmatter as inputMetadata } from './pages/components/inpu
 import KbdPage, { frontmatter as kbdMetadata } from './pages/components/kbd.mdx';
 import LabelPage, { frontmatter as labelMetadata } from './pages/components/label.mdx';
 import MessagePage, { frontmatter as messageMetadata } from './pages/components/message.mdx';
+import NativeSelectPage, {
+  frontmatter as nativeSelectMetadata,
+} from './pages/components/native-select.mdx';
 import PaginationPage, {
   frontmatter as paginationMetadata,
 } from './pages/components/pagination.mdx';
@@ -199,6 +202,14 @@ export const pages = [
     description: messageMetadata.description,
     sections: ['Playground', 'Examples', 'API Reference', 'Accessibility'],
     component: MessagePage,
+  },
+  {
+    path: '/components/native-select',
+    group: 'Components',
+    title: nativeSelectMetadata.title,
+    description: nativeSelectMetadata.description,
+    sections: ['Playground', 'Examples', 'API Reference', 'Accessibility'],
+    component: NativeSelectPage,
   },
   {
     path: '/components/pagination',

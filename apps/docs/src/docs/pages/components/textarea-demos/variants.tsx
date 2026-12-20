@@ -17,6 +17,12 @@ export default function TextareaVariantsDemo() {
         </Label>
         <Textarea variant="soft" defaultValue="Check sources." />
       </Field>
+      <Field>
+        <Label>
+          Note <code>ghost</code>
+        </Label>
+        <Textarea variant="ghost" defaultValue="Check sources." />
+      </Field>
     </FieldGroup>
   );
 }

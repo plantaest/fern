@@ -35,7 +35,7 @@ const sampleValues = {
   month: '2026-03',
 } satisfies Record<InputType, string>;
 
-const variants = ['outline', 'soft'] as const satisfies readonly InputVariant[];
+const variants = ['outline', 'soft', 'ghost'] as const satisfies readonly InputVariant[];
 const sizes = ['sm', 'default', 'lg'] as const satisfies readonly InputSize[];
 const states = ['default', 'invalid', 'disabled', 'read-only'] as const;
 type InputState = (typeof states)[number];

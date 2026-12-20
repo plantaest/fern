@@ -86,21 +86,23 @@ Check an empty reply to see the error. [Field](/components/field) links the mess
 
 <div class="fern-docs-api-table" role="region" aria-labelledby="api-reference" tabindex="0">
 
-| Prop           | Type                                         | Default     | Description                                                                             |
-| -------------- | -------------------------------------------- | ----------- | --------------------------------------------------------------------------------------- |
-| `variant`      | `"outline" \| "soft"`                        | `"outline"` | Selects the visual style.                                                               |
-| `size`         | `"sm"`<br />`\| "default"`<br />`\| "lg"`    | `"default"` | Sets the text size and padding.                                                         |
-| `rows`         | `number`                                     | `3`         | Sets the initial and minimum number of visible rows.                                    |
-| `autosize`     | `boolean`                                    | `false`     | Adjusts the height to fit the text and turns off manual resizing in supported browsers. |
-| `value`        | `string`                                     | —           | Sets the controlled text.                                                               |
-| `defaultValue` | `string`                                     | —           | Sets the initial text of an uncontrolled textarea.                                      |
-| `onInput`      | `(event: InputEvent) => void`                | —           | Runs when the user edits the text.                                                      |
-| `placeholder`  | `string`                                     | —           | Shows a hint when the textarea is empty.                                                |
-| `maxlength`    | `number`                                     | —           | Limits the length of user input in UTF-16 code units.                                   |
-| `disabled`     | `boolean`                                    | `false`     | Prevents interaction and excludes the value from form submission.                       |
-| `readonly`     | `boolean`                                    | `false`     | Prevents editing while allowing focus and form submission.                              |
-| `aria-invalid` | `boolean`<br />`\| "true"`<br />`\| "false"` | —           | Applies error styles when set to `true` or `"true"`.                                    |
-| `...props`     | Native textarea props                        | —           | Forwards other native attributes, events, and the ref.                                  |
+| Prop           | Type                                           | Default     | Description                                                                             |
+| -------------- | ---------------------------------------------- | ----------- | --------------------------------------------------------------------------------------- |
+| `variant`      | `"outline"`<br />`\| "soft"`<br />`\| "ghost"` | `"outline"` | Selects the visual style.                                                               |
+| `size`         | `"sm"`<br />`\| "default"`<br />`\| "lg"`      | `"default"` | Sets the text size and padding.                                                         |
+| `rows`         | `number`                                       | `3`         | Sets the initial and minimum number of visible rows.                                    |
+| `autosize`     | `boolean`                                      | `false`     | Adjusts the height to fit the text and turns off manual resizing in supported browsers. |
+| `value`        | `string`                                       | —           | Sets the controlled text.                                                               |
+| `defaultValue` | `string`                                       | —           | Sets the initial text of an uncontrolled textarea.                                      |
+| `onInput`      | `(event: InputEvent) => void`                  | —           | Runs when the user edits the text.                                                      |
+| `placeholder`  | `string`                                       | —           | Shows a hint when the textarea is empty.                                                |
+| `maxlength`    | `number`                                       | —           | Limits the length of user input in UTF-16 code units.                                   |
+| `name`         | `string`                                       | —           | Identifies the value in form submissions.                                               |
+| `required`     | `boolean`                                      | `false`     | Requires a value before form submission.                                                |
+| `disabled`     | `boolean`                                      | `false`     | Prevents interaction and excludes the value from form submission.                       |
+| `readonly`     | `boolean`                                      | `false`     | Prevents editing while allowing focus and form submission.                              |
+| `aria-invalid` | `boolean`<br />`\| "true"`<br />`\| "false"`   | —           | Applies error styles when set to `true` or `"true"`.                                    |
+| `...props`     | Native textarea props                          | —           | Forwards other native attributes, events, and the ref.                                  |
 
 </div>
 

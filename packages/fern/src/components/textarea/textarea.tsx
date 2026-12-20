@@ -9,6 +9,7 @@ const textareaVariants = cva('fern-textarea', {
     variant: {
       outline: null,
       soft: 'fern-textarea-variant--soft',
+      ghost: 'fern-textarea-variant--ghost',
     },
     size: {
       sm: 'fern-textarea-size--sm',

@@ -20,7 +20,13 @@ The preview and Copy control use the same demo file, including its imports.
 
 Add a playground when trying combinations of props helps explain the component. Keep its logic in TSX and generate the source from the selected props. Playground code usually shows a short JSX snippet with defaults omitted. Include imports and setup for complete examples, such as those that demonstrate app-managed state. Keep demo-specific behavior, such as focus management in the playground, in the demo.
 
-Use `Prop | Type | Default | Description` for API tables. Wrap the table in `.fern-docs-api-table` and give the wrapper `role="region"`, `aria-labelledby` pointing to the API Reference heading, and `tabindex="0"` for keyboard scrolling. Use straight double quotes for string literal types and defaults. For long unions, put each literal on its own line with `<br />` and escape the pipe characters for the Markdown table.
+Use `Prop | Type | Default | Description` for API tables. Wrap the table in `.fern-docs-api-table` and give the wrapper `role="region"`, `aria-labelledby` pointing to the API Reference heading, and `tabindex="0"` for keyboard scrolling. Use straight double quotes for string literal types and defaults. Keep defaults and descriptions concise and avoid repeating the type.
+
+Choose line breaks based on how the Type column reads in the rendered table. When formatting with Prettier, preserve the author's grouping and explicit line breaks.
+
+- Keep short unions in one code span, as in `` `"auto" \| "system"` ``. For longer unions, use one code span per line and start each continuation with a pipe, as in `` `"start"`<br />`\| "end"`<br />`\| "none"` ``. Escape pipes in Markdown tables.
+- Put each object property on its own line and indent two spaces per level. Use `<code>` with `&nbsp;` to preserve indentation.
+- Split long function signatures at parameter boundaries and keep the return type with `=>` when possible.
 
 Write static code in fenced Markdown blocks. They render through `CodeBlock` with a language label and Copy control; unlabeled blocks use `TEXT`. Inline code stays inline. Build-time MDX plugins live in `plugins/`.
 

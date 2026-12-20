@@ -22,6 +22,7 @@ export default defineConfig({
         kbd: 'src/components/kbd/kbd.tsx',
         label: 'src/components/label/label.tsx',
         message: 'src/components/message/message.tsx',
+        'native-select': 'src/components/native-select/native-select.tsx',
         pagination: 'src/components/pagination/pagination.tsx',
         progress: 'src/components/progress/progress.tsx',
         separator: 'src/components/separator/separator.tsx',

@@ -22,7 +22,7 @@ import validationSource from './textarea-demos/validation.tsx?raw';
 import TextareaVariantsDemo from './textarea-demos/variants';
 import variantsSource from './textarea-demos/variants.tsx?raw';
 
-const variants = ['outline', 'soft'] as const satisfies readonly TextareaVariant[];
+const variants = ['outline', 'soft', 'ghost'] as const satisfies readonly TextareaVariant[];
 const sizes = ['sm', 'default', 'lg'] as const satisfies readonly TextareaSize[];
 const states = ['default', 'invalid', 'disabled', 'read-only'] as const;
 type TextareaState = (typeof states)[number];

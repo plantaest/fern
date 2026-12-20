@@ -8,6 +8,7 @@ const inputVariants = cva('fern-input', {
     variant: {
       outline: null,
       soft: 'fern-input-variant--soft',
+      ghost: 'fern-input-variant--ghost',
     },
     size: {
       sm: 'fern-input-size--sm',

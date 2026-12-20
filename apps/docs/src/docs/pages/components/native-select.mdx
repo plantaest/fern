@@ -1,0 +1,233 @@
+---
+title: NativeSelect
+description: Choose one or more options using the browser's built-in select control.
+---
+
+import { Example } from '../../ui';
+import {
+  NativeSelectPlayground,
+  nativeSelectVariantsExample,
+  nativeSelectSizesExample,
+  nativeSelectDisabledExample,
+  nativeSelectPlaceholderExample,
+  nativeSelectUncontrolledExample,
+  nativeSelectControlledExample,
+  nativeSelectValidationExample,
+  nativeSelectAsyncLoadingExample,
+  nativeSelectSortingExample,
+  nativeSelectGroupsExample,
+  nativeSelectSeparatorExample,
+  nativeSelectWithIconsExample,
+  nativeSelectWithDescriptionsExample,
+  nativeSelectWithIconsAndDescriptionsExample,
+  nativeSelectWithThumbnailsExample,
+  nativeSelectRichOptionsExample,
+  nativeSelectWithoutCheckmarkExample,
+  nativeSelectChevronExample,
+  nativeSelectLongListExample,
+  nativeSelectDropdownHeightExample,
+  nativeSelectDropdownPlacementExample,
+  nativeSelectOpeningThePickerExample,
+  nativeSelectMultipleExample,
+  nativeSelectControlledMultipleExample,
+  nativeSelectMaxSelectionExample,
+  nativeSelectListboxExample,
+} from './native-select-examples';
+
+Fern styles the dropdown when the browser supports [customizable selects](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select) and the primary pointer is fine and supports hover. Otherwise, the system picker is used.
+
+## Playground
+
+<NativeSelectPlayground />
+
+## Examples
+
+### Variants
+
+<Example demo={nativeSelectVariantsExample} />
+
+### Sizes
+
+<Example demo={nativeSelectSizesExample} />
+
+### Disabled
+
+Disable the entire field or individual options. A disabled select is skipped by Tab and excluded from form submissions.
+
+<Example demo={nativeSelectDisabledExample} />
+
+### Placeholder
+
+Fern renders the placeholder as the first `<option>` with an empty value. Users can select it again to clear the selection. Set `disabled` to prevent reselection or `hidden` to hide it from the dropdown.
+
+If the empty value means "All namespaces", use your own `<option value="">` instead of `placeholder`.
+
+<Example demo={nativeSelectPlaceholderExample} />
+
+### Uncontrolled
+
+Set `defaultSelected` on an option to choose the initial value. Read the selection from `FormData` on submit. Reset restores the initial selection.
+
+<Example demo={nativeSelectUncontrolledExample} />
+
+### Controlled
+
+Use `value` and `onChange` to keep the selection in sync with a signal. For a single selection, the browser returns a string even for numeric values.
+
+<Example demo={nativeSelectControlledExample} />
+
+### Validation
+
+With `required`, the placeholder counts as an empty selection. Use [Field](/components/field) to display an error when the user submits the form without choosing an option.
+
+<Example demo={nativeSelectValidationExample} />
+
+### Async loading
+
+Disable the select while its options load. Press Reload to simulate a request for Wikimedia projects.
+
+<Example demo={nativeSelectAsyncLoadingExample} />
+
+### Sorting
+
+Use `variant="ghost"` for a sorting control in a toolbar.
+
+<Example demo={nativeSelectSortingExample} />
+
+### Groups
+
+Group related options with `<optgroup>`. Use `<legend>` as its first child for consistent label styling and add `data-sticky` to keep single-line labels visible while scrolling. Keep the `label` attribute for system pickers.
+
+<Example demo={nativeSelectGroupsExample} />
+
+### Separator
+
+Use `<hr />` for a visual break between options. Use `<optgroup>` when screen reader users need a group label.
+
+<Example demo={nativeSelectSeparatorExample} />
+
+### With icons
+
+For single selection, pass an [Icon](/foundations/icons) to `placeholder.icon` and place one inside each `<option>`.
+
+<Example demo={nativeSelectWithIconsExample} />
+
+### With descriptions
+
+Set `data-description` on an option to show extra text below its label in the styled dropdown. For custom layouts in single selection, set `data-description` on a child element instead. Add `aria-description` when the description helps users distinguish options.
+
+<Example demo={nativeSelectWithDescriptionsExample} />
+
+### With icons and descriptions
+
+Place a `<span data-description="…" />` below the label to align both lines beside the icon. Use `checkmark="end"` to separate the checkmark from the icons.
+
+<Example demo={nativeSelectWithIconsAndDescriptionsExample} />
+
+### With thumbnails
+
+Use `in-selected-content:` on an image to hide it or make it smaller in the trigger. This Tailwind variant is shorthand for `[selectedcontent_&]:`.
+
+<Example demo={nativeSelectWithThumbnailsExample} />
+
+### Rich options
+
+Compose options with styled text and Fern components such as `Badge`, `Avatar`, `Progress` and `Kbd`. Use `in-selected-content:hidden` to hide details in the trigger.
+
+The icon grid changes the layout only. Use the Up and Down arrow keys to move through options in list order.
+
+<Example demo={nativeSelectRichOptionsExample} />
+
+### Without checkmark
+
+Use `checkmark="none"` to hide the checkmark and highlight the selected option with a tinted background.
+
+<Example demo={nativeSelectWithoutCheckmarkExample} />
+
+### Chevron
+
+Combine `open:` with `picker-icon:` to rotate and recolor the chevron when a single-select dropdown opens. Fern's Tailwind adapter maps `picker-icon:` to `[&::picker-icon]:`.
+
+<Example demo={nativeSelectChevronExample} />
+
+### Long list
+
+When Fern styles the dropdown, long lists scroll and long labels wrap. The closed select truncates long labels with an ellipsis.
+
+<Example demo={nativeSelectLongListExample} />
+
+### Dropdown height
+
+Use `picker:[max-block-size:10rem]` to limit the dropdown height, or `picker:max-h-40` in horizontal writing modes. Fern's `picker:` variant is shorthand for `[&::picker(select)]:` and does not affect system pickers.
+
+<Example demo={nativeSelectDropdownHeightExample} />
+
+### Dropdown placement
+
+Use `picker:` with [CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select#positioning_the_picker_using_anchor_positioning) to open the dropdown above the control. `flip-block` lets it open below when space is limited.
+
+<Example demo={nativeSelectDropdownPlacementExample} />
+
+### Opening the picker
+
+Use a `ref` to call [`showPicker()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/showPicker) directly in response to a user action. In browsers without support, the button simply focuses the select.
+
+<Example demo={nativeSelectOpeningThePickerExample} />
+
+### Multiple
+
+Use `multiple` to allow more than one selection. Read all selected namespaces with `formData.getAll("namespaces")`.
+
+**Browser support varies.** The control may appear as a listbox, and the selection summary may follow the browser's language. Use plain text labels and set `data-description` directly on options, as some browsers ignore their child elements.
+
+<Example demo={nativeSelectMultipleExample} />
+
+### Controlled multiple
+
+Pass an array of strings to `value` and read `selectedOptions` in `onChange`. Select all and Clear update the same array from outside the select. For prerendered HTML, mark the initial options with `defaultSelected` as well.
+
+<Example demo={nativeSelectControlledMultipleExample} />
+
+### Max selection
+
+After two selections, disable the remaining options until the user deselects one. If a range exceeds the limit, restore the previous selection.
+
+<Example demo={nativeSelectMaxSelectionExample} />
+
+### Listbox
+
+Set `rows` to 2 or more to show options in a scrolling list. Add `multiple` to allow more than one selection. Some mobile browsers may still open a system picker.
+
+<Example demo={nativeSelectListboxExample} />
+
+## API Reference
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="api-reference" tabindex="0">
+
+| Prop           | Type                                                                                                                                                                                                                                                                                                      | Default     | Description                                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------- |
+| `variant`      | `"outline"`<br />`\| "soft"`<br />`\| "ghost"`                                                                                                                                                                                                                                                            | `"outline"` | Selects the visual style.                                                                                            |
+| `size`         | `"sm"`<br />`\| "default"`<br />`\| "lg"`                                                                                                                                                                                                                                                                 | `"default"` | Sets the text size and the dropdown trigger height (24, 32, or 44px).                                                |
+| `rows`         | `number`                                                                                                                                                                                                                                                                                                  | `1`         | Sets the number of visible rows. Values above 1 request a native listbox.                                            |
+| `picker`       | `"auto" \| "system"`                                                                                                                                                                                                                                                                                      | `"auto"`    | Use `"system"` to opt out of Fern's dropdown styles.                                                                 |
+| `checkmark`    | `"start"`<br />`\| "end"`<br />`\| "none"`                                                                                                                                                                                                                                                                | `"start"`   | Positions or hides the checkmark in the styled dropdown.                                                             |
+| `multiple`     | `boolean`                                                                                                                                                                                                                                                                                                 | `false`     | Allows multiple selections. Omit `placeholder` in this mode.                                                         |
+| `children`     | `JSX.Element`                                                                                                                                                                                                                                                                                             | —           | Accepts native `<option>`, `<optgroup>` and `<hr>` elements. Options can contain rich content in supported browsers. |
+| `value`        | `string`<br />`\| number`<br />`\| string[]`                                                                                                                                                                                                                                                              | —           | Sets the controlled value. Use a string array with `multiple`.                                                       |
+| `onChange`     | `(event: Event) => void`                                                                                                                                                                                                                                                                                  | —           | Runs when the user changes the selection.                                                                            |
+| `placeholder`  | `string`<br />`\| {`<br /><code>&nbsp;&nbsp;&nbsp;&nbsp;text: string;</code><br /><code>&nbsp;&nbsp;&nbsp;&nbsp;icon?: JSX.Element;</code><br /><code>&nbsp;&nbsp;&nbsp;&nbsp;disabled?: boolean;</code><br /><code>&nbsp;&nbsp;&nbsp;&nbsp;hidden?: boolean;</code><br /><code>&nbsp;&nbsp;&#125;</code> | —           | Adds a first option with an empty value. Both flags default to `false`.                                              |
+| `name`         | `string`                                                                                                                                                                                                                                                                                                  | —           | Identifies the value in form submissions.                                                                            |
+| `required`     | `boolean`                                                                                                                                                                                                                                                                                                 | `false`     | Requires a selection before form submission.                                                                         |
+| `disabled`     | `boolean`                                                                                                                                                                                                                                                                                                 | `false`     | Prevents interaction and excludes the value from form submission.                                                    |
+| `aria-invalid` | `boolean`<br />`\| "true"`<br />`\| "false"`                                                                                                                                                                                                                                                              | —           | Applies error styles when set to `true` or `"true"`.                                                                 |
+| `...props`     | Native select props                                                                                                                                                                                                                                                                                       | —           | Forwards other native attributes, events, and the ref.                                                               |
+
+</div>
+
+## Accessibility
+
+- Use a [Label](/components/label) that remains visible when the placeholder disappears.
+- Keep option labels meaningful without icons, thumbnails, or descriptions. System pickers may display only the label.
+- Associate instructions and errors using `aria-describedby` or [Field](/components/field#accessibility).
+- Press Tab to focus the select. Use the Up and Down arrow keys or type the first few letters to find an option. Press Enter to select or Escape to close the dropdown. Keyboard behavior varies by browser and operating system.
+- Indicate when multiple selections are allowed. In a listbox, Shift-click to select a range or Ctrl-click or Command-click to toggle individual options.

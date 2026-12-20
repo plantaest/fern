@@ -108,6 +108,16 @@ export type { MessageProps, MessageType, MessageVariant } from './components/mes
 export { Message } from './components/message/message.jsx';
 
 export type {
+  NativeSelectCheckmark,
+  NativeSelectPicker,
+  NativeSelectPlaceholder,
+  NativeSelectProps,
+  NativeSelectSize,
+  NativeSelectVariant,
+} from './components/native-select/native-select.jsx';
+export { NativeSelect } from './components/native-select/native-select.jsx';
+
+export type {
   PaginationFirstProps,
   PaginationLastProps,
   PaginationLayout,

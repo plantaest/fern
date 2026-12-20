@@ -63,6 +63,10 @@ Keep the `/styles.css` import from Usage. Add the following to your application 
 
 The adapter maps Fern tokens to utilities such as `bg-surface-base`, `text-body`, and `rounded-base`, and shares `--fern-spacing` with numeric spacing utilities. Tailwind generates the utilities, including standard classes such as `flex` and `gap-2`.
 
+Use `picker:` for the dropdown of a customizable `<select>` and `picker-icon:` for its chevron. They are shorthand for `[&::picker(select)]:` and `[&::picker-icon]:` respectively. Neither affects system pickers.
+
+Use `in-selected-content:` as shorthand for `[selectedcontent_&]:` on elements inside an option. For example, `size-10 in-selected-content:size-5` makes a thumbnail smaller in the trigger than in the dropdown.
+
 Semantic color aliases in `@theme` use `content-*`, `surface-*`, and `line-*` to preserve Codex roles. Choose the role that matches the CSS property. Use `bg-surface-base`, `bg-surface-neutral-subtle`, and `bg-surface-neutral` for backgrounds; `text-content-base`, `text-content-subtle`, and `placeholder:text-content-placeholder` for text; and `border-line-base` or `border-line-subtle` for borders. `text-base` remains a font-size utility.
 
 Progressive roles include `text-content-progressive`, `bg-surface-progressive`, and `border-line-progressive`. Combine state aliases with variants, such as `hover:text-content-progressive-hover` and `focus-visible:outline-line-progressive-focus`.

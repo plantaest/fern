@@ -17,6 +17,12 @@ export default function InputVariantsDemo() {
         </Label>
         <Input variant="soft" defaultValue="Wikipedia" />
       </Field>
+      <Field>
+        <Label>
+          Page title <code>ghost</code>
+        </Label>
+        <Input variant="ghost" defaultValue="Wikipedia" />
+      </Field>
     </FieldGroup>
   );
 }

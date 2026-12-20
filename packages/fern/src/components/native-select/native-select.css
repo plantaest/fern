@@ -1,0 +1,419 @@
+.fern-native-select {
+  --fern-native-select-option-padding: calc(var(--fern-spacing) * 2);
+
+  /* Account for the empty space inside the chevron's viewBox. */
+  --fern-native-select-offset: calc(var(--fern-input-padding-inline) - 0.125rem);
+
+  appearance: none;
+  padding-inline-end: calc(var(--fern-input-padding-inline) + 1.25rem);
+  text-overflow: ellipsis;
+
+  /* Codex cdxIconExpand with the subtle foreground colors for both schemes. */
+  --fern-native-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' style='color-scheme:light dark;fill:%2354595d;fill:light-dark(%2354595d,%23a2a9b1)'%3E%3Cpath d='m16.7 8-6 6H9.3l-6-6 1.4-1.4 5.3 5.3 5.3-5.3z'/%3E%3C/svg%3E");
+  background-image: var(--fern-native-select-chevron);
+  background-position: right var(--fern-native-select-offset) center;
+  background-size: 0.875rem 0.875rem;
+  background-repeat: no-repeat;
+
+  &.fern-native-select-size--sm {
+    --fern-native-select-option-padding: calc(var(--fern-spacing) * 1.5);
+  }
+
+  &.fern-native-select-size--lg {
+    --fern-native-select-option-padding: calc(var(--fern-spacing) * 2.5);
+  }
+
+  &:where(:has(> .fern-native-select-placeholder:checked):not(:disabled, [aria-invalid="true"])) {
+    color: var(--fern-color-subtle);
+  }
+
+  &:where(:enabled[aria-invalid="true"]) {
+    --fern-native-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' style='color-scheme:light dark;fill:%23bf3c2c;fill:light-dark(%23bf3c2c,%23fd7865)'%3E%3Cpath d='m16.7 8-6 6H9.3l-6-6 1.4-1.4 5.3 5.3 5.3-5.3z'/%3E%3C/svg%3E");
+  }
+
+  &:where(:disabled) {
+    --fern-native-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' style='color-scheme:light dark;fill:%23a2a9b1;fill:light-dark(%23a2a9b1,%2372777d)'%3E%3Cpath d='m16.7 8-6 6H9.3l-6-6 1.4-1.4 5.3 5.3 5.3-5.3z'/%3E%3C/svg%3E");
+  }
+
+  & :where(option, optgroup):where(:not(selectedcontent *)) {
+    color: var(--fern-color-base);
+
+    &:disabled {
+      color: var(--fern-color-disabled);
+    }
+  }
+}
+
+.fern-native-select-placeholder-content {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fern-spacing) * 2);
+}
+
+@scope ([dir="rtl"]) to ([dir="ltr"]) {
+  .fern-native-select {
+    background-position: left var(--fern-native-select-offset) center;
+  }
+}
+
+/* A native size above one requests a listbox instead of a popup. */
+.fern-native-select:where([size]:not([size="1"])) {
+  block-size: auto;
+  padding: calc(var(--fern-spacing) - 1px) var(--fern-spacing);
+  background-image: none;
+}
+
+/* Leave room for the native listbox in browsers without customizable selects. */
+@supports not (appearance: base-select) {
+  .fern-native-select:where([multiple][size="1"]) {
+    block-size: auto;
+    /* Estimate four native rows at 1.3em per line. The outer border offsets
+       the 1px removed from each padding edge. */
+    min-block-size: calc(
+      4 *
+      (1.3em + 2 * var(--fern-native-select-option-padding)) +
+      2 *
+      var(--fern-spacing)
+    );
+    padding: calc(var(--fern-spacing) - 1px) var(--fern-spacing);
+    background-image: none;
+  }
+}
+
+/* Multiple selects can fall back to a listbox even with size="1". */
+.fern-native-select:where([multiple], [size]:not([size="1"])) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fern-border-color-base) transparent;
+
+  /* Separate adjacent highlights without changing the native row height. */
+  & option {
+    padding-block: calc(var(--fern-native-select-option-padding) - 1px);
+    padding-inline: calc(var(--fern-spacing) * 2);
+    border-block: 1px solid transparent;
+    border-radius: var(--fern-radius-base);
+    background-clip: padding-box;
+  }
+
+  &:where(:enabled) option:where(:enabled:hover) {
+    background-color: var(--fern-background-color-neutral);
+  }
+
+  &:where(:enabled:not(:focus)) option:where(:enabled:checked) {
+    background-color: var(--fern-background-color-progressive-subtle);
+    color: var(--fern-color-progressive);
+
+    &:where(:hover) {
+      background-color: var(--fern-background-color-progressive-subtle--hover);
+    }
+  }
+
+  /* Let the browser pair its focused selection highlight with a readable text color. */
+  &:where(:focus) option:where(:checked) {
+    color: revert;
+  }
+}
+
+/* Keep the system picker on touch devices. */
+@supports (appearance: base-select) and selector(::picker(select)) and selector(::picker-icon) {
+  @media (hover: hover) and (pointer: fine) {
+    .fern-native-select:where(:not(.fern-native-select-picker--system, [size]:not([size="1"]))) {
+      --fern-native-select-picker-padding-start: var(--fern-spacing);
+
+      align-items: center;
+      column-gap: calc(var(--fern-spacing) * 2);
+
+      &:where(:not([multiple])) {
+        padding-inline-end: var(--fern-native-select-offset);
+        background-image: none;
+      }
+
+      &:where([multiple]) {
+        /* Chromium paints an extra arrow in the text color outside ::picker-icon. */
+        color: transparent;
+        -webkit-text-fill-color: var(--fern-color-base);
+
+        &:where([aria-invalid="true"]) {
+          -webkit-text-fill-color: var(--fern-color-error);
+        }
+
+        &:where(:disabled) {
+          -webkit-text-fill-color: var(--fern-color-disabled-emphasized);
+        }
+
+        &::picker-icon {
+          display: none;
+        }
+
+        &::picker(select) {
+          -webkit-text-fill-color: currentColor;
+        }
+      }
+
+      /* WebKit can render the selected option inside selectedcontent. */
+      & :where(button, selectedcontent > option:checked) {
+        display: block;
+        min-inline-size: 0;
+        overflow: hidden;
+        color: inherit;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      &,
+      &::picker(select) {
+        appearance: base-select;
+      }
+
+      &::picker-icon {
+        content: "";
+        flex: none;
+        inline-size: 0.875rem;
+        block-size: 0.875rem;
+        margin-inline-start: auto;
+        color: inherit;
+        background-color: currentColor;
+        /* cdxIconExpand coordinates relative to its 20 × 20 viewBox. */
+        clip-path: polygon(
+          83.5% 40%,
+          53.5% 70%,
+          46.5% 70%,
+          16.5% 40%,
+          23.5% 33%,
+          50% 59.5%,
+          76.5% 33%
+        );
+      }
+
+      &:where(:enabled:not([aria-invalid="true"]))::picker-icon {
+        color: var(--fern-color-subtle);
+      }
+
+      &::picker(select) {
+        box-sizing: border-box;
+        inline-size: anchor-size(width);
+        max-block-size: min(20rem, 60dvh);
+        margin-block: var(--fern-spacing);
+        padding: var(--fern-spacing);
+        padding-block-start: var(--fern-native-select-picker-padding-start);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--fern-border-color-base) transparent;
+
+        border: 1px solid var(--fern-border-color-base);
+        border-radius: var(--fern-radius-base);
+        background: var(--fern-background-color-base);
+        box-shadow: var(--fern-box-shadow-large);
+        color: var(--fern-color-base);
+      }
+
+      & option:where(:not(selectedcontent *)) {
+        padding: var(--fern-native-select-option-padding) calc(var(--fern-spacing) * 2);
+        border-block: 0;
+        border-radius: var(--fern-radius-base);
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-weight: var(--fern-font-weight-normal);
+
+        &::checkmark {
+          appearance: none;
+          content: "";
+          flex: none;
+          align-self: center;
+          inline-size: 1em;
+          block-size: 1em;
+          background-color: currentColor;
+          /* cdxIconCheck in a 20 × 20 viewBox. */
+          clip-path: polygon(
+            90.77% 19.185%,
+            40% 84%,
+            33.25% 84%,
+            9.25% 66%,
+            15.25% 58%,
+            35.35% 73.075%,
+            82.935% 12.975%
+          );
+        }
+
+        &:where(:not(:checked))::checkmark {
+          visibility: hidden;
+        }
+
+        &:where(:enabled:is(:hover, :focus-visible)) {
+          background-color: var(--fern-background-color-neutral);
+        }
+
+        &:where(.fern-native-select-placeholder:enabled) {
+          color: var(--fern-color-subtle);
+        }
+
+        &:where(:checked:enabled:not(.fern-native-select-placeholder)) {
+          color: var(--fern-color-progressive);
+          background-color: transparent;
+
+          &:where(:hover, :focus-visible) {
+            background-color: var(--fern-background-color-progressive-subtle);
+          }
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--fern-border-color-progressive--focus);
+          outline-offset: -2px;
+        }
+      }
+
+      /* Child descriptions allow custom layouts in single selection.
+         Keep them out of the selected content shown in the trigger. */
+      & :where(selectedcontent, option) [data-description]:where(:not(option)) {
+        display: none;
+      }
+
+      &:where(:not([multiple])) option:where(:not(selectedcontent *)) {
+        & [data-description]:where(:not([hidden], [data-description=""])) {
+          display: block;
+
+          &::after {
+            content: attr(data-description) / "";
+          }
+        }
+      }
+
+      /* Chromium skips child elements in multiple pickers, so render
+         descriptions on the option itself in both selection modes. */
+      & option[data-description]:where(:not([hidden], [data-description=""], selectedcontent *)) {
+        display: grid;
+        grid-template-columns: 1em minmax(0, 1fr);
+        gap: 0 calc(var(--fern-spacing) * 2);
+
+        &::checkmark {
+          grid-row: 1 / 3;
+        }
+
+        &::after {
+          content: attr(data-description) / "";
+          grid-column: 2;
+        }
+
+        &:where(.fern-native-select-checkmark--end *) {
+          grid-template-columns: minmax(0, 1fr) 1em;
+
+          &::checkmark {
+            grid-column: 2;
+          }
+        }
+
+        &:where(.fern-native-select-checkmark--none *) {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        &:where(
+          .fern-native-select-checkmark--end *,
+          .fern-native-select-checkmark--none *
+        )::after {
+          grid-column: 1;
+        }
+      }
+
+      & option [data-description],
+      & option[data-description]::after {
+        margin-block-start: calc(var(--fern-spacing) / 2);
+        font-size: var(--fern-font-size-x-small);
+        line-height: 1rem;
+      }
+
+      & option:where(:enabled:not(:checked)) [data-description],
+      & option[data-description]:where(:enabled:not(:checked))::after {
+        color: var(--fern-color-subtle);
+      }
+
+      &.fern-native-select-checkmark--end option:where(:not(selectedcontent *))::checkmark {
+        order: 1;
+        margin-inline-start: auto;
+      }
+
+      &:where(.fern-native-select-checkmark--none) {
+        --fern-native-select-picker-padding-start: calc(var(--fern-spacing) - 1px);
+
+        &::picker(select) {
+          padding-block-end: calc(var(--fern-spacing) - 1px);
+        }
+      }
+
+      &.fern-native-select-checkmark--none option:where(:not(selectedcontent *)) {
+        padding-block: calc(var(--fern-native-select-option-padding) - 1px);
+        border-block: 1px solid transparent;
+        background-clip: padding-box;
+
+        &::checkmark {
+          display: none;
+          content: none;
+        }
+
+        &:where(:checked:enabled:not(.fern-native-select-placeholder)) {
+          background-color: var(--fern-background-color-progressive-subtle);
+
+          &:where(:hover, :focus-visible) {
+            background-color: var(--fern-background-color-progressive-subtle--hover);
+          }
+        }
+      }
+
+      & > hr {
+        margin: var(--fern-spacing) 0;
+        border: 0;
+        border-block-start: 1px solid var(--fern-border-color-subtle);
+      }
+
+      &:where(:has(> optgroup:not([hidden]) > legend[data-sticky]:not([hidden])))::picker(select) {
+        /* Reserve one line and its padding so the sticky label clears the focused option. */
+        scroll-padding-block-start: calc(1lh + 2 * var(--fern-native-select-option-padding));
+      }
+
+      &:where(
+        :has(
+          > optgroup:nth-child(1 of :is(option, optgroup, hr):not([hidden]))
+            > legend[data-sticky]:not([hidden])
+        )
+      ) {
+        --fern-native-select-picker-padding-start: 0px;
+      }
+
+      & optgroup {
+        font: inherit;
+        font-weight: var(--fern-font-weight-medium);
+
+        &:where(:enabled) {
+          color: var(--fern-color-subtle);
+        }
+
+        &:where(:not(:has(> legend))) {
+          padding-block-start: var(--fern-native-select-option-padding);
+
+          &:where(:nth-child(1 of option:not([hidden]), optgroup:not([hidden]))) {
+            padding-block-start: calc(
+              var(--fern-native-select-option-padding) -
+              var(--fern-spacing)
+            );
+          }
+
+          & > :where(:nth-child(1 of option:not([hidden]))) {
+            margin-block-start: var(--fern-native-select-option-padding);
+          }
+        }
+
+        & > legend {
+          inline-size: 100%;
+          padding: var(--fern-native-select-option-padding) calc(var(--fern-spacing) * 2);
+          font: inherit;
+          color: inherit;
+
+          &:where([data-sticky]) {
+            position: sticky;
+            inset-block-start: calc(-1 * var(--fern-native-select-picker-padding-start));
+            z-index: 1;
+            background-color: var(--fern-background-color-base);
+          }
+        }
+      }
+    }
+  }
+}
