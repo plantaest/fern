@@ -8,7 +8,7 @@ Private documentation and playground for the current alpha, intended to become F
 
 Pages live in `src/docs/pages/foundations/` and `src/docs/pages/components/`. Each MDX page has a neighboring `*-examples.tsx` file for samples, playgrounds, and demo imports, with standalone sources in `*-demos/`. Keep tests close to the pages they exercise.
 
-Use YAML frontmatter for `title` and `description`, Markdown headings and paragraphs for structure, and static API tables in MDX. The app renders the intro and wraps the body in `.fern-docs-content`. Register the page in `src/docs/navigation.ts`, importing its frontmatter and declaring the route, group, and section titles. Heading IDs are generated; keep table-of-contents titles consistent with the document.
+Use YAML frontmatter for `title` and `description`, Markdown headings and paragraphs for structure, and static API tables in MDX. The app renders the intro and wraps the body in `.fern-docs-content`. Register the page module, route, and group in `src/docs/navigation.ts`. The build generates the table of contents from top-level H2 and H3 headings and their generated IDs. Headings nested inside examples are excluded.
 
 For an interactive example:
 

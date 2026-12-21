@@ -9,6 +9,7 @@ import remarkGfm from 'remark-gfm';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import { defineConfig } from 'vitest/config';
 import rehypeCodeBlocks from './plugins/rehype-code-blocks.ts';
+import rehypeSections from './plugins/rehype-sections.ts';
 
 export default defineConfig({
   server: { host: '127.0.0.1', port: 4321, strictPort: true },
@@ -23,7 +24,7 @@ export default defineConfig({
         ),
         elementAttributeNameCase: 'html',
         remarkPlugins: [remarkGfm, remarkFrontmatter, remarkMdxFrontmatter],
-        rehypePlugins: [rehypeSlug, rehypeCodeBlocks],
+        rehypePlugins: [rehypeSlug, rehypeSections, rehypeCodeBlocks],
       }),
       enforce: 'pre',
     },

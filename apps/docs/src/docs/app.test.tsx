@@ -40,7 +40,9 @@ it('keeps navigation correct for a trailing slash', () => {
   expect(
     host.querySelector('nav[aria-label="Main navigation"] a[aria-current="page"]')?.textContent,
   ).toBe('Button');
-  expect(host.querySelectorAll('nav[aria-label="On this page"] a')).toHaveLength(4);
+  expect(host.querySelector('nav[aria-label="On this page"] a')?.getAttribute('href')).toBe(
+    '/components/button/#playground',
+  );
 });
 
 it('keeps Tabs navigation selected when linked tabs change the query', async () => {
@@ -103,6 +105,67 @@ it('scrolls to a Vietnamese heading in a direct fragment URL', async () => {
   });
 });
 
+it('tracks visible subsections without changing the URL', () => {
+  const host = mount('/components/native-select');
+  const nav = host.querySelector('nav[aria-label="On this page"]')!;
+  const headings = host.querySelectorAll<HTMLElement>('.fern-docs-content > :is(h2, h3)');
+  const target = host.querySelector('#long-list')!;
+
+  vi.spyOn(nav.parentElement!, 'clientHeight', 'get').mockReturnValue(600);
+  vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(5000);
+  headings[0].style.scrollMarginTop = '100px';
+  for (const heading of headings) {
+    const y =
+      heading === target
+        ? 100
+        : target.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING
+          ? 500
+          : -500;
+    vi.spyOn(heading, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, y, 100, 30));
+  }
+
+  window.dispatchEvent(new Event('scroll'));
+  flush();
+  expect(nav.querySelector('[aria-current="location"]')?.textContent).toBe('Long list');
+  expect(location.hash).toBe('');
+});
+
+it('keeps a linked subsection active at the bottom until the reader scrolls away', async () => {
+  const host = mount('/components/label');
+  const nav = host.querySelector('nav[aria-label="On this page"]')!;
+  const target = host.querySelector<HTMLElement>('#labeloptional')!;
+  target.scrollIntoView = vi.fn();
+  vi.spyOn(nav.parentElement!, 'clientHeight', 'get').mockReturnValue(600);
+  vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(
+    window.innerHeight + 500,
+  );
+  vi.spyOn(target, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 300, 100, 30));
+  host.querySelector<HTMLElement>('#examples')!.style.scrollMarginTop = '100px';
+
+  const link = nav.querySelector<HTMLAnchorElement>('a[href$="#labeloptional"]')!;
+  link.click();
+  await vi.waitFor(() => {
+    flush();
+    expect(target.scrollIntoView).toHaveBeenCalled();
+  });
+
+  function scroll(y: number) {
+    vi.stubGlobal('scrollY', y);
+    window.dispatchEvent(new Event('scroll'));
+    flush();
+  }
+
+  scroll(500);
+  expect(link.getAttribute('aria-current')).toBe('location');
+  scroll(100);
+  scroll(500);
+  expect(nav.querySelector('[aria-current="location"]')?.textContent).toBe('Accessibility');
+
+  link.click();
+  flush();
+  expect(link.getAttribute('aria-current')).toBe('location');
+});
+
 it('keeps the playground mounted when navigating to a section', async () => {
   const host = mount('/components/button');
   const label = host.querySelector<HTMLInputElement>('#button-label')!;
@@ -160,17 +223,19 @@ it('opens every configured page and links its table of contents to rendered sect
     expect(host.querySelector('main header p')?.textContent).toBe(page.group);
     expect(host.querySelector('main header p:last-child')?.textContent).toBe(page.description);
     expect(link.getAttribute('aria-current')).toBe('page');
-    expect([...host.querySelectorAll('main h2')].map((node) => node.textContent)).toEqual(
-      page.sections,
-    );
-
+    const headings = host.querySelectorAll('.fern-docs-content > :is(h2, h3)');
     const sections = host.querySelectorAll<HTMLAnchorElement>('nav[aria-label="On this page"] a');
-    expect([...sections].map((anchor) => anchor.textContent)).toEqual(page.sections);
+    expect([...sections].map((anchor) => anchor.textContent)).toEqual(
+      [...headings].map((node) => node.textContent),
+    );
+    expect(page.sections.map(({ level }) => level)).toEqual(
+      [...headings].map((node) => Number(node.tagName[1])),
+    );
 
     for (const anchor of sections) {
       const id = decodeURIComponent(anchor.hash.slice(1));
       const target = document.getElementById(id);
-      expect(target?.tagName).toBe('H2');
+      expect(target?.matches('h2, h3')).toBe(true);
       expect(target?.textContent).toBe(anchor.textContent);
     }
   }

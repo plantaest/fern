@@ -85,13 +85,9 @@
       text-decoration: none;
       text-underline-offset: 0.15em;
 
-      &:hover,
-      &:focus-visible {
-        text-decoration: underline;
-      }
-
       &:hover {
         color: var(--fern-color-progressive--hover);
+        text-decoration: underline;
       }
 
       &:active {
