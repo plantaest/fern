@@ -25,8 +25,8 @@ export default function NativeSelectControlledMultipleDemo() {
           {(project) => <option defaultSelected={initial.includes(project)}>{project}</option>}
         </For>
       </NativeSelect>
-      <p dir="auto" class="text-small text-content-subtle">
-        Selected: {selected().join(', ') || 'None'}
+      <p class="text-small text-content-subtle">
+        <bdi>Selected: {selected().join(', ') || 'None'}</bdi>
       </p>
       <div class="flex gap-2">
         <Button

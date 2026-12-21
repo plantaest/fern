@@ -29,7 +29,9 @@ export default function NativeSelectMaxSelectionDemo() {
           )}
         </For>
       </NativeSelect>
-      <FieldDescription>Select up to {limit} projects.</FieldDescription>
+      <FieldDescription>
+        <bdi>Select up to {limit} projects.</bdi>
+      </FieldDescription>
     </Field>
   );
 }
