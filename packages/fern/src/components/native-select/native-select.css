@@ -56,27 +56,37 @@
   }
 }
 
-/* A native size above one requests a listbox instead of a popup. */
-.fern-native-select:where([size]:not([size="1"])) {
-  block-size: auto;
-  padding: calc(var(--fern-spacing) - 1px) var(--fern-spacing);
-  background-image: none;
+/* iOS WebKit opens a system picker even for multiple and multi-row selects. */
+@supports (-webkit-touch-callout: none) {
+  .fern-native-select {
+    overflow: hidden;
+    white-space: nowrap;
+  }
 }
 
-/* Leave room for the native listbox in browsers without customizable selects. */
-@supports not (appearance: base-select) {
-  .fern-native-select:where([multiple][size="1"]) {
+@supports not (-webkit-touch-callout: none) {
+  /* A native size above one requests a listbox instead of a popup. */
+  .fern-native-select:where([size]:not([size="1"])) {
     block-size: auto;
-    /* Estimate four native rows at 1.3em per line. The outer border offsets
-       the 1px removed from each padding edge. */
-    min-block-size: calc(
-      4 *
-      (1.3em + 2 * var(--fern-native-select-option-padding)) +
-      2 *
-      var(--fern-spacing)
-    );
     padding: calc(var(--fern-spacing) - 1px) var(--fern-spacing);
     background-image: none;
+  }
+
+  /* Leave room for the native listbox in browsers without customizable selects. */
+  @supports not (appearance: base-select) {
+    .fern-native-select:where([multiple][size="1"]) {
+      block-size: auto;
+      /* Estimate four native rows at 1.3em per line. The outer border offsets
+         the 1px removed from each padding edge. */
+      min-block-size: calc(
+        4 *
+        (1.3em + 2 * var(--fern-native-select-option-padding)) +
+        2 *
+        var(--fern-spacing)
+      );
+      padding: calc(var(--fern-spacing) - 1px) var(--fern-spacing);
+      background-image: none;
+    }
   }
 }
 

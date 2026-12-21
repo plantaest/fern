@@ -152,7 +152,7 @@ Combine `open:` with `picker-icon:` to rotate and recolor the chevron when a sin
 
 ### Long list
 
-When Fern styles the dropdown, long lists scroll and long labels wrap. The closed select truncates long labels with an ellipsis.
+When Fern styles the dropdown, long lists scroll and long labels wrap. The closed select may clip long labels or show an ellipsis, depending on the browser.
 
 <Example demo={nativeSelectLongListExample} />
 
@@ -196,7 +196,7 @@ After two selections, disable the remaining options until the user deselects one
 
 ### Listbox
 
-Set `rows` to 2 or more to show options in a scrolling list. Add `multiple` to allow more than one selection. Some mobile browsers may still open a system picker.
+Set `rows` to 2 or more to show options in a scrolling list. Add `multiple` to allow more than one selection. On iOS, the control may stay on one line and open the system picker regardless of `rows`.
 
 <Example demo={nativeSelectListboxExample} />
 
