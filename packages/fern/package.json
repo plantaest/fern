@@ -47,6 +47,16 @@
       "solid": "./dist/source/components/card/card.jsx",
       "default": "./dist/card.js"
     },
+    "./checkbox": {
+      "types": "./dist/source/components/checkbox/checkbox.d.ts",
+      "solid": "./dist/source/components/checkbox/checkbox.jsx",
+      "default": "./dist/checkbox.js"
+    },
+    "./checkbox-group": {
+      "types": "./dist/source/components/checkbox-group/checkbox-group.d.ts",
+      "solid": "./dist/source/components/checkbox-group/checkbox-group.jsx",
+      "default": "./dist/checkbox-group.js"
+    },
     "./collapsible": {
       "types": "./dist/source/components/collapsible/collapsible.d.ts",
       "solid": "./dist/source/components/collapsible/collapsible.jsx",

@@ -66,10 +66,11 @@ Combine a hint and a live character count in `FieldDescription`.
 
 | Prop       | Type                                                                       | Default     | Description                                                                                                |
 | ---------- | -------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
+| `as`       | `typeof Fieldset`                                                          | —           | Render a [Fieldset](/components/fieldset) for a group of choices. Defaults to a `div`.                     |
 | `status`   | <code>"default"<br />\| "error"<br />\| "warning"<br />\| "success"</code> | `"default"` | Set by the application to display validation feedback. An error sets `aria-invalid="true"` on the control. |
 | `disabled` | `boolean`                                                                  | `false`     | Disables the control and dims the label and description.                                                   |
 | `children` | JSX                                                                        | —           | One control with its label, descriptions, and feedback.                                                    |
-| `...props` | Native `div` props                                                         | —           | Forwards attributes, events, and the ref to the field container.                                           |
+| `...props` | Native `div` or `fieldset` props                                           | —           | Forwards attributes, events, and the ref to the field container.                                           |
 
 </div>
 
@@ -87,5 +88,6 @@ Displays feedback for `"error"`, `"warning"`, or `"success"`. The default status
 
 ## Accessibility
 
-- Use one [Input](/components/input) or [Textarea](/components/textarea) per `Field`. Fern pairs the label and control automatically. To choose your own ID, set both `for` on the label and `id` on the control.
+- Use one control per `Field`. Fern pairs its label and control automatically. To choose your own ID, set both `for` on the label and `id` on the control.
+- For a [CheckboxGroup](/components/checkbox-group) with a visible caption or shared feedback, use `as={Fieldset}` with a `FieldsetLegend`. Use a standalone [Fieldset](/components/fieldset) to group independent controls.
 - After hydration, Fern links descriptions and visible messages to the control automatically. For static HTML, give each one an `id` and list those IDs in the control's `aria-describedby`.

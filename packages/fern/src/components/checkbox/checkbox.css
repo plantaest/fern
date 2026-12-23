@@ -1,0 +1,194 @@
+.fern-checkbox {
+  --fern-checkbox-size: 1.25rem;
+
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--fern-checkbox-size);
+  block-size: var(--fern-checkbox-size);
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+
+  border: 1px solid var(--fern-border-color-interactive);
+  border-radius: var(--fern-radius-base);
+  background-color: var(--fern-background-color-base);
+  color: var(--fern-color-inverted-fixed);
+
+  &:where(:hover) {
+    border-color: var(--fern-border-color-interactive--hover);
+    background-color: var(--fern-background-color-interactive-subtle--hover);
+  }
+
+  &:where(:active) {
+    border-color: var(--fern-border-color-interactive--active);
+    background-color: var(--fern-background-color-interactive-subtle--active);
+  }
+
+  &:where(:focus-visible) {
+    outline: 2px solid var(--fern-border-color-progressive--focus);
+    outline-offset: 2px;
+  }
+
+  &:where(:checked, :indeterminate) {
+    border-color: transparent;
+    background-color: var(--fern-background-color-progressive);
+
+    &:where(:hover) {
+      background-color: var(--fern-background-color-progressive--hover);
+    }
+
+    &:where(:active) {
+      background-color: var(--fern-background-color-progressive--active);
+    }
+  }
+
+  /* Scale the Codex tick and its 2px stroke together from a 20px box. */
+  &:where(:checked:not(:indeterminate))::before {
+    content: "";
+    inline-size: var(--fern-checkbox-size);
+    block-size: var(--fern-checkbox-size);
+    margin: -1px;
+    background-color: currentColor;
+    clip-path: polygon(
+      14.64% 54.14%,
+      21.72% 47.07%,
+      35.86% 61.21%,
+      78.28% 18.79%,
+      85.36% 25.86%,
+      35.86% 75.36%
+    );
+  }
+
+  &:indeterminate::before {
+    content: "";
+    inline-size: calc(var(--fern-checkbox-size) * 0.6);
+    block-size: calc(var(--fern-checkbox-size) * 0.1);
+    background-color: currentColor;
+  }
+}
+
+.fern-checkbox-size--sm {
+  --fern-checkbox-size: 1rem;
+}
+
+.fern-checkbox-variant--soft {
+  border-color: transparent;
+  background-color: var(--fern-background-color-neutral);
+
+  &:where(:hover) {
+    background-color: var(--fern-background-color-interactive--hover);
+  }
+
+  &:where(:active) {
+    background-color: var(--fern-background-color-interactive--active);
+  }
+
+  &:where(:checked, :indeterminate) {
+    background-color: var(--fern-background-color-progressive-subtle);
+    color: var(--fern-color-progressive);
+
+    &:where(:hover) {
+      background-color: var(--fern-background-color-progressive-subtle--hover);
+      color: var(--fern-color-progressive--hover);
+    }
+
+    &:where(:active) {
+      background-color: var(--fern-background-color-progressive-subtle--active);
+      color: var(--fern-color-progressive--active);
+    }
+  }
+}
+
+/* A group error also applies to its individual checkboxes. */
+.fern-checkbox:where([aria-invalid="true"], .fern-checkbox-group[aria-invalid="true"] *) {
+  border-color: var(--fern-border-color-error);
+  background-color: var(--fern-background-color-error-subtle);
+
+  &:where(:hover) {
+    border-color: var(--fern-border-color-error--hover);
+    background-color: var(--fern-background-color-error-subtle--hover);
+  }
+
+  &:where(:active) {
+    border-color: var(--fern-border-color-error--active);
+    background-color: var(--fern-background-color-error-subtle--active);
+  }
+
+  &:where(.fern-checkbox-variant--soft) {
+    border-color: transparent;
+    color: var(--fern-color-error);
+
+    &:where(:hover) {
+      color: var(--fern-color-error--hover);
+    }
+
+    &:where(:active) {
+      color: var(--fern-color-error--active);
+    }
+  }
+
+  &:where(:checked, :indeterminate):where(:not(.fern-checkbox-variant--soft)) {
+    border-color: transparent;
+    background-color: var(--fern-background-color-error);
+
+    &:where(:hover) {
+      background-color: var(--fern-background-color-error--hover);
+    }
+
+    &:where(:active) {
+      background-color: var(--fern-background-color-error--active);
+    }
+  }
+}
+
+.fern-checkbox:disabled {
+  border-color: var(--fern-border-color-disabled);
+  background-color: var(--fern-background-color-disabled-subtle);
+  color: var(--fern-color-disabled-emphasized);
+
+  &:where(:checked, :indeterminate) {
+    border-color: transparent;
+    background-color: var(--fern-background-color-disabled);
+  }
+
+  &:where(.fern-checkbox-variant--soft) {
+    border-color: transparent;
+    background-color: var(--fern-background-color-disabled-subtle);
+  }
+}
+
+.fern-label:has(> .fern-checkbox) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: calc(var(--fern-spacing) * 2);
+  align-items: start;
+  font-weight: var(--fern-font-weight-normal);
+
+  & > .fern-checkbox {
+    margin-block-start: calc((var(--fern-line-height-small) - var(--fern-checkbox-size)) / 2);
+  }
+}
+
+.fern-label:has(> .fern-checkbox:disabled) {
+  color: var(--fern-color-disabled);
+}
+
+/* Align descriptions with the label text and let feedback span the field. */
+.fern-field:has(> .fern-label > .fern-checkbox) {
+  grid-template-columns: auto minmax(0, 1fr);
+
+  & > .fern-label {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  & > .fern-field-description {
+    grid-column: 2;
+  }
+
+  & > .fern-field-message {
+    grid-column: 1 / -1;
+  }
+}

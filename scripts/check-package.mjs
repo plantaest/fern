@@ -73,6 +73,8 @@ render(() => <div class="fern"><Button {...props}>Save</Button></div>, document.
 import { render } from '@solidjs/web';
 import { Field } from '@taxonlabs/fern';
 import { Button } from '@taxonlabs/fern/button';
+import { Checkbox } from '@taxonlabs/fern/checkbox';
+import { CheckboxGroup } from '@taxonlabs/fern/checkbox-group';
 import { Input } from '@taxonlabs/fern/input';
 import { Label } from '@taxonlabs/fern/label';
 import { Icon } from '@taxonlabs/fern/icon';
@@ -93,6 +95,10 @@ it('renders packed exports and updates a reactive prop', () => {
         <Label>Title</Label>
         <Input />
       </Field>
+      <CheckboxGroup aria-label="Namespaces" name="namespace" defaultValue={['talk']} maxSelectedValues={1}>
+        <Checkbox value="article" aria-label="Article" />
+        <Checkbox value="talk" aria-label="Talk" />
+      </CheckboxGroup>
       <Tabs defaultValue="article">
         <TabsList aria-label="Page sections">
           <TabsTrigger value="article">Article</TabsTrigger>
@@ -107,6 +113,12 @@ it('renders packed exports and updates a reactive prop', () => {
   try {
     flush();
     expect(host.querySelector('label')?.control).toBe(host.querySelector('input'));
+    const [article, talk] = host.querySelectorAll<HTMLInputElement>('input[name="namespace"]');
+    expect(talk.checked).toBe(true);
+    expect(article.disabled).toBe(true);
+    talk.click();
+    flush();
+    expect(article.disabled).toBe(false);
     const [button, toggle] = host.querySelectorAll('button');
     expect(button.querySelector('svg')).not.toBeNull();
     expect(button.disabled).toBe(false);

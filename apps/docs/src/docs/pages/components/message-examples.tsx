@@ -40,7 +40,9 @@ export function MessagePlayground() {
   const canClose = () => !inline() && withCloseButton();
 
   createEffect(closed, (isClosed) => {
-    if (isClosed) showButton?.focus();
+    if (isClosed) {
+      showButton?.focus();
+    }
   });
 
   const code = () => {
@@ -61,7 +63,9 @@ export function MessagePlayground() {
     const attrs = variantAttr + typeAttr + inlineAttr + titleAttr + iconAttr + closeAttr;
     const message = `<Message${attrs}>\n  ${content}\n</Message>`;
 
-    if (!canClose()) return iconImport + message;
+    if (!canClose()) {
+      return iconImport + message;
+    }
 
     return `import { Message } from '@taxonlabs/fern/message';
 import { createSignal, Show } from 'solid-js';

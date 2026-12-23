@@ -16,6 +16,10 @@
   }
 }
 
+.fern-fieldset.fern-field {
+  row-gap: calc(var(--fern-spacing) * 2);
+}
+
 .fern-fieldset-legend {
   max-inline-size: 100%;
   margin-block-end: calc(var(--fern-spacing) * 4);
@@ -29,5 +33,16 @@
 
   &:has(+ .fern-field-description) {
     margin-block-end: calc(var(--fern-spacing) * 2);
+  }
+}
+
+.fern-fieldset-legend-variant--label {
+  margin-block-end: calc(var(--fern-spacing) * 2);
+  font-size: var(--fern-font-size-small);
+  font-weight: var(--fern-font-weight-medium);
+  line-height: var(--fern-line-height-small);
+
+  &:has(+ .fern-field-description) {
+    margin-block-end: var(--fern-spacing);
   }
 }

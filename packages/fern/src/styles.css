@@ -9,6 +9,8 @@
 @import "./components/button/button.css" layer(components);
 @import "./components/button-group/button-group.css" layer(components);
 @import "./components/card/card.css" layer(components);
+@import "./components/checkbox/checkbox.css" layer(components);
+@import "./components/checkbox-group/checkbox-group.css" layer(components);
 @import "./components/collapsible/collapsible.css" layer(components);
 @import "./components/field/field.css" layer(components);
 @import "./components/fieldset/fieldset.css" layer(components);

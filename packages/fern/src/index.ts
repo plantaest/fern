@@ -61,6 +61,16 @@ export {
 } from './components/card/card.jsx';
 
 export type {
+  CheckboxProps,
+  CheckboxSize,
+  CheckboxVariant,
+} from './components/checkbox/checkbox.jsx';
+export { Checkbox } from './components/checkbox/checkbox.jsx';
+
+export type { CheckboxGroupProps } from './components/checkbox-group/checkbox-group.jsx';
+export { CheckboxGroup } from './components/checkbox-group/checkbox-group.jsx';
+
+export type {
   CollapsibleContentProps,
   CollapsibleProps,
   CollapsibleTriggerProps,
@@ -85,7 +95,11 @@ export {
   FieldMessage,
 } from './components/field/field.jsx';
 
-export type { FieldsetLegendProps, FieldsetProps } from './components/fieldset/fieldset.jsx';
+export type {
+  FieldsetLegendProps,
+  FieldsetLegendVariant,
+  FieldsetProps,
+} from './components/fieldset/fieldset.jsx';
 export { Fieldset, FieldsetLegend } from './components/fieldset/fieldset.jsx';
 
 export type { IconProps } from './components/icon/icon.jsx';

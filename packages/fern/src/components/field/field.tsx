@@ -1,11 +1,15 @@
 import type { JSX } from '@solidjs/web';
 import { createEffect, createSignal, createUniqueId, omit, Show, useContext } from 'solid-js';
+import type { Fieldset, FieldsetProps } from '../fieldset/fieldset.jsx';
 import { Message } from '../message/message.jsx';
 import { FieldContext, type FieldStatus } from './field-context.js';
 
 export type { FieldStatus };
 
-export type FieldProps = JSX.HTMLAttributes<HTMLDivElement> & {
+export type FieldProps = (
+  | (JSX.HTMLAttributes<HTMLDivElement> & { as?: undefined })
+  | (FieldsetProps & { as: typeof Fieldset })
+) & {
   status?: FieldStatus;
   disabled?: boolean;
 };
@@ -14,7 +18,6 @@ export type FieldDescriptionProps = JSX.HTMLAttributes<HTMLDivElement>;
 export type FieldMessageProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'title' | 'onClose'>;
 
 export function Field(props: FieldProps) {
-  const rest = omit(props, 'class', 'status', 'disabled', 'children');
   const fallbackId = createUniqueId();
   const [inputId, setInputId] = createSignal<string>();
   const [descriptions, setDescriptions] = createSignal<{ element: HTMLElement; id: string }[]>([]);
@@ -48,18 +51,30 @@ export function Field(props: FieldProps) {
     ariaDescribedBy,
   };
 
-  return (
-    <FieldContext value={context}>
-      <div
-        {...rest}
-        class={['fern-field', props.class]}
-        data-disabled={props.disabled ? '' : undefined}
-        data-status={context.status()}
-      >
-        {props.children}
-      </div>
-    </FieldContext>
-  );
+  function container() {
+    const shared = {
+      get class() {
+        return ['fern-field', props.class];
+      },
+      get 'data-disabled'() {
+        return props.disabled ? '' : undefined;
+      },
+      get 'data-status'() {
+        return context.status();
+      },
+    };
+
+    if (props.as) {
+      const Root = props.as;
+      const rest = omit(props, 'as', 'class', 'status');
+      return <Root {...rest} {...shared} />;
+    }
+
+    const rest = omit(props, 'as', 'class', 'status', 'disabled');
+    return <div {...rest} {...shared} />;
+  }
+
+  return <FieldContext value={context}>{container()}</FieldContext>;
 }
 
 export function FieldGroup(props: FieldGroupProps) {

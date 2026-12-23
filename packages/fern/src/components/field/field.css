@@ -26,4 +26,8 @@
   font:
     var(--fern-font-weight-normal) var(--fern-font-size-small) / var(--fern-line-height-small)
     var(--fern-font-sans);
+
+  .fern-field > .fern-label + & {
+    margin-block-start: calc(var(--fern-spacing) * -1);
+  }
 }

@@ -14,6 +14,8 @@ export default defineConfig({
         button: 'src/components/button/button.tsx',
         'button-group': 'src/components/button-group/button-group.tsx',
         card: 'src/components/card/card.tsx',
+        checkbox: 'src/components/checkbox/checkbox.tsx',
+        'checkbox-group': 'src/components/checkbox-group/checkbox-group.tsx',
         collapsible: 'src/components/collapsible/collapsible.tsx',
         field: 'src/components/field/field.tsx',
         fieldset: 'src/components/fieldset/fieldset.tsx',

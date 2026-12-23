@@ -21,6 +21,8 @@ const styles = (
       'src/components/button/button.css',
       'src/components/button-group/button-group.css',
       'src/components/card/card.css',
+      'src/components/checkbox/checkbox.css',
+      'src/components/checkbox-group/checkbox-group.css',
       'src/components/field/field.css',
       'src/components/fieldset/fieldset.css',
       'src/components/input/input-base.css',
@@ -120,6 +122,11 @@ test('used color pairs meet their contrast thresholds in both themes', () => {
       ['border-color-error', 'background-color-base', 3],
       ['border-color-error', 'background-color-error-subtle', 3],
       ['border-color-error--hover', 'background-color-error-subtle', 3],
+      ...['', '--hover', '--active'].map((state) => [
+        'color-inverted-fixed',
+        `background-color-error${state}`,
+        3,
+      ]),
       ['color-progressive', 'background-color-base', 4.5],
       ...['', '--hover', '--active'].map((state) => [
         `color-visited${state}`,

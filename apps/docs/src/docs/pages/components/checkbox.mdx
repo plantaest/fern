@@ -1,0 +1,127 @@
+---
+title: Checkbox
+description: Turn a single option on or off.
+---
+
+import { Example } from '../../ui';
+import {
+  CheckboxPlayground,
+  checkboxBasicExample,
+  checkboxVariantsExample,
+  checkboxSizesExample,
+  checkboxDisabledExample,
+  checkboxIndeterminateExample,
+  checkboxWithADescriptionExample,
+  checkboxLongLabelExample,
+  checkboxUncontrolledExample,
+  checkboxControlledExample,
+  checkboxValidationExample,
+  checkboxCardStyleExample,
+  checkboxCustomizationExample,
+} from './checkbox-examples';
+
+## Playground
+
+<CheckboxPlayground />
+
+## Examples
+
+### Basic
+
+Wrap a checkbox in a [Label](/components/label) so clicking the text toggles the option. Use [CheckboxGroup](/components/checkbox-group) to manage several choices together.
+
+<Example demo={checkboxBasicExample} />
+
+### Variants
+
+When checked, the default variant uses a solid background. The `soft` variant uses a tinted background with a colored mark.
+
+<Example demo={checkboxVariantsExample} />
+
+### Sizes
+
+`size` changes the box only. At a 16px root font size, `sm` measures 16px and `default` measures 20px.
+
+<Example demo={checkboxSizesExample} />
+
+### Disabled
+
+Disabled checkboxes retain their state and are excluded from form submission.
+
+<Example demo={checkboxDisabledExample} />
+
+### Indeterminate
+
+A dash indicates a partial selection without changing the checked state. The browser clears it when you toggle the checkbox. See [Select all](/components/checkbox-group#select-all) for a group example.
+
+<Example demo={checkboxIndeterminateExample} />
+
+### With a description
+
+Use [Field](/components/field) when a checkbox needs a description or a validation message. Keep the description outside the label so it can be read separately.
+
+<Example demo={checkboxWithADescriptionExample} />
+
+### Long label
+
+The box aligns with the first line. Wrapped text stays in the same column.
+
+<Example demo={checkboxLongLabelExample} />
+
+### Uncontrolled
+
+Use `defaultChecked` for the initial state. Unchecked checkboxes are omitted from form submission, so use `FormData.has()` to check whether the option was selected.
+
+<Example demo={checkboxUncontrolledExample} />
+
+### Controlled
+
+Pass `checked` and read `event.currentTarget.checked` in `onChange`. To reset a controlled checkbox, update the signal in the form's `onReset` handler.
+
+<Example demo={checkboxControlledExample} />
+
+### Validation
+
+Use `required` when this specific box must be checked. This example uses the form's validity to show an inline error with `FieldMessage`. Wrap the label text and `LabelRequired` in one `span` to keep them together beside the checkbox.
+
+<Example demo={checkboxValidationExample} />
+
+### Card style
+
+Style the `Label` so the entire card toggles the checkbox. Use `has-checked` and `has-focus-visible` to show selection and keyboard focus on the card.
+
+<Example demo={checkboxCardStyleExample} />
+
+### Customization
+
+Match `for` and `id` to place the label and checkbox separately. Use `checked:` utilities to change the background or apply `clip-path` to `::before` to reshape the checkmark. Keep the indeterminate dash with `not-indeterminate:`.
+
+<Example demo={checkboxCustomizationExample} />
+
+## API Reference
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="api-reference" tabindex="0">
+
+| Prop             | Type                                         | Default     | Description                                                                                                                     |
+| ---------------- | -------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `variant`        | `"default" \| "soft"`                        | `"default"` | Sets the visual style and overrides the group variant.                                                                          |
+| `size`           | `"sm" \| "default"`                          | `"default"` | Box size. Overrides the group size.                                                                                             |
+| `checked`        | `boolean`                                    | —           | Controlled checked state. Inside a `CheckboxGroup`, the group manages this state.                                               |
+| `defaultChecked` | `boolean`                                    | `false`     | Initial checked state for an uncontrolled checkbox. In a group, set `defaultValue` on `CheckboxGroup` instead.                  |
+| `onChange`       | `(event: Event) => void`                     | —           | Receives the native change event.                                                                                               |
+| `indeterminate`  | `boolean`                                    | `false`     | Shows a dash after hydration. Only `checked` affects submission.                                                                |
+| `parent`         | `boolean`                                    | `false`     | Toggles the [enabled choices in a group](/components/checkbox-group#select-all) using `allValues`. The parent submits no value. |
+| `value`          | `string`                                     | `"on"`      | Submitted value when checked. Use a unique value within a group.                                                                |
+| `name`           | `string`                                     | —           | Form field name. A group name takes precedence.                                                                                 |
+| `required`       | `boolean`                                    | `false`     | Requires this checkbox to be checked.                                                                                           |
+| `disabled`       | `boolean`                                    | `false`     | Prevents interaction and submission.                                                                                            |
+| `aria-invalid`   | `boolean`<br />`\| "true"`<br />`\| "false"` | —           | Marks the checkbox invalid. A Field with an error sets this automatically.                                                      |
+| `...props`       | Native `input` props                         | —           | Forwards attributes, events, class, style, and ref to the checkbox.                                                             |
+
+</div>
+
+## Accessibility
+
+- Give each checkbox an accessible name, preferably with a visible `Label`.
+- Use Tab to reach a checkbox and Space to toggle it.
+- Explain errors in text. Use `FieldMessage` or connect a visible message with `aria-describedby`.

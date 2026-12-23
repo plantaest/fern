@@ -1,0 +1,140 @@
+---
+title: CheckboxGroup
+description: Manage several checkboxes as a single set of choices.
+---
+
+import { Example } from '../../ui';
+import {
+  checkboxGroupBasicExample,
+  checkboxGroupHorizontalExample,
+  checkboxGroupSizesExample,
+  checkboxGroupDisabledGroupExample,
+  checkboxGroupDisabledItemExample,
+  checkboxGroupWithADescriptionExample,
+  checkboxGroupUncontrolledExample,
+  checkboxGroupControlledExample,
+  checkboxGroupSelectAllExample,
+  checkboxGroupNestedParentExample,
+  checkboxGroupWithCustomInputExample,
+  checkboxGroupMaxSelectionExample,
+  checkboxGroupValidationExample,
+  checkboxGroupCardsExample,
+} from './checkbox-group-examples';
+
+## Examples
+
+### Basic
+
+Give each [Checkbox](/components/checkbox) a unique `value` and its own [Label](/components/label). Use `aria-label` to name the group when it has no visible caption.
+
+<Example demo={checkboxGroupBasicExample} />
+
+### Horizontal
+
+Choices stack vertically by default. Use flex utilities to arrange them in a row that wraps on narrow screens.
+
+<Example demo={checkboxGroupHorizontalExample} />
+
+### Sizes
+
+Set a size for the whole group or override it on an individual checkbox. The [`variant`](/components/checkbox#variants) prop works the same way.
+
+<Example demo={checkboxGroupSizesExample} />
+
+### Disabled group
+
+Set `disabled` on the group to lock all choices. To disable other controls alongside them, set it on the surrounding fieldset.
+
+<Example demo={checkboxGroupDisabledGroupExample} />
+
+### Disabled item
+
+Disable a single option while keeping the others available.
+
+<Example demo={checkboxGroupDisabledItemExample} />
+
+### With a description
+
+Wrap the group in [`<Field as={Fieldset}>`](/components/field#field) for a shared description or validation message. Use [`<FieldsetLegend variant="label">`](/components/fieldset#fieldsetlegend) for the visible caption.
+
+For a separate description, wrap an individual checkbox and its label in another `Field`.
+
+<Example demo={checkboxGroupWithADescriptionExample} />
+
+### Uncontrolled
+
+Set `defaultValue` for the initial selection and `name` for form submission. Use `FormData.getAll()` to read the values of checked, enabled checkboxes in document order.
+
+<Example demo={checkboxGroupUncontrolledExample} />
+
+### Controlled
+
+Pass an array to `value` and update it with `onChange`. To reset a controlled group, update the array in the form's `onReset` handler.
+
+<Example demo={checkboxGroupControlledExample} />
+
+### Select all
+
+Pass the child values to `allValues` and place a `<Checkbox parent />` inside the group. The parent shows a dash for a partial selection and toggles only enabled choices. Disabled choices keep their state.
+
+The parent is disabled when no choices are available or selecting all would exceed `maxSelectedValues`.
+
+<Example demo={checkboxGroupSelectAllExample} />
+
+### Nested parent
+
+Use `nested` to share the outer group's selection. Each `parent` toggles the choices in its own `allValues`. Include the discussion pages in both lists so either parent can toggle them. If the parent checkbox's label also describes the nested group, reference it with `aria-labelledby`.
+
+<Example demo={checkboxGroupNestedParentExample} />
+
+### With custom input
+
+Selecting Other enables a required [Input](/components/input). Use a separate `Field` to show errors below the input. Unchecking Other disables the input and excludes its value from `FormData`.
+
+<Example demo={checkboxGroupWithCustomInputExample} />
+
+### Max selection
+
+Use `maxSelectedValues` to limit the number of selections. At the limit, unchecked options become disabled. Selected options still count toward the limit even when disabled.
+
+<Example demo={checkboxGroupMaxSelectionExample} />
+
+### Validation
+
+To require at least one choice, validate the group's selection on submit. Setting `required` on a checkbox requires that specific choice.
+
+<Example demo={checkboxGroupValidationExample} />
+
+### Cards
+
+Use a [card-style label](/components/checkbox#card-style) for each export format. The cards stack when the group has less than 30rem of space.
+
+<Example demo={checkboxGroupCardsExample} />
+
+## API Reference
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="api-reference" tabindex="0">
+
+| Prop                | Type                                         | Default     | Description                                                                                                                                                         |
+| ------------------- | -------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `variant`           | `"default" \| "soft"`                        | `"default"` | Default variant for checkboxes and nested groups. Each can override it.                                                                                             |
+| `size`              | `"sm" \| "default"`                          | `"default"` | Default box size for checkboxes and nested groups. Each can override it.                                                                                            |
+| `children`          | JSX                                          | —           | Labeled checkboxes. The group controls their checked state.                                                                                                         |
+| `value`             | `string[]`                                   | —           | Controlled selection.                                                                                                                                               |
+| `defaultValue`      | `string[]`                                   | `[]`        | Initial selection restored on form reset for an uncontrolled group.                                                                                                 |
+| `onChange`          | `(values: string[]) => void`                 | —           | Receives the next selection when a checkbox changes.                                                                                                                |
+| `allValues`         | `readonly string[]`                          | —           | Values of the child checkboxes controlled by a [parent checkbox](#select-all).                                                                                      |
+| `nested`            | `boolean`                                    | `false`     | Inherits selection, name, limit, variant, size and disabled state. Set `name`, `value`, `defaultValue`, `onChange` and `maxSelectedValues` only on the outer group. |
+| `maxSelectedValues` | `number`                                     | —           | Limits new selections. Existing selections and values supplied through `value` or `defaultValue` are preserved even if they exceed the limit.                       |
+| `name`              | `string`                                     | —           | Shared form field name for the checkboxes.                                                                                                                          |
+| `disabled`          | `boolean`                                    | `false`     | Disables every checkbox in the group.                                                                                                                               |
+| `aria-invalid`      | `boolean`<br />`\| "true"`<br />`\| "false"` | —           | Marks the group invalid. A Field with an error sets this automatically.                                                                                             |
+| `...props`          | Native `div` props                           | —           | Forwards attributes, events, class, style, and ref to the `div` with `role="group"`.                                                                                |
+
+</div>
+
+## Accessibility
+
+- Place a short `FieldsetLegend` first inside `<Field as={Fieldset}>`. Without a legend, use `aria-labelledby` to reference visible text or provide an `aria-label`.
+- Tab and Shift+Tab move between enabled checkboxes. Space toggles the focused option.
+- State any selection limit before the choices. Use `FieldMessage` for a shared error.

@@ -1,0 +1,5 @@
+.fern-checkbox-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--fern-spacing) * 2);
+}

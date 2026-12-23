@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- A reusable Solid package with AspectRatio, Avatar, Badge, Button, ButtonGroup, Card, Collapsible, Field, Fieldset, Input, Kbd, Label, Message, NativeSelect, Pagination, Progress, Separator, Skeleton, Spinner, Tabs, Textarea, Toast, ToggleButton, ToggleButtonGroup, decorative Codex Icons, public types, and compiled CSS.
+- A reusable Solid package with AspectRatio, Avatar, Badge, Button, ButtonGroup, Card, Checkbox, CheckboxGroup, Collapsible, Field, Fieldset, Input, Kbd, Label, Message, NativeSelect, Pagination, Progress, Separator, Skeleton, Spinner, Tabs, Textarea, Toast, ToggleButton, ToggleButtonGroup, decorative Codex Icons, public types, and compiled CSS.
 - Light and Dark themes preserving Codex 2.9.0 colors and semantic roles, scoped to `.fern`. Independent typography tokens, shared spacing, radius, and transition tokens, document styles with visited link states and adjustable block spacing through `.fern-prose`, color data, and an optional Tailwind 4 adapter.
 - The Tailwind adapter provides utilities for the Codex palette and semantic color roles.
 - Avatar with image fallbacks, presence indicators, overlapping groups, and polymorphic rendering.
@@ -10,6 +10,7 @@
 - Button with separate visual variants and semantic actions, variant-specific disabled styles, three sizes with matching icon-only forms, and polymorphic rendering. Navigation uses native anchors.
 - ButtonGroup with joined buttons in horizontal or vertical layouts.
 - Card with composable sections, a CardMedia component with three positions, and native link rendering.
+- Native checkboxes with mixed states, group selection limits, form reset, and Field feedback.
 - Collapsible disclosures that preserve content and form values when closed.
 - Field with linked labels, descriptions, and validation messages.
 - Fieldset with a shared legend and native disabled behavior for related form controls.

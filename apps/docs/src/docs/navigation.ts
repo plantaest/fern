@@ -4,6 +4,8 @@ import * as BadgePage from './pages/components/badge.mdx';
 import * as ButtonPage from './pages/components/button.mdx';
 import * as ButtonGroupPage from './pages/components/button-group.mdx';
 import * as CardPage from './pages/components/card.mdx';
+import * as CheckboxPage from './pages/components/checkbox.mdx';
+import * as CheckboxGroupPage from './pages/components/checkbox-group.mdx';
 import * as CollapsiblePage from './pages/components/collapsible.mdx';
 import * as FieldPage from './pages/components/field.mdx';
 import * as FieldsetPage from './pages/components/fieldset.mdx';
@@ -48,6 +50,8 @@ export const pages = [
   page('Components', '/components/button', ButtonPage),
   page('Components', '/components/button-group', ButtonGroupPage),
   page('Components', '/components/card', CardPage),
+  page('Components', '/components/checkbox', CheckboxPage),
+  page('Components', '/components/checkbox-group', CheckboxGroupPage),
   page('Components', '/components/collapsible', CollapsiblePage),
   page('Components', '/components/field', FieldPage),
   page('Components', '/components/fieldset', FieldsetPage),
