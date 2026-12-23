@@ -220,6 +220,7 @@ test('Tailwind utilities use Fern typography, radius, and colors', async () => {
       [name, 'font-size', `font-size-${size}`],
       ...(leading ? [[name, 'line-height', `line-height-${leading}`]] : []),
     ]),
+    ['leading-xs', 'line-height', 'line-height-x-small'],
     ['leading-sm', 'line-height', 'line-height-small'],
     ['leading-normal', 'line-height', 'line-height-normal'],
     ['rounded-pill', 'border-radius', 'radius-pill'],

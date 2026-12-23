@@ -155,8 +155,7 @@ export function Layout(props: {
       >
         <aside
           class="
-            sticky top-18 h-[calc(100dvh-4.5rem)] overflow-y-auto py-10 px-6
-            scrollbar-thin [scrollbar-color:var(--fern-border-color-base)_transparent]
+            fern-docs-sidebar sticky top-18 h-[calc(100dvh-4.5rem)] overflow-y-auto py-10 px-6
             border-e border-line-subtle screen-small:hidden
           "
         >

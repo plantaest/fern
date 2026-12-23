@@ -8,6 +8,7 @@ import { For } from 'solid-js';
 const groups = [
   {
     label: 'Pages',
+    description: 'Content, user pages, and resources',
     icon: cdxIconArticle,
     options: [
       { value: '0', label: 'Article' },
@@ -20,6 +21,7 @@ const groups = [
   },
   {
     label: 'Discussions',
+    description: 'Conversations about each page',
     icon: cdxIconSpeechBubble,
     options: [
       { value: '1', label: 'Talk' },
@@ -56,9 +58,30 @@ export default function NativeSelectGroupsDemo() {
           <For each={groups}>
             {(group) => (
               <optgroup label={group.label}>
-                <legend class="flex items-center gap-2">
+                <legend class="flex items-center gap-1.5">
                   <Icon icon={group.icon} />
                   {group.label}
+                </legend>
+                <For each={group.options}>
+                  {(option) => <option value={option.value}>{option.label}</option>}
+                </For>
+              </optgroup>
+            )}
+          </For>
+        </NativeSelect>
+      </Field>
+      <Field>
+        <Label>Namespace with group icons and descriptions</Label>
+        <NativeSelect>
+          <For each={groups}>
+            {(group) => (
+              <optgroup label={group.label}>
+                <legend class="flex items-start gap-1.5">
+                  <Icon icon={group.icon} />
+                  <span class="grid gap-0.5">
+                    <span>{group.label}</span>
+                    <span class="text-xs leading-xs font-normal">{group.description}</span>
+                  </span>
                 </legend>
                 <For each={group.options}>
                   {(option) => <option value={option.value}>{option.label}</option>}

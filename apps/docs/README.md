@@ -36,7 +36,7 @@ Markdown links to external websites open in a new tab and show an external link 
 
 ## Styling
 
-Docs consumes Fern through public package exports, bundles its own fonts, and owns global page layout. Use Tailwind utilities for layout and visual samples, and helpers in `src/docs/ui.tsx` for previews, frames, fields, and code. For native playground controls, match the control's `id` to `Field`'s `for` prop and use `fieldControlClasses`.
+Docs consumes Fern through public package exports, bundles its own fonts, and owns global page layout. Use Tailwind utilities for layout and visual samples, and helpers in `src/docs/ui.tsx` for previews, frames, and code. In playgrounds, pair Fern's `Input` and `NativeSelect` with `Field` and `Label` for automatic label association. Wrap `<Checkbox />` and its text in `Label`.
 
 The page body uses `.fern-prose` from the package for document typography and spacing. Preview helpers use `.fern-not-prose` to keep embedded UI independent. `src/docs/styles.css` owns shell defaults, code controls, API tables, and heading scroll offsets, allowing utility overrides. The package's Tailwind adapter maps Fern tokens to utilities without a prefix.
 

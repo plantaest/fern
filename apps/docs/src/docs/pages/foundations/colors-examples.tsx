@@ -1,6 +1,8 @@
 import colors from '@taxonlabs/fern/colors.json';
+import { Field } from '@taxonlabs/fern/field';
+import { Input } from '@taxonlabs/fern/input';
+import { Label } from '@taxonlabs/fern/label';
 import { createMemo, createSignal, For } from 'solid-js';
-import { Field, fieldControlClasses } from '../../ui';
 
 export type Theme = 'light' | 'dark';
 
@@ -138,10 +140,9 @@ export function ColorsAllTokens(props: { theme: Theme }) {
       <summary class="text-small">
         Browse all {Object.keys(colors.light).length} color tokens
       </summary>
-      <Field label="Filter tokens" for="token-filter" class="mt-5 mb-3">
-        <input
-          id="token-filter"
-          class={fieldControlClasses}
+      <Field class="mt-5 mb-3">
+        <Label>Filter tokens</Label>
+        <Input
           type="search"
           value={query()}
           onInput={(e) => setQuery(e.currentTarget.value)}

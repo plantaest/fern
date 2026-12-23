@@ -1,8 +1,12 @@
 import { Badge, type BadgeSize, type BadgeStatus, type BadgeVariant } from '@taxonlabs/fern/badge';
+import { Field } from '@taxonlabs/fern/field';
 import { Icon } from '@taxonlabs/fern/icon';
+import { Input } from '@taxonlabs/fern/input';
+import { Label } from '@taxonlabs/fern/label';
+import { NativeSelect } from '@taxonlabs/fern/native-select';
 import { cdxIconStar } from '@wikimedia/codex-icons';
 import { createMemo, createSignal, For, Show } from 'solid-js';
-import { CodeBlock, Field, fieldControlClasses, Preview, PreviewFrame } from '../../ui';
+import { CodeBlock, Preview, PreviewFrame } from '../../ui';
 import BadgeCustomColorsDemo from './badge-demos/custom-colors';
 import customColorsSource from './badge-demos/custom-colors.tsx?raw';
 import BadgeLinkDemo from './badge-demos/link';
@@ -84,55 +88,47 @@ export function BadgePlayground() {
             @min-[35rem]:border-t-0 @min-[35rem]:border-l
           "
         >
-          <Field label="Variant" for="badge-variant">
-            <select
-              id="badge-variant"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Variant</Label>
+            <NativeSelect
               value={variant()}
               onChange={(e) => setVariant(e.currentTarget.value as BadgeVariant)}
             >
               <For each={variants}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Status" for="badge-status">
-            <select
-              id="badge-status"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Status</Label>
+            <NativeSelect
               value={status()}
               onChange={(e) => setStatus(e.currentTarget.value as BadgeStatus)}
             >
               <For each={statuses}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Size" for="badge-size">
-            <select
-              id="badge-size"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Size</Label>
+            <NativeSelect
               value={size()}
               onChange={(e) => setSize(e.currentTarget.value as BadgeSize)}
             >
               <For each={sizes}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Label" for="badge-label">
-            <input
-              id="badge-label"
-              class={fieldControlClasses}
-              value={label()}
-              onInput={(e) => setLabel(e.currentTarget.value)}
-            />
+          <Field>
+            <Label>Label</Label>
+            <Input value={label()} onInput={(e) => setLabel(e.currentTarget.value)} />
           </Field>
-          <Field label="Icon" for="badge-icon">
-            <select
-              id="badge-icon"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Icon</Label>
+            <NativeSelect
               value={icon()}
               onChange={(e) => setIcon(e.currentTarget.value as IconPosition)}
             >
               <option value="none">None</option>
               <option value="start">Before label</option>
               <option value="end">After label</option>
-            </select>
+            </NativeSelect>
           </Field>
         </div>
       </div>

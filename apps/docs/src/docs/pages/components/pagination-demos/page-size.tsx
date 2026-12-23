@@ -1,3 +1,5 @@
+import { Label } from '@taxonlabs/fern/label';
+import { NativeSelect } from '@taxonlabs/fern/native-select';
 import {
   Pagination,
   PaginationItems,
@@ -17,10 +19,9 @@ export default function PaginationPageSizeDemo() {
 
   return (
     <div class="flex w-full flex-wrap items-center gap-x-4 gap-y-2 text-small">
-      <label class="flex items-center gap-2">
+      <Label class="flex items-center gap-2">
         Results per page
-        <select
-          class="h-8 rounded-base border border-line-base bg-surface-base px-2"
+        <NativeSelect
           value={pageSize()}
           onChange={(event) => {
             setPageSize(Number(event.currentTarget.value));
@@ -30,8 +31,8 @@ export default function PaginationPageSizeDemo() {
           <option value="10">10</option>
           <option value="25">25</option>
           <option value="50">50</option>
-        </select>
-      </label>
+        </NativeSelect>
+      </Label>
 
       <div class="ms-auto grid justify-items-end gap-2">
         <p class="text-content-subtle" role="status">

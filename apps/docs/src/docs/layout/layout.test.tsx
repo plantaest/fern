@@ -73,14 +73,16 @@ it('allows theme changes when browser storage is unavailable', () => {
 
 it('keeps the playground mounted when changing theme', () => {
   const host = mount('/components/button');
-  const label = host.querySelector<HTMLInputElement>('#button-label')!;
+  const label = host.querySelector<HTMLInputElement>('.playground .fern-input')!;
 
   label.value = 'Publish draft';
   label.dispatchEvent(new Event('input', { bubbles: true }));
   host.querySelector<HTMLButtonElement>('button[aria-label="Dark"]')!.click();
   flush();
 
-  expect(host.querySelector<HTMLInputElement>('#button-label')?.value).toBe('Publish draft');
+  expect(host.querySelector<HTMLInputElement>('.playground .fern-input')?.value).toBe(
+    'Publish draft',
+  );
   expect(host.querySelector('.playground button')?.textContent?.trim()).toBe('Publish draft');
 });
 

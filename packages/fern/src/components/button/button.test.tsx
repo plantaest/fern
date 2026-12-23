@@ -314,6 +314,26 @@ describe('Button contract on Solid 2', () => {
     expect(clicks).toBe(1);
   });
 
+  it('applies disabled and fallback semantics to non-button targets', () => {
+    const host = mount(() => (
+      <>
+        <Button as="a" href="/article" disabled>
+          Article
+        </Button>
+        <Button as="span">Details</Button>
+      </>
+    ));
+    const link = host.querySelector('a')!;
+    const trigger = host.querySelector('span')!;
+
+    expect(link.getAttribute('aria-disabled')).toBe('true');
+    expect(link.hasAttribute('disabled')).toBe(false);
+    expect(link.hasAttribute('role')).toBe(false);
+    expect(trigger.getAttribute('role')).toBe('button');
+    expect(trigger.tabIndex).toBe(0);
+    expect(trigger.hasAttribute('type')).toBe(false);
+  });
+
   it('requires custom props and keeps the default button type contract', () => {
     expectTypeOf<ButtonProps>().not.toHaveProperty('href');
     expectTypeOf<ButtonProps<typeof Link>>().toHaveProperty('to').toEqualTypeOf<string>();

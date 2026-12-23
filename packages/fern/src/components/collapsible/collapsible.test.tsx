@@ -83,14 +83,21 @@ it('follows controlled state and combines root and trigger disabled props', () =
   const [open, setOpen] = createSignal(false);
   const [rootDisabled, setRootDisabled] = createSignal(false);
   const [triggerDisabled, setTriggerDisabled] = createSignal(false);
+  const [panelId, setPanelId] = createSignal('details-panel');
+  const onClick = vi.fn();
   const onOpenChange = vi.fn();
   const dispose = render(
     () => (
       <Collapsible open={open()} onOpenChange={onOpenChange} disabled={rootDisabled()}>
-        <CollapsibleTrigger as={Button} variant="soft" disabled={triggerDisabled()}>
+        <CollapsibleTrigger
+          as={Button}
+          variant="soft"
+          onClick={onClick}
+          disabled={triggerDisabled()}
+        >
           Details
         </CollapsibleTrigger>
-        <CollapsibleContent id="details-panel">Details about the page</CollapsibleContent>
+        <CollapsibleContent id={panelId()}>Details about the page</CollapsibleContent>
       </Collapsible>
     ),
     host,
@@ -102,10 +109,14 @@ it('follows controlled state and combines root and trigger disabled props', () =
     const panel = host.querySelector<HTMLDivElement>('#details-panel')!;
 
     expect(trigger.classList.contains('fern-button-variant--soft')).toBe(true);
+    expect(trigger.classList.contains('fern-collapsible-trigger')).toBe(true);
+    expect(trigger.type).toBe('button');
+    expect(trigger.hasAttribute('as')).toBe(false);
 
     trigger.click();
     flush();
 
+    expect(onClick).toHaveBeenCalledBefore(onOpenChange);
     expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
     expect(panel.hidden).toBe(true);
@@ -119,6 +130,14 @@ it('follows controlled state and combines root and trigger disabled props', () =
     expect(panel.hidden).toBe(false);
     expect(trigger.disabled).toBe(true);
     trigger.click();
+
+    expect(panel.hasAttribute('data-expanded')).toBe(true);
+    expect(trigger.hasAttribute('data-disabled')).toBe(true);
+
+    setPanelId('updated-panel');
+    flush();
+    expect(panel.id).toBe('updated-panel');
+    expect(trigger.getAttribute('aria-controls')).toBe(panel.id);
 
     setRootDisabled(false);
     setTriggerDisabled(true);

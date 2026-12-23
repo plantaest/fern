@@ -21,7 +21,6 @@ export default function NativeSelectSortingDemo() {
       <Field class="flex items-center justify-end gap-1">
         <Label>Sort by</Label>
         <NativeSelect
-          class="picker:min-w-32"
           variant="ghost"
           value={sort()}
           onChange={(event) => setSort(event.currentTarget.value)}

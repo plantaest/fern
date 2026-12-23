@@ -1,8 +1,13 @@
 import { Button } from '@taxonlabs/fern/button';
+import { Checkbox } from '@taxonlabs/fern/checkbox';
+import { Field } from '@taxonlabs/fern/field';
+import { Input } from '@taxonlabs/fern/input';
+import { Label } from '@taxonlabs/fern/label';
 import { Message, type MessageType, type MessageVariant } from '@taxonlabs/fern/message';
+import { NativeSelect } from '@taxonlabs/fern/native-select';
 import { cdxIconArticle } from '@wikimedia/codex-icons';
 import { createEffect, createSignal, For, Show } from 'solid-js';
-import { CodeBlock, Field, fieldControlClasses, Preview, PreviewFrame } from '../../ui';
+import { CodeBlock, Preview, PreviewFrame } from '../../ui';
 import MessageInlineValidationDemo from './message-demos/inline-validation';
 import inlineValidationSource from './message-demos/inline-validation.tsx?raw';
 import MessageTypesDemo from './message-demos/types';
@@ -115,73 +120,57 @@ ${message.replace(/^/gm, '      ')}
             @min-[35rem]:border-t-0 @min-[35rem]:border-s
           "
         >
-          <Field label="Variant" for="message-variant">
-            <select
-              id="message-variant"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Variant</Label>
+            <NativeSelect
               value={variant()}
               disabled={inline()}
               onChange={(event) => setVariant(event.currentTarget.value as MessageVariant)}
             >
               <For each={variants}>{(name) => <option value={name}>{name}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Type" for="message-type">
-            <select
-              id="message-type"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Type</Label>
+            <NativeSelect
               value={type()}
               onChange={(event) => setType(event.currentTarget.value as MessageType)}
             >
               <For each={Object.keys(messageText)}>
                 {(name) => <option value={name}>{name}</option>}
               </For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Title" for="message-title">
-            <input
-              id="message-title"
-              class={fieldControlClasses}
-              value={title()}
-              onInput={(event) => setTitle(event.currentTarget.value)}
-            />
+          <Field>
+            <Label>Title</Label>
+            <Input value={title()} onInput={(event) => setTitle(event.currentTarget.value)} />
           </Field>
-          <Field label="Message text" for="message-text">
-            <input
-              id="message-text"
-              class={fieldControlClasses}
-              value={text()}
-              onInput={(event) => setEditedText(event.currentTarget.value)}
-            />
+          <Field>
+            <Label>Message text</Label>
+            <Input value={text()} onInput={(event) => setEditedText(event.currentTarget.value)} />
           </Field>
-          <label class="flex items-center gap-2 text-small font-normal">
-            <input
-              class="size-4 m-0 accent-surface-progressive"
-              type="checkbox"
+          <Label>
+            <Checkbox
               checked={inline()}
               onChange={(event) => setInline(event.currentTarget.checked)}
             />
             Inline
-          </label>
-          <label class="flex items-center gap-2 text-small font-normal">
-            <input
-              class="size-4 m-0 accent-surface-progressive"
-              type="checkbox"
+          </Label>
+          <Label>
+            <Checkbox
               checked={useArticleIcon()}
               onChange={(event) => setUseArticleIcon(event.currentTarget.checked)}
             />
             Use article icon
-          </label>
-          <label class="flex items-center gap-2 text-small font-normal">
-            <input
-              class="size-4 m-0 accent-surface-progressive"
-              type="checkbox"
+          </Label>
+          <Label>
+            <Checkbox
               checked={withCloseButton()}
               disabled={inline()}
               onChange={(event) => setWithCloseButton(event.currentTarget.checked)}
             />
             With close button
-          </label>
+          </Label>
         </div>
       </div>
       <CodeBlock code={code()} />

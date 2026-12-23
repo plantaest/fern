@@ -1,8 +1,6 @@
-import { type ButtonRootProps, Button as KobalteButton } from '@kobalte/core/button';
-import type { PolymorphicProps } from '@kobalte/core/polymorphic';
-import type { ValidComponent } from '@solidjs/web';
+import { type ComponentProps, dynamic, type ValidComponent } from '@solidjs/web';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { omit } from 'solid-js';
+import { createSignal, omit } from 'solid-js';
 
 export const buttonVariants = cva('fern-button', {
   variants: {
@@ -38,24 +36,52 @@ export type ButtonVariant = NonNullable<VariantProps<typeof buttonVariants>['var
 export type ButtonAction = NonNullable<VariantProps<typeof buttonVariants>['action']>;
 export type ButtonSize = NonNullable<VariantProps<typeof buttonVariants>['size']>;
 
-export type ButtonProps<T extends ValidComponent = 'button'> = PolymorphicProps<
-  T,
-  ButtonRootProps<T>
+export type ButtonProps<T extends ValidComponent = 'button'> = Omit<
+  ComponentProps<T>,
+  'as' | 'type' | 'disabled' | 'tabindex'
 > & {
+  as?: T;
+  disabled?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  tabindex?: number | string;
   variant?: ButtonVariant;
   action?: ButtonAction;
   size?: ButtonSize;
-  type?: 'button' | 'submit' | 'reset';
 };
 
 /** Action button. Render navigation as an anchor with the as prop. */
 export function Button<T extends ValidComponent = 'button'>(props: ButtonProps<T>) {
-  const rest = omit(props as ButtonProps, 'variant', 'action', 'size', 'class', 'type');
+  const rest = omit(
+    props as ButtonProps,
+    'as',
+    'ref',
+    'type',
+    'disabled',
+    'variant',
+    'action',
+    'size',
+    'class',
+  );
+  const Root = dynamic(() => props.as ?? 'button');
+  const [element, setElement] = createSignal<HTMLElement>();
+  // A router component can render an anchor even when its destination prop isn't href.
+  const tag = () =>
+    typeof props.as === 'function' ? (element()?.localName ?? 'button') : (props.as ?? 'button');
+  const native = () => tag() === 'button' || tag() === 'input';
+  const link = () =>
+    tag() === 'a' && ((props as ButtonProps<'a'>).href != null || element()?.hasAttribute('href'));
+  const fallback = () => !native() && !link();
 
   return (
-    <KobalteButton
+    <Root
+      ref={[setElement, props.ref]}
+      type={native() ? (props.type ?? 'button') : undefined}
+      disabled={native() ? props.disabled : undefined}
+      data-disabled={props.disabled ? '' : undefined}
+      aria-disabled={!native() && props.disabled ? 'true' : undefined}
+      role={fallback() ? 'button' : undefined}
+      tabindex={fallback() && !props.disabled ? 0 : undefined}
       {...rest}
-      type={props.type ?? 'button'}
       class={[
         buttonVariants({ variant: props.variant, action: props.action, size: props.size }),
         props.class,

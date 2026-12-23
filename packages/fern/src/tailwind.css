@@ -166,6 +166,7 @@
   --text-3xl: var(--fern-font-size-xxx-large);
 
   --leading-*: initial;
+  --leading-xs: var(--fern-line-height-x-small);
   --leading-sm: var(--fern-line-height-small);
   --leading-md: var(--fern-line-height-medium);
   --leading-lg: var(--fern-line-height-large);

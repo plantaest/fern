@@ -24,7 +24,7 @@ function mount(view: () => JSX.Element) {
 
 it('filters color tokens and reports the number of visible results', () => {
   const host = mount(() => <ColorsPage theme="dark" />);
-  const search = host.querySelector<HTMLInputElement>('#token-filter')!;
+  const search = host.querySelector<HTMLInputElement>('input[type="search"]')!;
   const status = host.querySelector('.fern-docs-token-disclosure [role="status"]')!;
 
   search.value = 'progressive';

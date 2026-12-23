@@ -106,8 +106,7 @@ export function TableOfContents(props: { sections: readonly DocSection[] }) {
           aside = element;
         }}
         class="
-          sticky top-18 h-fit max-h-[calc(100dvh-4.5rem)] overflow-y-auto
-          scrollbar-thin [scrollbar-color:var(--fern-border-color-base)_transparent]
+          fern-docs-sidebar sticky top-18 h-fit max-h-[calc(100dvh-4.5rem)] overflow-y-auto
           py-10 px-6 text-extra-small screen-narrow:hidden
         "
       >

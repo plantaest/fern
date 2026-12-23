@@ -4,10 +4,15 @@ import {
   type ButtonSize,
   type ButtonVariant,
 } from '@taxonlabs/fern/button';
+import { Checkbox } from '@taxonlabs/fern/checkbox';
+import { Field } from '@taxonlabs/fern/field';
 import { Icon } from '@taxonlabs/fern/icon';
+import { Input } from '@taxonlabs/fern/input';
+import { Label } from '@taxonlabs/fern/label';
+import { NativeSelect } from '@taxonlabs/fern/native-select';
 import { cdxIconEdit } from '@wikimedia/codex-icons';
 import { createMemo, createSignal, For, Show } from 'solid-js';
-import { CodeBlock, Field, fieldControlClasses, Preview, PreviewFrame } from '../../ui';
+import { CodeBlock, Preview, PreviewFrame } from '../../ui';
 import ButtonActionsDemo from './button-demos/actions';
 import actionsSource from './button-demos/actions.tsx?raw';
 import ButtonDestructiveDemo from './button-demos/destructive';
@@ -118,65 +123,49 @@ export function ButtonPlayground() {
             @min-[35rem]:border-t-0 @min-[35rem]:border-l
           "
         >
-          <Field label="Variant" for="button-variant">
-            <select
-              id="button-variant"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Variant</Label>
+            <NativeSelect
               value={variant()}
               onChange={(e) => setVariant(e.currentTarget.value as ButtonVariant)}
             >
               <For each={variants}>{(name) => <option value={name}>{name}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Action" for="button-action">
-            <select
-              id="button-action"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Action</Label>
+            <NativeSelect
               value={action()}
               onChange={(e) => setAction(e.currentTarget.value as ButtonAction)}
             >
               <For each={actions}>{(name) => <option value={name}>{name}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Size" for="button-size">
-            <select
-              id="button-size"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Size</Label>
+            <NativeSelect
               value={size()}
               onChange={(e) => setSize(e.currentTarget.value as TextButtonSize)}
             >
               <For each={textSizes}>{(name) => <option value={name}>{name}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Label" for="button-label">
-            <input
-              id="button-label"
-              class={fieldControlClasses}
-              value={label()}
-              onInput={(e) => setLabel(e.currentTarget.value)}
-            />
+          <Field>
+            <Label>Label</Label>
+            <Input value={label()} onInput={(e) => setLabel(e.currentTarget.value)} />
           </Field>
-          <Field label="Icon" for="button-icon">
-            <select
-              id="button-icon"
-              class={fieldControlClasses}
-              value={icon()}
-              onChange={(e) => setIcon(e.currentTarget.value)}
-            >
+          <Field>
+            <Label>Icon</Label>
+            <NativeSelect value={icon()} onChange={(e) => setIcon(e.currentTarget.value)}>
               <option value="none">None</option>
               <option value="start">Before label</option>
               <option value="only">Icon only</option>
-            </select>
+            </NativeSelect>
           </Field>
-          <label class="flex items-center gap-2 text-small font-normal">
-            <input
-              class="size-4 m-0 accent-surface-progressive"
-              type="checkbox"
-              checked={disabled()}
-              onChange={(e) => setDisabled(e.currentTarget.checked)}
-            />
+          <Label>
+            <Checkbox checked={disabled()} onChange={(e) => setDisabled(e.currentTarget.checked)} />
             Disabled
-          </label>
+          </Label>
         </div>
       </div>
       <CodeBlock code={code()} />

@@ -11,6 +11,11 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
+function selectByLabel(root: ParentNode, text: string) {
+  const labels = Array.from(root.querySelectorAll('label'));
+  return labels.find((label) => label.textContent === text)!.control as HTMLSelectElement;
+}
+
 function mount() {
   const host = document.createElement('div');
   document.body.append(host);
@@ -27,8 +32,8 @@ it('keeps the playground preview and code reactive', () => {
   expect(host.querySelector('summary p')).toBeNull();
 
   const playground = host.querySelector('.playground')!;
-  const variant = playground.querySelector<HTMLSelectElement>('#button-variant')!;
-  const action = playground.querySelector<HTMLSelectElement>('#button-action')!;
+  const variant = selectByLabel(playground, 'Variant');
+  const action = selectByLabel(playground, 'Action');
 
   expect(playground.querySelector('pre code')?.textContent).toBe(
     '<Button>\n  Save changes\n</Button>',
@@ -64,24 +69,27 @@ it('keeps the playground preview and code reactive', () => {
 it('associates native labels with playground controls', () => {
   const host = mount();
 
-  for (const id of [
-    'button-variant',
-    'button-action',
-    'button-size',
-    'button-label',
-    'button-icon',
-  ]) {
-    const control = host.querySelector<HTMLInputElement | HTMLSelectElement>(`#${id}`)!;
-    expect(control.labels).toHaveLength(1);
-    expect(control.labels?.[0].htmlFor).toBe(id);
+  const labels = Array.from(
+    host.querySelectorAll<HTMLLabelElement>('.playground .fern-field label'),
+  );
+  expect(labels.map((label) => label.textContent)).toEqual([
+    'Variant',
+    'Action',
+    'Size',
+    'Label',
+    'Icon',
+  ]);
+  for (const label of labels) {
+    expect(label.htmlFor).toBeTruthy();
+    expect(label.control?.id).toBe(label.htmlFor);
   }
 });
 
 it('preserves the selected size when switching between text and icon-only modes', () => {
   const host = mount();
 
-  const size = host.querySelector<HTMLSelectElement>('#button-size')!;
-  const icon = host.querySelector<HTMLSelectElement>('#button-icon')!;
+  const size = selectByLabel(host, 'Size');
+  const icon = selectByLabel(host, 'Icon');
   const playground = host.querySelector('.playground')!;
 
   for (const value of ['sm', 'lg', 'default']) {
@@ -112,8 +120,8 @@ it('preserves the selected size when switching between text and icon-only modes'
 it('generates valid TSX for labels with quotes and JSX characters in every icon mode', () => {
   const host = mount();
 
-  const label = host.querySelector<HTMLInputElement>('#button-label')!;
-  const icon = host.querySelector<HTMLSelectElement>('#button-icon')!;
+  const label = host.querySelector<HTMLInputElement>('.playground .fern-input')!;
+  const icon = selectByLabel(host, 'Icon');
 
   for (const name of ['Save changes', "Don't save", 'Lưu thay đổi']) {
     label.value = name;

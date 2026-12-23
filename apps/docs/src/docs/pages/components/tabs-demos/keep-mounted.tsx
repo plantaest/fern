@@ -1,3 +1,6 @@
+import { Field } from '@taxonlabs/fern/field';
+import { Input } from '@taxonlabs/fern/input';
+import { Label } from '@taxonlabs/fern/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@taxonlabs/fern/tabs';
 
 export default function TabsKeepMountedDemo() {
@@ -7,14 +10,11 @@ export default function TabsKeepMountedDemo() {
         <TabsTrigger value="draft">Draft</TabsTrigger>
         <TabsTrigger value="sources">Sources</TabsTrigger>
       </TabsList>
-      <TabsContent value="draft" keepMounted class="grid gap-1">
-        <label class="grid gap-1 text-small">
-          Edit summary
-          <input
-            class="h-8 min-w-0 rounded-base border border-line-base bg-surface-base px-2 text-small"
-            placeholder="Describe your changes"
-          />
-        </label>
+      <TabsContent value="draft" keepMounted>
+        <Field>
+          <Label>Edit summary</Label>
+          <Input placeholder="Describe your changes" />
+        </Field>
       </TabsContent>
       <TabsContent value="sources">
         <bdi dir="ltr">Check the references before saving your edit.</bdi>

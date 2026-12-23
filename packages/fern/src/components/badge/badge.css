@@ -34,7 +34,7 @@
 
 .fern-badge-size--sm {
   --fern-badge-font-size: var(--fern-font-size-x-small);
-  --fern-badge-line-height: 1rem;
+  --fern-badge-line-height: var(--fern-line-height-x-small);
   --fern-badge-padding-inline: var(--fern-spacing);
   --fern-badge-icon-size: 0.75rem;
 }

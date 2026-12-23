@@ -1,3 +1,6 @@
+import { Checkbox } from '@taxonlabs/fern/checkbox';
+import { Field } from '@taxonlabs/fern/field';
+import { Label } from '@taxonlabs/fern/label';
 import {
   NativeSelect,
   type NativeSelectCheckmark,
@@ -6,7 +9,7 @@ import {
   type NativeSelectVariant,
 } from '@taxonlabs/fern/native-select';
 import { createMemo, createSignal, For, Show } from 'solid-js';
-import { CodeBlock, Field, fieldControlClasses, Preview, PreviewFrame } from '../../ui';
+import { CodeBlock, Preview, PreviewFrame } from '../../ui';
 import NativeSelectAsyncLoadingDemo from './native-select-demos/async-loading';
 import asyncLoadingSource from './native-select-demos/async-loading.tsx?raw';
 import NativeSelectChevronDemo from './native-select-demos/chevron';
@@ -130,40 +133,36 @@ export function NativeSelectPlayground() {
             @min-[35rem]:border-t-0 @min-[35rem]:border-s
           "
         >
-          <Field label="Variant" for="native-select-variant">
-            <select
-              id="native-select-variant"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Variant</Label>
+            <NativeSelect
               value={variant()}
               onChange={(event) => setVariant(event.currentTarget.value as NativeSelectVariant)}
             >
               <For each={variants}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Size" for="native-select-size">
-            <select
-              id="native-select-size"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Size</Label>
+            <NativeSelect
               value={size()}
               onChange={(event) => setSize(event.currentTarget.value as NativeSelectSize)}
             >
               <For each={sizes}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Picker" for="native-select-picker">
-            <select
-              id="native-select-picker"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Picker</Label>
+            <NativeSelect
               value={picker()}
               onChange={(event) => setPicker(event.currentTarget.value as NativeSelectPicker)}
             >
               <For each={pickers}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Checkmark" for="native-select-checkmark">
-            <select
-              id="native-select-checkmark"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Checkmark</Label>
+            <NativeSelect
               disabled={picker() === 'system'}
               value={checkmark()}
               onChange={(event) => setCheckmark(event.currentTarget.value as NativeSelectCheckmark)}
@@ -171,37 +170,32 @@ export function NativeSelectPlayground() {
               <option value="start">start</option>
               <option value="end">end</option>
               <option value="none">none</option>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="State" for="native-select-state">
-            <select
-              id="native-select-state"
-              class={fieldControlClasses}
+          <Field>
+            <Label>State</Label>
+            <NativeSelect
               value={state()}
               onChange={(event) => setState(event.currentTarget.value as NativeSelectState)}
             >
               <For each={states}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <label class="flex items-center gap-2 text-small font-normal">
-            <input
-              class="size-4 m-0 accent-surface-progressive"
-              type="checkbox"
+          <Label>
+            <Checkbox
               disabled={multiple()}
               checked={!!placeholder()}
               onChange={(event) => setShowPlaceholder(event.currentTarget.checked)}
             />
             Placeholder
-          </label>
-          <label class="flex items-center gap-2 text-small font-normal">
-            <input
-              class="size-4 m-0 accent-surface-progressive"
-              type="checkbox"
+          </Label>
+          <Label>
+            <Checkbox
               checked={multiple()}
               onChange={(event) => setMultiple(event.currentTarget.checked)}
             />
             Multiple
-          </label>
+          </Label>
         </div>
       </div>
       <CodeBlock code={code()} />

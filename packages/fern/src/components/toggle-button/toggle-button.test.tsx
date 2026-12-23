@@ -6,11 +6,14 @@ import { ToggleButton } from './toggle-button';
 it('toggles its own state and reports the new value in a form', () => {
   const host = document.body.appendChild(document.createElement('div'));
   const onPressedChange = vi.fn();
+  const onClick = vi.fn();
   const onSubmit = vi.fn((event: SubmitEvent) => event.preventDefault());
   const dispose = render(
     () => (
       <form onSubmit={onSubmit}>
-        <ToggleButton onPressedChange={onPressedChange}>Bookmark</ToggleButton>
+        <ToggleButton onClick={onClick} onPressedChange={onPressedChange}>
+          Bookmark
+        </ToggleButton>
         <ToggleButton defaultPressed>Show line numbers</ToggleButton>
         <ToggleButton defaultPressed disabled onPressedChange={onPressedChange}>
           Bold
@@ -33,6 +36,10 @@ it('toggles its own state and reports the new value in a form', () => {
     flush();
 
     expect(bookmark.getAttribute('aria-pressed')).toBe('true');
+    expect(bookmark.hasAttribute('data-pressed')).toBe(true);
+    expect(lineNumbers.hasAttribute('data-pressed')).toBe(false);
+    expect(disabled.hasAttribute('data-disabled')).toBe(true);
+    expect(onClick).toHaveBeenCalledBefore(onPressedChange);
     expect(lineNumbers.getAttribute('aria-pressed')).toBe('false');
     expect(disabled.disabled).toBe(true);
     expect(disabled.getAttribute('aria-pressed')).toBe('true');

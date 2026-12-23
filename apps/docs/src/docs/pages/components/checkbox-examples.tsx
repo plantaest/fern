@@ -1,7 +1,9 @@
 import { Checkbox, type CheckboxSize, type CheckboxVariant } from '@taxonlabs/fern/checkbox';
+import { Field } from '@taxonlabs/fern/field';
 import { Label } from '@taxonlabs/fern/label';
+import { NativeSelect } from '@taxonlabs/fern/native-select';
 import { createMemo, createSignal, For } from 'solid-js';
-import { CodeBlock, Field, fieldControlClasses, Preview, PreviewFrame } from '../../ui';
+import { CodeBlock, Preview, PreviewFrame } from '../../ui';
 import CheckboxBasicDemo from './checkbox-demos/basic';
 import basicSource from './checkbox-demos/basic.tsx?raw';
 import CheckboxCardStyleDemo from './checkbox-demos/card-style';
@@ -82,35 +84,32 @@ export function CheckboxPlayground() {
             @min-[35rem]:border-t-0 @min-[35rem]:border-s
           "
         >
-          <Field label="Variant" for="checkbox-variant">
-            <select
-              id="checkbox-variant"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Variant</Label>
+            <NativeSelect
               value={variant()}
               onChange={(event) => setVariant(event.currentTarget.value as CheckboxVariant)}
             >
               <For each={variants}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Size" for="checkbox-size">
-            <select
-              id="checkbox-size"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Size</Label>
+            <NativeSelect
               value={size()}
               onChange={(event) => setSize(event.currentTarget.value as CheckboxSize)}
             >
               <For each={sizes}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="State" for="checkbox-state">
-            <select
-              id="checkbox-state"
-              class={fieldControlClasses}
+          <Field>
+            <Label>State</Label>
+            <NativeSelect
               value={state()}
               onChange={(event) => setState(event.currentTarget.value as CheckboxState)}
             >
               <For each={states}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
           <Label>
             <Checkbox

@@ -1,7 +1,7 @@
-import { ToggleButton as KobalteToggleButton } from '@kobalte/core/toggle-button';
 import type { JSX } from '@solidjs/web';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { omit } from 'solid-js';
+import { createSignal, omit } from 'solid-js';
+import { callHandler } from '../../internal/call-handler.js';
 import { type ButtonSize, buttonVariants } from '../button/button.jsx';
 
 const toggleButtonVariants = cva('fern-toggle-button', {
@@ -29,14 +29,41 @@ export interface ToggleButtonProps
 
 /** A button that toggles a persistent pressed state. */
 export function ToggleButton(props: ToggleButtonProps) {
-  const rest = omit(props, 'variant', 'size', 'class', 'onPressedChange', 'aria-pressed');
+  const rest = omit(
+    props,
+    'variant',
+    'size',
+    'class',
+    'pressed',
+    'defaultPressed',
+    'onPressedChange',
+    'aria-pressed',
+    'onClick',
+  );
+  const [localPressed, setLocalPressed] = createSignal(props.defaultPressed ?? false);
+  const pressed = () => props.pressed ?? localPressed();
+
+  const onClick: JSX.EventHandler<HTMLButtonElement, MouseEvent> = (event) => {
+    callHandler(props.onClick, event);
+    if (props.disabled) {
+      return;
+    }
+
+    const next = !pressed();
+    if (props.pressed === undefined) {
+      setLocalPressed(next);
+    }
+    props.onPressedChange?.(next);
+  };
 
   return (
-    <KobalteToggleButton
+    <button
       {...rest}
-      as="button"
       type="button"
-      onChange={props.onPressedChange}
+      aria-pressed={pressed() ? 'true' : 'false'}
+      data-pressed={pressed() ? '' : undefined}
+      data-disabled={props.disabled ? '' : undefined}
+      onClick={onClick}
       class={[
         toggleButtonVariants({ variant: props.variant }),
         buttonVariants({ variant: null, action: null, size: props.size }),

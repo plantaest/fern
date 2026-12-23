@@ -4,12 +4,6 @@ import { cdxIconCheck, cdxIconCopy } from '@wikimedia/codex-icons';
 import { type Component, createEffect, createSignal, For, Show } from 'solid-js';
 import { type CodeToken, highlightCode } from './highlight';
 
-export const fieldControlClasses = `
-  min-w-0 w-full h-8 px-2.5 py-0 border border-line-base
-  rounded-base text-content-base bg-surface-base font-sans font-normal text-small
-  placeholder:text-content-placeholder
-`;
-
 const previewClasses = {
   example: `
     min-h-28 flex-wrap justify-center gap-3 py-8 px-6
@@ -34,23 +28,6 @@ export function PreviewFrame(props: { children: JSX.Element; class?: string }) {
     >
       {props.children}
     </div>
-  );
-}
-
-export function Field(props: {
-  label: string;
-  for: string;
-  children: JSX.Element;
-  class?: string;
-}) {
-  return (
-    <label
-      for={props.for}
-      class={`flex flex-col gap-2 text-extra-small font-medium min-w-0 ${props.class ?? ''}`}
-    >
-      {props.label}
-      {props.children}
-    </label>
   );
 }
 

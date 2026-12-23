@@ -168,7 +168,7 @@ it('keeps a linked subsection active at the bottom until the reader scrolls away
 
 it('keeps the playground mounted when navigating to a section', async () => {
   const host = mount('/components/button');
-  const label = host.querySelector<HTMLInputElement>('#button-label')!;
+  const label = host.querySelector<HTMLInputElement>('.playground .fern-input')!;
 
   label.value = 'Keep this label';
   label.dispatchEvent(new Event('input', { bubbles: true }));
@@ -187,7 +187,9 @@ it('keeps the playground mounted when navigating to a section', async () => {
     expect(accessibility.scrollIntoView).toHaveBeenCalled();
   });
 
-  expect(host.querySelector<HTMLInputElement>('#button-label')?.value).toBe('Keep this label');
+  expect(host.querySelector<HTMLInputElement>('.playground .fern-input')?.value).toBe(
+    'Keep this label',
+  );
 });
 
 it('moves skip-link focus to main', async () => {

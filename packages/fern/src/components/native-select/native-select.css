@@ -200,7 +200,9 @@
 
       &::picker(select) {
         box-sizing: border-box;
-        inline-size: anchor-size(width);
+        inline-size: fit-content;
+        min-inline-size: anchor-size(width);
+        max-inline-size: max(anchor-size(width), 8rem);
         max-block-size: min(20rem, 60dvh);
         margin-block: var(--fern-spacing);
         padding: var(--fern-spacing);
@@ -327,7 +329,7 @@
       & option[data-description]::after {
         margin-block-start: calc(var(--fern-spacing) / 2);
         font-size: var(--fern-font-size-x-small);
-        line-height: 1rem;
+        line-height: var(--fern-line-height-x-small);
       }
 
       & option:where(:enabled:not(:checked)) [data-description],

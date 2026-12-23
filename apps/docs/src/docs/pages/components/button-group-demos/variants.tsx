@@ -1,5 +1,7 @@
 import { Button, type ButtonVariant } from '@taxonlabs/fern/button';
 import { ButtonGroup } from '@taxonlabs/fern/button-group';
+import { Checkbox } from '@taxonlabs/fern/checkbox';
+import { Label } from '@taxonlabs/fern/label';
 import { createSignal, For } from 'solid-js';
 
 const variants = ['solid', 'soft', 'surface', 'outline', 'ghost'] satisfies ButtonVariant[];
@@ -28,14 +30,13 @@ export default function ButtonGroupVariantsDemo() {
         )}
       </For>
 
-      <label class="text-small col-span-full flex items-center gap-2 justify-self-center">
-        <input
-          type="checkbox"
+      <Label class="col-span-full justify-self-center">
+        <Checkbox
           checked={disabled()}
           onChange={(event) => setDisabled(event.currentTarget.checked)}
         />
         Disable buttons
-      </label>
+      </Label>
     </div>
   );
 }

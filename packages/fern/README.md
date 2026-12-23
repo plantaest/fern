@@ -85,7 +85,7 @@ Font-size utilities use Fern's scale and set size only:
 | `text-2xl`  | `xx-large`  | 28px |
 | `text-3xl`  | `xxx-large` | 36px |
 
-`leading-sm`, `leading-md`, `leading-lg`, `leading-xl`, and `leading-2xl` map to 20, 24, 28, 36, and 44px. `leading-normal` maps to the unitless 1.625. These replace Tailwind's default text and named leading scales.
+`leading-xs`, `leading-sm`, `leading-md`, `leading-lg`, `leading-xl`, and `leading-2xl` map to 16, 20, 24, 28, 36, and 44px. `leading-normal` maps to the unitless 1.625. These replace Tailwind's default text and named leading scales.
 
 Combine basic utilities for UI text, such as `text-sm leading-sm font-medium`, or code, such as `font-mono text-sm leading-sm`. The `text-body` (16px / 1.625), `text-small` (14px / 20px), `text-extra-small` (12px / 20px), and `text-heading-1` through `text-heading-6` presets combine size and leading; family and weight remain separate.
 

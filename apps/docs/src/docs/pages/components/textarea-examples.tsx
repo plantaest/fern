@@ -1,6 +1,10 @@
+import { Checkbox } from '@taxonlabs/fern/checkbox';
+import { Field } from '@taxonlabs/fern/field';
+import { Label } from '@taxonlabs/fern/label';
+import { NativeSelect } from '@taxonlabs/fern/native-select';
 import { Textarea, type TextareaSize, type TextareaVariant } from '@taxonlabs/fern/textarea';
 import { createMemo, createSignal, For } from 'solid-js';
-import { CodeBlock, Field, fieldControlClasses, Preview, PreviewFrame } from '../../ui';
+import { CodeBlock, Preview, PreviewFrame } from '../../ui';
 import TextareaAutosizeDemo from './textarea-demos/autosize';
 import autosizeSource from './textarea-demos/autosize.tsx?raw';
 import TextareaCharacterCounterDemo from './textarea-demos/character-counter';
@@ -75,57 +79,51 @@ export function TextareaPlayground() {
             @min-[35rem]:border-t-0 @min-[35rem]:border-s
           "
         >
-          <Field label="Variant" for="textarea-variant">
-            <select
-              id="textarea-variant"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Variant</Label>
+            <NativeSelect
               value={variant()}
               onChange={(event) => setVariant(event.currentTarget.value as TextareaVariant)}
             >
               <For each={variants}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Size" for="textarea-size">
-            <select
-              id="textarea-size"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Size</Label>
+            <NativeSelect
               value={size()}
               onChange={(event) => setSize(event.currentTarget.value as TextareaSize)}
             >
               <For each={sizes}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Rows" for="textarea-rows">
-            <select
-              id="textarea-rows"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Rows</Label>
+            <NativeSelect
               value={rows()}
               onChange={(event) => setRows(Number(event.currentTarget.value))}
             >
               <For each={[1, 2, 3, 4, 5, 6, 8]}>
                 {(value) => <option value={value}>{value}</option>}
               </For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="State" for="textarea-state">
-            <select
-              id="textarea-state"
-              class={fieldControlClasses}
+          <Field>
+            <Label>State</Label>
+            <NativeSelect
               value={state()}
               onChange={(event) => setState(event.currentTarget.value as TextareaState)}
             >
               <For each={states}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <label class="flex items-center gap-2 text-small font-normal">
-            <input
-              type="checkbox"
-              class="size-4 m-0 accent-surface-progressive"
+          <Label>
+            <Checkbox
               checked={autosize()}
               onChange={(event) => setAutosize(event.currentTarget.checked)}
             />
             Autosize
-          </label>
+          </Label>
         </div>
       </div>
       <CodeBlock code={code()} />

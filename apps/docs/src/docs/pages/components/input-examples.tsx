@@ -1,6 +1,9 @@
+import { Field } from '@taxonlabs/fern/field';
 import { Input, type InputProps, type InputSize, type InputVariant } from '@taxonlabs/fern/input';
+import { Label } from '@taxonlabs/fern/label';
+import { NativeSelect } from '@taxonlabs/fern/native-select';
 import { createMemo, createSignal, For, Show } from 'solid-js';
-import { CodeBlock, Field, fieldControlClasses, Preview, PreviewFrame } from '../../ui';
+import { CodeBlock, Preview, PreviewFrame } from '../../ui';
 import InputControlledDemo from './input-demos/controlled';
 import controlledSource from './input-demos/controlled.tsx?raw';
 import InputDateAndTimeDemo from './input-demos/date-and-time';
@@ -89,47 +92,43 @@ export function InputPlayground() {
             @min-[35rem]:border-t-0 @min-[35rem]:border-s
           "
         >
-          <Field label="Variant" for="input-variant">
-            <select
-              id="input-variant"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Variant</Label>
+            <NativeSelect
               value={variant()}
               onChange={(event) => setVariant(event.currentTarget.value as InputVariant)}
             >
               <For each={variants}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Type" for="input-type">
-            <select
-              id="input-type"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Type</Label>
+            <NativeSelect
               value={type()}
               onChange={(event) => setType(event.currentTarget.value as InputType)}
             >
               <For each={Object.keys(sampleValues)}>
                 {(value) => <option value={value}>{value}</option>}
               </For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Size" for="input-size">
-            <select
-              id="input-size"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Size</Label>
+            <NativeSelect
               value={size()}
               onChange={(event) => setSize(event.currentTarget.value as InputSize)}
             >
               <For each={sizes}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="State" for="input-state">
-            <select
-              id="input-state"
-              class={fieldControlClasses}
+          <Field>
+            <Label>State</Label>
+            <NativeSelect
               value={state()}
               onChange={(event) => setState(event.currentTarget.value as InputState)}
             >
               <For each={states}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
         </div>
       </div>

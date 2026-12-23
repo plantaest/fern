@@ -13,6 +13,7 @@ import { dynamic, type JSX, type ValidComponent } from '@solidjs/web';
 import { cdxIconNext, cdxIconPrevious } from '@wikimedia/codex-icons';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { createEffect, createSignal, createUniqueId, omit } from 'solid-js';
+import { callHandler } from '../../internal/call-handler.js';
 import { Icon } from '../icon/icon.jsx';
 
 const tabsVariants = cva('fern-tabs', {
@@ -60,17 +61,6 @@ export interface TabsContentProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'hidden' | 'role' | 'aria-labelledby'> {
   value: string;
   keepMounted?: boolean;
-}
-
-function callHandler<T, E extends Event>(
-  handler: JSX.EventHandlerUnion<T, E> | undefined,
-  event: Parameters<JSX.EventHandler<T, E>>[0],
-) {
-  if (typeof handler === 'function') {
-    handler(event);
-  } else if (handler) {
-    handler[0](handler[1], event);
-  }
 }
 
 export function Tabs(props: TabsProps) {

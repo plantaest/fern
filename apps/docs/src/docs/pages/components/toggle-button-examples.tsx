@@ -1,9 +1,13 @@
 import type { ButtonSize } from '@taxonlabs/fern/button';
+import { Checkbox } from '@taxonlabs/fern/checkbox';
+import { Field } from '@taxonlabs/fern/field';
 import { Icon } from '@taxonlabs/fern/icon';
+import { Label } from '@taxonlabs/fern/label';
+import { NativeSelect } from '@taxonlabs/fern/native-select';
 import { ToggleButton, type ToggleButtonVariant } from '@taxonlabs/fern/toggle-button';
 import { cdxIconBookmark } from '@wikimedia/codex-icons';
 import { createSignal, For, Show } from 'solid-js';
-import { CodeBlock, Field, fieldControlClasses, Preview, PreviewFrame } from '../../ui';
+import { CodeBlock, Preview, PreviewFrame } from '../../ui';
 import ToggleButtonChangingTheIconDemo from './toggle-button-demos/changing-the-icon';
 import changingTheIconSource from './toggle-button-demos/changing-the-icon.tsx?raw';
 import ToggleButtonFormattingDemo from './toggle-button-demos/formatting';
@@ -71,56 +75,49 @@ export function ToggleButtonPlayground() {
             @min-[35rem]:border-t-0 @min-[35rem]:border-l
           "
         >
-          <Field label="Variant" for="toggle-button-variant">
-            <select
-              id="toggle-button-variant"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Variant</Label>
+            <NativeSelect
               value={variant()}
               onChange={(event) => setVariant(event.currentTarget.value as ToggleButtonVariant)}
             >
               <For each={variants}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Size" for="toggle-button-size">
-            <select
-              id="toggle-button-size"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Size</Label>
+            <NativeSelect
               value={size()}
               onChange={(event) => setSize(event.currentTarget.value as TextSize)}
             >
               <For each={textSizes}>{(value) => <option value={value}>{value}</option>}</For>
-            </select>
+            </NativeSelect>
           </Field>
-          <Field label="Icon" for="toggle-button-icon">
-            <select
-              id="toggle-button-icon"
-              class={fieldControlClasses}
+          <Field>
+            <Label>Icon</Label>
+            <NativeSelect
               value={icon()}
               onChange={(event) => setIcon(event.currentTarget.value as IconPlacement)}
             >
               <option value="none">None</option>
               <option value="start">Before label</option>
               <option value="only">Icon only</option>
-            </select>
+            </NativeSelect>
           </Field>
-          <label class="flex items-center gap-2 text-small font-normal">
-            <input
-              type="checkbox"
-              class="size-4 m-0 accent-surface-progressive"
+          <Label>
+            <Checkbox
               checked={pressed()}
               onChange={(event) => setPressed(event.currentTarget.checked)}
             />
             Pressed
-          </label>
-          <label class="flex items-center gap-2 text-small font-normal">
-            <input
-              type="checkbox"
-              class="size-4 m-0 accent-surface-progressive"
+          </Label>
+          <Label>
+            <Checkbox
               checked={disabled()}
               onChange={(event) => setDisabled(event.currentTarget.checked)}
             />
             Disabled
-          </label>
+          </Label>
         </div>
       </div>
       <CodeBlock code={code()} />

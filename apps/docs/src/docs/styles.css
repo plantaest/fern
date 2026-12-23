@@ -47,6 +47,21 @@
 
 /* Component presentation and document rules specific to Docs. */
 @layer components {
+  .fern-docs-sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--fern-border-color-base) transparent;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:not(:hover, :focus-within) {
+        scrollbar-color: transparent transparent;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: scrollbar-color 180ms ease;
+      }
+    }
+  }
+
   .fern-docs-content {
     & :where(h2[id], h3[id], h4[id], h5[id], h6[id]) {
       scroll-margin-top: 6.25rem;
