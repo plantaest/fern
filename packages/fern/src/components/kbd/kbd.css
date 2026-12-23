@@ -18,6 +18,13 @@
   border-radius: var(--fern-radius-base);
 }
 
+.fern-kbd-variant--soft {
+  color: var(--fern-color-subtle);
+  background-color: color-mix(in oklab, currentColor 10%, transparent);
+  border: 0;
+  border-block-end: 1.5px solid color-mix(in oklab, currentColor 20%, transparent);
+}
+
 .fern-kbd-size--sm {
   --fern-kbd-size: 1.25rem;
   --fern-kbd-font-size: var(--fern-font-size-x-small);

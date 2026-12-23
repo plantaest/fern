@@ -4,13 +4,24 @@ description: Display keyboard keys and shortcuts.
 ---
 
 import { Example } from '../../ui';
-import { kbdInTextExample, kbdKeyCombinationsExample, kbdWithAButtonExample } from './kbd-examples';
+import {
+  kbdInTextExample,
+  kbdVariantsExample,
+  kbdKeyCombinationsExample,
+  kbdWithAButtonExample,
+} from './kbd-examples';
 
 ## Examples
 
 ### In text
 
 <Example demo={kbdInTextExample} />
+
+### Variants
+
+Use `variant="soft"` for a subtle shortcut hint, as in the [NativeSelect rich options](/components/native-select#rich-options) example.
+
+<Example demo={kbdVariantsExample} />
 
 ### Key combinations
 
@@ -28,11 +39,12 @@ Use `size="sm"` for a compact hint inside a control. The link opens when it has 
 
 <div class="fern-docs-api-table" role="region" aria-labelledby="api-reference" tabindex="0">
 
-| Prop       | Type                | Default     | Description                                                                                        |
-| ---------- | ------------------- | ----------- | -------------------------------------------------------------------------------------------------- |
-| `children` | Text or JSX         | —           | The visible key or shortcut.                                                                       |
-| `size`     | `"sm" \| "default"` | `"default"` | `default` uses 14px text and a 22px minimum height. `sm` uses 12px text and a 20px minimum height. |
-| `...props` | Native `kbd` props  | —           | Forwards attributes, events, and the ref to the `kbd` element.                                     |
+| Prop       | Type                  | Default     | Description                                                                                        |
+| ---------- | --------------------- | ----------- | -------------------------------------------------------------------------------------------------- |
+| `children` | Text or JSX           | —           | The visible key or shortcut.                                                                       |
+| `variant`  | `"default" \| "soft"` | `"default"` | Use a raised key or a borderless hint.                                                             |
+| `size`     | `"sm" \| "default"`   | `"default"` | `default` uses 14px text and a 22px minimum height. `sm` uses 12px text and a 20px minimum height. |
+| `...props` | Native `kbd` props    | —           | Forwards attributes, events, and the ref to the `kbd` element.                                     |
 
 </div>
 

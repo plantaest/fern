@@ -32,7 +32,7 @@
   color: var(--fern-color-base);
 
   &:has(+ .fern-field-description) {
-    margin-block-end: calc(var(--fern-spacing) * 2);
+    margin-block-end: var(--fern-spacing);
   }
 }
 
@@ -41,8 +41,4 @@
   font-size: var(--fern-font-size-small);
   font-weight: var(--fern-font-weight-medium);
   line-height: var(--fern-line-height-small);
-
-  &:has(+ .fern-field-description) {
-    margin-block-end: var(--fern-spacing);
-  }
 }

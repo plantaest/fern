@@ -108,7 +108,7 @@ export { Icon } from './components/icon/icon.jsx';
 export type { InputProps, InputSize, InputVariant } from './components/input/input.jsx';
 export { Input } from './components/input/input.jsx';
 
-export type { KbdProps, KbdSize } from './components/kbd/kbd.jsx';
+export type { KbdProps, KbdSize, KbdVariant } from './components/kbd/kbd.jsx';
 export { Kbd } from './components/kbd/kbd.jsx';
 
 export type {

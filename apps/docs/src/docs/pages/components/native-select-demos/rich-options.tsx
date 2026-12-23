@@ -227,6 +227,7 @@ export default function NativeSelectRichOptionsDemo() {
                 <span class="flex w-full items-center justify-between gap-2">
                   {command.name}
                   <Kbd
+                    variant="soft"
                     size="sm"
                     dir="ltr"
                     aria-hidden="true"

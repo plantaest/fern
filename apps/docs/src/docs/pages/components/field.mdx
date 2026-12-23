@@ -8,10 +8,14 @@ import {
   fieldBasicExample,
   fieldRequiredAndOptionalExample,
   fieldDescriptionsExample,
+  fieldCharacterCounterExample,
+  fieldDisabledExample,
   fieldValidationExample,
   fieldStatusesExample,
-  fieldDisabledExample,
-  fieldCharacterCounterExample,
+  fieldNativeSelectExample,
+  fieldCheckboxExample,
+  fieldCheckboxGroupExample,
+  fieldGroupExample,
 } from './field-examples';
 
 ## Examples
@@ -34,6 +38,18 @@ Place a `FieldDescription` above the input to explain its purpose and another be
 
 <Example demo={fieldDescriptionsExample} />
 
+### Character counter
+
+Combine a hint and a live character count in `FieldDescription` below a [Textarea](/components/textarea).
+
+<Example demo={fieldCharacterCounterExample} />
+
+### Disabled
+
+Set `disabled` on the field to disable the input and dim its label and description. For a value users can still focus and copy, set `readonly` on the input.
+
+<Example demo={fieldDisabledExample} />
+
 ### Validation
 
 Check the empty field, then enter a title and try again. The form sets `status` on submit and clears the feedback as you type.
@@ -46,17 +62,29 @@ Check the empty field, then enter a title and try again. The form sets `status` 
 
 <Example demo={fieldStatusesExample} />
 
-### Disabled
+### Native select
 
-Set `disabled` on the field to disable the input and dim its label and description. For a value users can still focus and copy, set `readonly` on the input.
+Pair a [NativeSelect](/components/native-select) with a label and a description just as you would an input.
 
-<Example demo={fieldDisabledExample} />
+<Example demo={fieldNativeSelectExample} />
 
-### Character counter
+### Checkbox
 
-Combine a hint and a live character count in `FieldDescription`.
+Wrap the [Checkbox](/components/checkbox) and its text in `Label`. Place `FieldDescription` after the label to align it with the text.
 
-<Example demo={fieldCharacterCounterExample} />
+<Example demo={fieldCheckboxExample} />
+
+### Checkbox group
+
+Use `Field as={Fieldset}` to give a [CheckboxGroup](/components/checkbox-group) a shared legend and description. Wrap each checkbox in its own `Label`.
+
+<Example demo={fieldCheckboxGroupExample} />
+
+### Field group
+
+Use `FieldGroup` to space independent fields consistently. Each `Field` connects its own label and description to its control.
+
+<Example demo={fieldGroupExample} />
 
 ## API Reference
 
