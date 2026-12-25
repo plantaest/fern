@@ -439,6 +439,8 @@ it('renders a single fieldset and separates group feedback from item description
     const group = root.querySelector(':scope > [role="group"]')!;
     expect(root.hasAttribute('aria-describedby')).toBe(false);
     expect(group.id).toBeTruthy();
+    expect(root.querySelector('legend')!.id).toBeTruthy();
+    expect(group.getAttribute('aria-labelledby')).toBe(root.querySelector('legend')!.id);
     expect(group.getAttribute('aria-describedby')).toBe('external hint error');
     expect(group.getAttribute('aria-invalid')).toBe('true');
     const input = group.querySelector('input')!;

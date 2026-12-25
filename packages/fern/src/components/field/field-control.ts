@@ -1,5 +1,5 @@
 import type { JSX } from '@solidjs/web';
-import { createEffect, useContext } from 'solid-js';
+import { createEffect, createUniqueId, useContext } from 'solid-js';
 import { FieldContext } from './field-context.js';
 
 type FieldControlProps = Pick<
@@ -9,10 +9,13 @@ type FieldControlProps = Pick<
   'aria-invalid'?: JSX.AriaAttributes['aria-invalid'] | boolean;
 };
 
-export function useFieldControl(props: FieldControlProps) {
+export function useFieldControl(props: FieldControlProps, kind: 'input' | 'group' = 'input') {
   const field = useContext(FieldContext);
 
-  if (field) {
+  // Multiple groups can share a fieldset, but each needs its own ID.
+  const groupId = field && kind === 'group' ? createUniqueId() : undefined;
+
+  if (field && kind === 'input') {
     createEffect(
       () => props.id,
       (id) => {
@@ -31,7 +34,7 @@ export function useFieldControl(props: FieldControlProps) {
   };
 
   return {
-    id: () => props.id || field?.controlId(),
+    id: () => props.id || groupId || field?.controlId(),
     disabled: () => props.disabled || field?.disabled(),
     ariaDescribedBy: () =>
       field

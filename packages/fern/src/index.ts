@@ -159,6 +159,14 @@ export type {
 } from './components/progress/progress.jsx';
 export { Progress, ProgressLabel, ProgressValue } from './components/progress/progress.jsx';
 
+export type {
+  RadioGroupProps,
+  RadioProps,
+  RadioSize,
+  RadioVariant,
+} from './components/radio-group/radio-group.jsx';
+export { Radio, RadioGroup } from './components/radio-group/radio-group.jsx';
+
 export type { SeparatorOrientation, SeparatorProps } from './components/separator/separator.jsx';
 export { Separator } from './components/separator/separator.jsx';
 

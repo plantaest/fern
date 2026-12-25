@@ -27,6 +27,7 @@ export default defineConfig({
         'native-select': 'src/components/native-select/native-select.tsx',
         pagination: 'src/components/pagination/pagination.tsx',
         progress: 'src/components/progress/progress.tsx',
+        'radio-group': 'src/components/radio-group/radio-group.tsx',
         separator: 'src/components/separator/separator.tsx',
         skeleton: 'src/components/skeleton/skeleton.tsx',
         spinner: 'src/components/spinner/spinner.tsx',

@@ -39,7 +39,9 @@ export async function highlightCode(
 ): Promise<CodeToken[] | undefined> {
   const lang = language.toLowerCase();
 
-  if (!['tsx', 'css', 'html'].includes(lang)) return;
+  if (!['tsx', 'css', 'html'].includes(lang)) {
+    return;
+  }
 
   const instance = await getHighlighter();
   const lines = instance.codeToTokensWithThemes(code, {

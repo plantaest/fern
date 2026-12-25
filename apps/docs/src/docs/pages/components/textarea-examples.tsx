@@ -94,7 +94,13 @@ export function TextareaPlayground() {
               value={size()}
               onChange={(event) => setSize(event.currentTarget.value as TextareaSize)}
             >
-              <For each={sizes}>{(value) => <option value={value}>{value}</option>}</For>
+              <For each={sizes}>
+                {(value) => (
+                  <option value={value} defaultSelected={value === size()}>
+                    {value}
+                  </option>
+                )}
+              </For>
             </NativeSelect>
           </Field>
           <Field>
@@ -104,7 +110,11 @@ export function TextareaPlayground() {
               onChange={(event) => setRows(Number(event.currentTarget.value))}
             >
               <For each={[1, 2, 3, 4, 5, 6, 8]}>
-                {(value) => <option value={value}>{value}</option>}
+                {(value) => (
+                  <option value={value} defaultSelected={value === rows()}>
+                    {value}
+                  </option>
+                )}
               </For>
             </NativeSelect>
           </Field>

@@ -7,7 +7,9 @@ import { ToggleButtonGroup, ToggleButtonGroupItem } from './toggle-button-group'
 const cleanups: (() => void)[] = [];
 
 afterEach(() => {
-  for (const cleanup of cleanups.splice(0)) cleanup();
+  for (const cleanup of cleanups.splice(0)) {
+    cleanup();
+  }
 });
 
 function mount(view: () => JSX.Element) {

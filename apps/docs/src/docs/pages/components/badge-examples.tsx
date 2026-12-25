@@ -94,7 +94,13 @@ export function BadgePlayground() {
               value={variant()}
               onChange={(e) => setVariant(e.currentTarget.value as BadgeVariant)}
             >
-              <For each={variants}>{(value) => <option value={value}>{value}</option>}</For>
+              <For each={variants}>
+                {(value) => (
+                  <option value={value} defaultSelected={value === variant()}>
+                    {value}
+                  </option>
+                )}
+              </For>
             </NativeSelect>
           </Field>
           <Field>
@@ -103,7 +109,13 @@ export function BadgePlayground() {
               value={status()}
               onChange={(e) => setStatus(e.currentTarget.value as BadgeStatus)}
             >
-              <For each={statuses}>{(value) => <option value={value}>{value}</option>}</For>
+              <For each={statuses}>
+                {(value) => (
+                  <option value={value} defaultSelected={value === status()}>
+                    {value}
+                  </option>
+                )}
+              </For>
             </NativeSelect>
           </Field>
           <Field>
@@ -112,7 +124,13 @@ export function BadgePlayground() {
               value={size()}
               onChange={(e) => setSize(e.currentTarget.value as BadgeSize)}
             >
-              <For each={sizes}>{(value) => <option value={value}>{value}</option>}</For>
+              <For each={sizes}>
+                {(value) => (
+                  <option value={value} defaultSelected={value === size()}>
+                    {value}
+                  </option>
+                )}
+              </For>
             </NativeSelect>
           </Field>
           <Field>

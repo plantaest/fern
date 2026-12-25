@@ -153,7 +153,9 @@ it('generates valid TSX for labels with quotes and JSX characters in every icon 
     const code = host.querySelector('.playground pre code')!.textContent!;
     const source = parseExpression(code, { plugins: ['typescript', 'jsx'] });
     expect(source.type).toBe('JSXElement');
-    if (source.type !== 'JSXElement') throw new Error('Expected a JSX element');
+    if (source.type !== 'JSXElement') {
+      throw new Error('Expected a JSX element');
+    }
 
     const expressions =
       mode === 'only'

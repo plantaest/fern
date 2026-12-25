@@ -112,6 +112,11 @@
       "solid": "./dist/source/components/progress/progress.jsx",
       "default": "./dist/progress.js"
     },
+    "./radio-group": {
+      "types": "./dist/source/components/radio-group/radio-group.d.ts",
+      "solid": "./dist/source/components/radio-group/radio-group.jsx",
+      "default": "./dist/radio-group.js"
+    },
     "./separator": {
       "types": "./dist/source/components/separator/separator.d.ts",
       "solid": "./dist/source/components/separator/separator.jsx",

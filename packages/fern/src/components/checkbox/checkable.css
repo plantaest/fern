@@ -1,0 +1,188 @@
+.fern-checkbox,
+.fern-radio {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--fern-checkable-size);
+  block-size: var(--fern-checkable-size);
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+
+  border: 1px solid var(--fern-border-color-interactive);
+  background-color: var(--fern-background-color-base);
+  color: var(--fern-color-inverted-fixed);
+
+  &:where(:hover) {
+    border-color: var(--fern-border-color-interactive--hover);
+    background-color: var(--fern-background-color-interactive-subtle--hover);
+  }
+
+  &:where(:active) {
+    border-color: var(--fern-border-color-interactive--active);
+    background-color: var(--fern-background-color-interactive-subtle--active);
+  }
+
+  &:where(:focus-visible) {
+    outline: 2px solid var(--fern-border-color-progressive--focus);
+    outline-offset: 2px;
+  }
+
+  /* Radios also match :indeterminate when no option is selected. */
+  &:where(:checked, .fern-checkbox:indeterminate) {
+    border-color: transparent;
+    background-color: var(--fern-background-color-progressive);
+
+    &:where(:hover) {
+      background-color: var(--fern-background-color-progressive--hover);
+    }
+
+    &:where(:active) {
+      background-color: var(--fern-background-color-progressive--active);
+    }
+  }
+}
+
+.fern-checkbox-variant--soft,
+.fern-radio-variant--soft {
+  border-color: transparent;
+  background-color: var(--fern-background-color-neutral);
+
+  &:where(:hover) {
+    background-color: var(--fern-background-color-interactive--hover);
+  }
+
+  &:where(:active) {
+    background-color: var(--fern-background-color-interactive--active);
+  }
+
+  &:where(:checked, .fern-checkbox:indeterminate) {
+    background-color: var(--fern-background-color-progressive-subtle);
+    color: var(--fern-color-progressive);
+
+    &:where(:hover) {
+      background-color: var(--fern-background-color-progressive-subtle--hover);
+      color: var(--fern-color-progressive--hover);
+    }
+
+    &:where(:active) {
+      background-color: var(--fern-background-color-progressive-subtle--active);
+      color: var(--fern-color-progressive--active);
+    }
+  }
+}
+
+.fern-checkbox:where([aria-invalid="true"], .fern-checkbox-group[aria-invalid="true"] *),
+.fern-radio:where([aria-invalid="true"], .fern-radio-group[aria-invalid="true"] *) {
+  border-color: var(--fern-border-color-error);
+  background-color: var(--fern-background-color-error-subtle);
+
+  &:where(:hover) {
+    border-color: var(--fern-border-color-error--hover);
+    background-color: var(--fern-background-color-error-subtle--hover);
+  }
+
+  &:where(:active) {
+    border-color: var(--fern-border-color-error--active);
+    background-color: var(--fern-background-color-error-subtle--active);
+  }
+
+  &:where(.fern-checkbox-variant--soft, .fern-radio-variant--soft) {
+    border-color: transparent;
+    color: var(--fern-color-error);
+
+    &:where(:hover) {
+      color: var(--fern-color-error--hover);
+    }
+
+    &:where(:active) {
+      color: var(--fern-color-error--active);
+    }
+  }
+
+  &:where(:checked, .fern-checkbox:indeterminate):where(
+    :not(.fern-checkbox-variant--soft, .fern-radio-variant--soft)
+  ) {
+    border-color: transparent;
+    background-color: var(--fern-background-color-error);
+
+    &:where(:hover) {
+      background-color: var(--fern-background-color-error--hover);
+    }
+
+    &:where(:active) {
+      background-color: var(--fern-background-color-error--active);
+    }
+  }
+}
+
+.fern-checkbox:disabled,
+.fern-radio:disabled {
+  border-color: var(--fern-border-color-disabled);
+  background-color: var(--fern-background-color-disabled-subtle);
+  color: var(--fern-color-disabled-emphasized);
+
+  &:where(:checked, .fern-checkbox:indeterminate) {
+    border-color: transparent;
+    background-color: var(--fern-background-color-disabled);
+  }
+
+  &:where(.fern-checkbox-variant--soft, .fern-radio-variant--soft) {
+    border-color: transparent;
+    background-color: var(--fern-background-color-disabled-subtle);
+  }
+}
+
+@media (forced-colors: active) {
+  .fern-checkbox,
+  .fern-radio {
+    /* Keep the marks painted with a system color instead of the forced background. */
+    &::before {
+      forced-color-adjust: none;
+      color: CanvasText;
+    }
+
+    &:disabled {
+      border-color: GrayText;
+
+      &::before {
+        color: GrayText;
+      }
+    }
+  }
+}
+
+.fern-label:has(> :is(.fern-checkbox, .fern-radio)) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: calc(var(--fern-spacing) * 2);
+  align-items: start;
+  font-weight: var(--fern-font-weight-normal);
+
+  & > :is(.fern-checkbox, .fern-radio) {
+    margin-block-start: calc((var(--fern-line-height-small) - var(--fern-checkable-size)) / 2);
+  }
+}
+
+.fern-label:has(> :is(.fern-checkbox, .fern-radio):disabled) {
+  color: var(--fern-color-disabled);
+}
+
+/* Align descriptions with the label text and let feedback span the field. */
+.fern-field:has(> .fern-label > :is(.fern-checkbox, .fern-radio)) {
+  grid-template-columns: auto minmax(0, 1fr);
+
+  & > .fern-label {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  & > .fern-field-description {
+    grid-column: 2;
+  }
+
+  & > .fern-field-message {
+    grid-column: 1 / -1;
+  }
+}

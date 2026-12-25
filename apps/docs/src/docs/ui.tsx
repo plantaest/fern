@@ -56,10 +56,14 @@ export function CodeBlock(props: { code: string; language?: string; embedded?: b
 
       highlightCode(code, language)
         .then((tokens) => {
-          if (!cancelled) setHighlighted(tokens ? { code, language, tokens } : undefined);
+          if (!cancelled) {
+            setHighlighted(tokens ? { code, language, tokens } : undefined);
+          }
         })
         .catch(() => {
-          if (!cancelled) setHighlighted(undefined);
+          if (!cancelled) {
+            setHighlighted(undefined);
+          }
         });
 
       return () => {
@@ -79,7 +83,9 @@ export function CodeBlock(props: { code: string; language?: string; embedded?: b
   createEffect(
     () => copyResult(),
     (result) => {
-      if (result?.message !== 'Copied') return;
+      if (result?.message !== 'Copied') {
+        return;
+      }
 
       const timer = setTimeout(() => setCopyResult(undefined), 1000);
 

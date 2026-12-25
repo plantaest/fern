@@ -147,7 +147,13 @@ export function ButtonPlayground() {
               value={size()}
               onChange={(e) => setSize(e.currentTarget.value as TextButtonSize)}
             >
-              <For each={textSizes}>{(name) => <option value={name}>{name}</option>}</For>
+              <For each={textSizes}>
+                {(name) => (
+                  <option value={name} defaultSelected={name === size()}>
+                    {name}
+                  </option>
+                )}
+              </For>
             </NativeSelect>
           </Field>
           <Field>

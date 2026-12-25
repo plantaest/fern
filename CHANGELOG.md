@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- A reusable Solid package with AspectRatio, Avatar, Badge, Button, ButtonGroup, Card, Checkbox, CheckboxGroup, Collapsible, Field, Fieldset, Input, Kbd, Label, Message, NativeSelect, Pagination, Progress, Separator, Skeleton, Spinner, Tabs, Textarea, Toast, ToggleButton, ToggleButtonGroup, decorative Codex Icons, public types, and compiled CSS.
+- A reusable Solid package with AspectRatio, Avatar, Badge, Button, ButtonGroup, Card, Checkbox, CheckboxGroup, Collapsible, Field, Fieldset, Input, Kbd, Label, Message, NativeSelect, Pagination, Progress, Radio, RadioGroup, Separator, Skeleton, Spinner, Tabs, Textarea, Toast, ToggleButton, ToggleButtonGroup, decorative Codex Icons, public types, and compiled CSS.
 - Light and Dark themes preserving Codex 2.9.0 colors and semantic roles, scoped to `.fern`. Independent typography tokens, shared spacing, radius, and transition tokens, document styles with visited link states and adjustable block spacing through `.fern-prose`, color data, and an optional Tailwind 4 adapter.
 - The Tailwind adapter provides utilities for the Codex palette and semantic color roles.
 - Avatar with image fallbacks, presence indicators, overlapping groups, and polymorphic rendering.
@@ -20,6 +20,7 @@
 - NativeSelect with single and multiple selection, listboxes, configurable placeholders, grouped options, Field integration, and a choice of automatic or system picker.
 - Pagination with composable controls, configurable page ranges, three sizes, link or button controls, and a compact layout for narrow containers.
 - Progress bars with composable labels and values, custom ranges, three sizes, four semantic colors, and measured, indeterminate, and disabled states.
+- Native radio buttons with single selection, optional group names, required validation, and Field feedback.
 - Separator with horizontal and vertical orientations and a decorative option.
 - Skeleton placeholders with a pulse that respects reduced motion.
 - Spinner loading indicators with four sizes and reduced-motion support.

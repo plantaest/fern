@@ -83,31 +83,45 @@ export function Checkbox(props: CheckboxProps) {
   createEffect(
     () => [element(), mixed()] as const,
     ([node, mixed]) => {
-      if (node) node.indeterminate = !!mixed;
+      if (node) {
+        node.indeterminate = !!mixed;
+      }
     },
   );
 
   createEffect(
     () => [element(), checked()] as const,
     ([node, selected]) => {
-      if (node && selected !== undefined) node.checked = selected;
+      if (node && selected !== undefined) {
+        node.checked = selected;
+      }
     },
   );
 
   const onChange: JSX.ChangeEventHandler<HTMLInputElement, Event> = (event) => {
     const input = event.currentTarget;
-    if (parent()) group?.toggleAll();
-    else group?.change(value(), input.checked);
+    if (parent()) {
+      group?.toggleAll();
+    } else {
+      group?.change(value(), input.checked);
+    }
     const handler = props.onChange;
-    if (typeof handler === 'function') handler(event);
-    else if (handler) handler[0](handler[1], event);
+    if (typeof handler === 'function') {
+      handler(event);
+    } else if (handler) {
+      handler[0](handler[1], event);
+    }
 
     // Restore the owner's value if it declined the change.
     if (checked() !== undefined) {
       queueMicrotask(() => {
-        if (parent()) input.indeterminate = !!mixed();
+        if (parent()) {
+          input.indeterminate = !!mixed();
+        }
         const selected = checked();
-        if (selected !== undefined && selected !== input.checked) input.checked = selected;
+        if (selected !== undefined && selected !== input.checked) {
+          input.checked = selected;
+        }
       });
     }
   };

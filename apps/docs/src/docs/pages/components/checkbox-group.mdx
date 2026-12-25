@@ -135,6 +135,6 @@ Use a [card-style label](/components/checkbox#card-style) for each export format
 
 ## Accessibility
 
-- Place a short `FieldsetLegend` first inside `<Field as={Fieldset}>`. Without a legend, use `aria-labelledby` to reference visible text or provide an `aria-label`.
+- Place `FieldsetLegend` first inside `<Field as={Fieldset}>` to name the group automatically. Without a legend, or when several groups share a fieldset, give each group its own `aria-labelledby` or `aria-label`.
 - Tab and Shift+Tab move between enabled checkboxes. Space toggles the focused option.
 - State any selection limit before the choices. Use `FieldMessage` for a shared error.

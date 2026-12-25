@@ -16,6 +16,7 @@ import * as MessagePage from './pages/components/message.mdx';
 import * as NativeSelectPage from './pages/components/native-select.mdx';
 import * as PaginationPage from './pages/components/pagination.mdx';
 import * as ProgressPage from './pages/components/progress.mdx';
+import * as RadioGroupPage from './pages/components/radio-group.mdx';
 import * as SeparatorPage from './pages/components/separator.mdx';
 import * as SkeletonPage from './pages/components/skeleton.mdx';
 import * as SpinnerPage from './pages/components/spinner.mdx';
@@ -62,6 +63,7 @@ export const pages = [
   page('Components', '/components/native-select', NativeSelectPage),
   page('Components', '/components/pagination', PaginationPage),
   page('Components', '/components/progress', ProgressPage),
+  page('Components', '/components/radio-group', RadioGroupPage),
   page('Components', '/components/separator', SeparatorPage),
   page('Components', '/components/skeleton', SkeletonPage),
   page('Components', '/components/spinner', SpinnerPage),

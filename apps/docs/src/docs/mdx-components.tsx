@@ -7,7 +7,9 @@ import { CodeBlock } from './ui';
 function MarkdownLink(props: JSX.AnchorHTMLAttributes<HTMLAnchorElement>) {
   const external = createMemo(() => {
     const { href } = props;
-    if (typeof href !== 'string' || !href) return false;
+    if (typeof href !== 'string' || !href) {
+      return false;
+    }
 
     try {
       const docsOrigin = 'https://fern.toolforge.org';

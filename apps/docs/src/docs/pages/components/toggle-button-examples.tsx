@@ -90,7 +90,13 @@ export function ToggleButtonPlayground() {
               value={size()}
               onChange={(event) => setSize(event.currentTarget.value as TextSize)}
             >
-              <For each={textSizes}>{(value) => <option value={value}>{value}</option>}</For>
+              <For each={textSizes}>
+                {(value) => (
+                  <option value={value} defaultSelected={value === size()}>
+                    {value}
+                  </option>
+                )}
+              </For>
             </NativeSelect>
           </Field>
           <Field>

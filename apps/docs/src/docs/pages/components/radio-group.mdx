@@ -1,0 +1,162 @@
+---
+title: RadioGroup
+description: Let users choose one option from a set of related choices.
+---
+
+import { Example } from '../../ui';
+import {
+  RadioGroupPlayground,
+  radioGroupBasicExample,
+  radioGroupStandaloneRadiosExample,
+  radioGroupVariantsExample,
+  radioGroupSizesExample,
+  radioGroupHorizontalExample,
+  radioGroupDisabledGroupExample,
+  radioGroupDisabledItemExample,
+  radioGroupWithADescriptionExample,
+  radioGroupUncontrolledExample,
+  radioGroupControlledExample,
+  radioGroupValidationExample,
+  radioGroupWithCustomInputExample,
+  radioGroupCardsExample,
+  radioGroupCustomizationExample,
+} from './radio-group-examples';
+
+## Playground
+
+<RadioGroupPlayground />
+
+## Examples
+
+### Basic
+
+Use `RadioGroup` to manage a single selection and generate a shared name for its radios. Give each `Radio` a unique `value` and a [Label](/components/label). Use [CheckboxGroup](/components/checkbox-group) for multiple selections.
+
+<Example demo={radioGroupBasicExample} />
+
+### Standalone radios
+
+Give standalone radios the same `name` to group them. To select an option initially, set `defaultChecked` on one radio.
+
+<Example demo={radioGroupStandaloneRadiosExample} />
+
+### Variants
+
+Set `variant` on the group or override it on a single radio.
+
+<Example demo={radioGroupVariantsExample} />
+
+### Sizes
+
+Choose `sm` (16px) or `default` (20px) for the group or an individual radio.
+
+<Example demo={radioGroupSizesExample} />
+
+### Horizontal
+
+Options stack vertically by default. Use flex utilities to arrange them in a row that wraps on narrow screens.
+
+<Example demo={radioGroupHorizontalExample} />
+
+### Disabled group
+
+Set `disabled` on the group to disable all its radios.
+
+<Example demo={radioGroupDisabledGroupExample} />
+
+### Disabled item
+
+Disable an unavailable option while keeping the other choices interactive.
+
+<Example demo={radioGroupDisabledItemExample} />
+
+### With a description
+
+Use [Field](/components/field) with [Fieldset](/components/fieldset) for a shared caption and description. Wrap an individual option in its own `Field` to describe it separately.
+
+<Example demo={radioGroupWithADescriptionExample} />
+
+### Uncontrolled
+
+Set `name` to read the selected value with `FormData.get()`. Reset restores `defaultValue`. If no enabled radio is selected, the form omits the field.
+
+<Example demo={radioGroupUncontrolledExample} />
+
+### Controlled
+
+Pass `value` and update it in `onChange`. Use `null` to clear the selection. An omitted or `undefined` value leaves the group uncontrolled. Handle form resets in `onReset`.
+
+<Example demo={radioGroupControlledExample} />
+
+### Validation
+
+Set `required` to require one choice. This form uses `novalidate` and `checkValidity()` to show the error in `FieldMessage` instead of a browser popup.
+
+<Example demo={radioGroupValidationExample} />
+
+### With custom input
+
+Enable the [Input](/components/input) only when Other is selected. A disabled input skips validation and stays out of the submitted data.
+
+<Example demo={radioGroupWithCustomInputExample} />
+
+### Cards
+
+Style each label as a card. The cards stack when the container is narrower than 30rem.
+
+<Example demo={radioGroupCardsExample} />
+
+### Customization
+
+Match `for` and `id` to place each label and radio separately. Use `checked:` utilities to change the selected color and `before:size-2.5` to enlarge the dot.
+
+<Example demo={radioGroupCustomizationExample} />
+
+## API Reference
+
+### RadioGroup
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="radiogroup" tabindex="0">
+
+| Prop           | Type                                         | Default     | Description                                                                                           |
+| -------------- | -------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `variant`      | `"default" \| "soft"`                        | `"default"` | Default style for radios in the group.                                                                |
+| `size`         | `"sm" \| "default"`                          | `"default"` | Default size for radios in the group.                                                                 |
+| `children`     | JSX                                          | —           | Labeled radios and related content.                                                                   |
+| `value`        | `string \| null`                             | —           | Controlled selection. Use `null` for no selection. An empty string selects the radio with `value=""`. |
+| `defaultValue` | `string`                                     | —           | Initial selection for an uncontrolled group, restored on form reset.                                  |
+| `onChange`     | `(value: string) => void`                    | —           | Receives the newly selected value.                                                                    |
+| `name`         | `string`                                     | Generated   | Shared name for the radio inputs. Set it explicitly when submitting a form.                           |
+| `required`     | `boolean`                                    | `false`     | Requires a selection for form submission.                                                             |
+| `disabled`     | `boolean`                                    | `false`     | Disables all radios in the group.                                                                     |
+| `aria-invalid` | `boolean`<br />`\| "true"`<br />`\| "false"` | —           | Marks the group invalid. A Field with an error sets this automatically.                               |
+| `...props`     | Native `div` props                           | —           | Forwards attributes, events, class, style, and ref to the group container.                            |
+
+</div>
+
+### Radio
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="radio" tabindex="0">
+
+| Prop             | Type                                         | Default     | Description                                                                               |
+| ---------------- | -------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------- |
+| `variant`        | `"default" \| "soft"`                        | `"default"` | Overrides the group variant when specified.                                               |
+| `size`           | `"sm" \| "default"`                          | `"default"` | Overrides the group size when specified.                                                  |
+| `value`          | `string`                                     | Required    | Submitted value when selected. Use a unique value within the group.                       |
+| `checked`        | `boolean`                                    | —           | Controlled state for a standalone radio. In a group, set `value` on `RadioGroup`.         |
+| `defaultChecked` | `boolean`                                    | `false`     | Initial state for a standalone radio. In a group, set `defaultValue` on `RadioGroup`.     |
+| `onChange`       | `(event: Event) => void`                     | —           | Receives the native change event when this radio becomes selected.                        |
+| `name`           | `string`                                     | —           | Groups standalone radios. A `RadioGroup` supplies its own name.                           |
+| `required`       | `boolean`                                    | `false`     | Requires a selection among radios with the same name. Inherits `required` from the group. |
+| `disabled`       | `boolean`                                    | `false`     | Disables this radio. A disabled group disables all its radios.                            |
+| `aria-invalid`   | `boolean`<br />`\| "true"`<br />`\| "false"` | —           | Marks this radio invalid.                                                                 |
+| `...props`       | Native `input` props                         | —           | Forwards attributes, events, class, style, and ref to the radio input.                    |
+
+</div>
+
+## Accessibility
+
+- Give each radio a visible `Label`. Place `FieldsetLegend` first inside `<Field as={Fieldset}>` to name the group automatically. Without a legend, or when several groups share a fieldset, give each group its own `aria-labelledby` or `aria-label`.
+- Use Tab or Shift+Tab to enter or leave the group. Arrow keys move between enabled options and select one. Space selects the focused radio.
+- Selecting a radio clears the previous selection. Offer a "None" option if users need to opt out after making a choice.
+- Explain errors in text with `FieldMessage` or link a visible message with `aria-describedby`.

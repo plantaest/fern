@@ -1,0 +1,25 @@
+.fern-radio-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--fern-spacing) * 2);
+}
+
+.fern-radio {
+  --fern-checkable-size: 1.25rem;
+  --fern-radio-dot-size: 0.5rem;
+
+  border-radius: var(--fern-radius-circle);
+
+  &:checked::before {
+    content: "";
+    inline-size: var(--fern-radio-dot-size);
+    block-size: var(--fern-radio-dot-size);
+    border-radius: var(--fern-radius-circle);
+    background-color: currentColor;
+  }
+}
+
+.fern-radio-size--sm {
+  --fern-checkable-size: 1rem;
+  --fern-radio-dot-size: 0.375rem;
+}

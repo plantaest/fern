@@ -14,8 +14,11 @@ function run(script, args = []) {
 
     child.on('error', reject);
     child.on('exit', (code, signal) => {
-      if (code === 0) resolve();
-      else reject(new Error(`${script} failed (${signal ?? code})`));
+      if (code === 0) {
+        resolve();
+      } else {
+        reject(new Error(`${script} failed (${signal ?? code})`));
+      }
     });
   });
 }

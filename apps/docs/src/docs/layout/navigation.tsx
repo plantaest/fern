@@ -42,12 +42,18 @@ export function TableOfContents(props: { sections: readonly DocSection[] }) {
     ([sections, hash]) => {
       linkedId = hash.slice(1);
       setActive(linkedId);
-      if (!sections.length) return;
+      if (!sections.length) {
+        return;
+      }
 
       function update(event?: Event) {
-        if (!aside?.clientHeight) return;
+        if (!aside?.clientHeight) {
+          return;
+        }
         const headings = document.querySelectorAll<HTMLElement>('.fern-docs-content > :is(h2, h3)');
-        if (!headings.length) return;
+        if (!headings.length) {
+          return;
+        }
 
         const top = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) + 1;
         const bottom =
@@ -63,10 +69,14 @@ export function TableOfContents(props: { sections: readonly DocSection[] }) {
           return;
         }
 
-        if (event?.type === 'scroll') linkedId = '';
+        if (event?.type === 'scroll') {
+          linkedId = '';
+        }
         let id = '';
         for (const heading of headings) {
-          if (heading.getBoundingClientRect().top > top) break;
+          if (heading.getBoundingClientRect().top > top) {
+            break;
+          }
           id = heading.id;
         }
         setActive(id);
@@ -84,19 +94,26 @@ export function TableOfContents(props: { sections: readonly DocSection[] }) {
   );
 
   createEffect(active, (id) => {
-    if (!aside) return;
+    if (!aside) {
+      return;
+    }
     if (!id) {
       aside.scrollTop = 0;
       return;
     }
     const link = aside.querySelector<HTMLElement>('[aria-current="location"]');
-    if (!link) return;
+    if (!link) {
+      return;
+    }
 
     // Scroll only the outline, without moving the document or keyboard focus.
     const start = link.offsetTop - link.offsetHeight;
     const end = link.offsetTop + 2 * link.offsetHeight;
-    if (start < aside.scrollTop) aside.scrollTop = start;
-    else if (end > aside.scrollTop + aside.clientHeight) aside.scrollTop = end - aside.clientHeight;
+    if (start < aside.scrollTop) {
+      aside.scrollTop = start;
+    } else if (end > aside.scrollTop + aside.clientHeight) {
+      aside.scrollTop = end - aside.clientHeight;
+    }
   });
 
   return (
@@ -122,7 +139,9 @@ export function TableOfContents(props: { sections: readonly DocSection[] }) {
                 href={`${current.pathname}#${section.id}`}
                 onClick={(event) => {
                   // Clicking the current fragment again need not trigger navigation or scrolling.
-                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                    return;
+                  }
                   linkedId = section.id;
                   setActive(linkedId);
                 }}

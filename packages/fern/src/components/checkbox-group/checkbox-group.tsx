@@ -3,6 +3,7 @@ import { createEffect, createMemo, createSignal, omit, untrack, useContext } fro
 import type { CheckboxSize, CheckboxVariant } from '../checkbox/checkbox.jsx';
 import { FieldContext } from '../field/field-context.js';
 import { useFieldControl } from '../field/field-control.js';
+import { FieldsetContext, useGroupLabel } from '../fieldset/fieldset-context.js';
 import { CheckboxGroupContext, type CheckboxItem } from './checkbox-group-context.js';
 
 type SelectionProps = {
@@ -29,11 +30,16 @@ export type CheckboxGroupProps = Omit<
 
 /** Shares selection and form state across native checkboxes. */
 export function CheckboxGroup(props: CheckboxGroupProps) {
-  const field = useFieldControl(props);
+  const field = useFieldControl(props, 'group');
+  const labelledBy = useGroupLabel(props);
   const outer = useContext(CheckboxGroupContext);
   const shared = () => {
-    if (!props.nested) return;
-    if (!outer) throw new Error('A nested CheckboxGroup must be inside another CheckboxGroup.');
+    if (!props.nested) {
+      return;
+    }
+    if (!outer) {
+      throw new Error('A nested CheckboxGroup must be inside another CheckboxGroup.');
+    }
     return outer;
   };
   const locked = () => !!field.disabled() || !!shared()?.locked();
@@ -52,6 +58,7 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
     'maxSelectedValues',
     'aria-invalid',
     'aria-describedby',
+    'aria-labelledby',
     'aria-disabled',
     'id',
     'class',
@@ -72,15 +79,21 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
   }
 
   function change(value: string, selected: boolean) {
-    if (disabled(value) || selected === checked(value)) return;
+    if (disabled(value) || selected === checked(value)) {
+      return;
+    }
     const next = selected ? [...values(), value] : values().filter((item) => item !== value);
     update(next);
   }
 
   function update(next: string[]) {
     const group = shared();
-    if (group) return group.update(next);
-    if (props.value === undefined) setSelection(next);
+    if (group) {
+      return group.update(next);
+    }
+    if (props.value === undefined) {
+      setSelection(next);
+    }
     props.onChange?.(next);
   }
 
@@ -94,12 +107,16 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
   createEffect(
     () => ({ group: shared(), children: items(), disabled: locked() }),
     ({ group, children, disabled }) => {
-      if (!group) return;
+      if (!group) {
+        return;
+      }
       const cleanup = children.map((item) =>
         group.register(disabled ? { ...item, disabled } : item),
       );
       return () => {
-        for (const unregister of cleanup) unregister();
+        for (const unregister of cleanup) {
+          unregister();
+        }
       };
     },
   );
@@ -111,7 +128,9 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
     const ids: string[] = [];
     for (const value of new Set(props.allValues)) {
       const item = byValue.get(value);
-      if (!item || item.disabled) continue;
+      if (!item || item.disabled) {
+        continue;
+      }
       enabled.push(value);
       ids.push(item.id);
     }
@@ -137,7 +156,9 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
   });
 
   function toggleAll() {
-    if (parent().disabled) return;
+    if (parent().disabled) {
+      return;
+    }
     const enabled = new Set(targets().enabled);
     const next = parent().checked
       ? values().filter((value) => !enabled.has(value))
@@ -149,12 +170,16 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
     () => (props.nested ? undefined : element()),
     (node) => {
       const form = node?.closest('form');
-      if (!form) return;
+      if (!form) {
+        return;
+      }
 
       function reset(event: Event) {
         // Wait for other listeners to have a chance to cancel the reset.
         queueMicrotask(() => {
-          if (!event.defaultPrevented && props.value === undefined) setSelection(initial);
+          if (!event.defaultPrevented && props.value === undefined) {
+            setSelection(initial);
+          }
         });
       }
 
@@ -191,10 +216,13 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
       role="group"
       aria-disabled={locked() ? 'true' : props['aria-disabled']}
       aria-invalid={field.ariaInvalid()}
+      aria-labelledby={labelledBy()}
       aria-describedby={field.ariaDescribedBy()}
     >
       <FieldContext value={null}>
-        <CheckboxGroupContext value={context}>{props.children}</CheckboxGroupContext>
+        <FieldsetContext value={null}>
+          <CheckboxGroupContext value={context}>{props.children}</CheckboxGroupContext>
+        </FieldsetContext>
       </FieldContext>
     </div>
   );

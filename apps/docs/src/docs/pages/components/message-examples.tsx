@@ -127,7 +127,13 @@ ${message.replace(/^/gm, '      ')}
               disabled={inline()}
               onChange={(event) => setVariant(event.currentTarget.value as MessageVariant)}
             >
-              <For each={variants}>{(name) => <option value={name}>{name}</option>}</For>
+              <For each={variants}>
+                {(name) => (
+                  <option value={name} defaultSelected={name === variant()}>
+                    {name}
+                  </option>
+                )}
+              </For>
             </NativeSelect>
           </Field>
           <Field>

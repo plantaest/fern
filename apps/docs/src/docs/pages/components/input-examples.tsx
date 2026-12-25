@@ -118,7 +118,13 @@ export function InputPlayground() {
               value={size()}
               onChange={(event) => setSize(event.currentTarget.value as InputSize)}
             >
-              <For each={sizes}>{(value) => <option value={value}>{value}</option>}</For>
+              <For each={sizes}>
+                {(value) => (
+                  <option value={value} defaultSelected={value === size()}>
+                    {value}
+                  </option>
+                )}
+              </For>
             </NativeSelect>
           </Field>
           <Field>

@@ -1,9 +1,11 @@
 import { render } from '@solidjs/web';
-import { createSignal, flush } from 'solid-js';
+import { createSignal, flush, Show } from 'solid-js';
 import { expect, it } from 'vitest';
+import { CheckboxGroup } from '../checkbox-group/checkbox-group';
 import { Field, FieldGroup } from '../field/field';
 import { Input } from '../input/input';
 import { Label } from '../label/label';
+import { RadioGroup } from '../radio-group/radio-group';
 import { Fieldset, FieldsetLegend } from './fieldset';
 
 it('groups fields under a native legend and keeps their individual labels', () => {
@@ -79,6 +81,73 @@ it('exempts the first legend and preserves individually disabled controls when r
     flush();
     expect(namespace.matches(':disabled')).toBe(true);
     expect(values()).toEqual({ enabled: 'on', title: 'Hanoi' });
+  } finally {
+    dispose();
+  }
+});
+
+it('uses the current legend for unnamed groups and respects explicit names', () => {
+  const host = document.createElement('div');
+  const [legend, setLegend] = createSignal<string | undefined>('caption');
+  const dispose = render(
+    () => (
+      <Field as={Fieldset}>
+        <Show when={legend()}>
+          <FieldsetLegend id={legend()}>Preferences</FieldsetLegend>
+        </Show>
+        <RadioGroup />
+        <CheckboxGroup aria-label="Updates" />
+        <span id="sort">Sort by</span>
+        <RadioGroup aria-labelledby="sort" />
+      </Field>
+    ),
+    host,
+  );
+
+  try {
+    flush();
+    const groups = host.querySelectorAll('[role]');
+    const names = () => Array.from(groups, (group) => group.getAttribute('aria-labelledby'));
+    expect(new Set(Array.from(groups, (group) => group.id)).size).toBe(3);
+    expect(groups[1].getAttribute('aria-label')).toBe('Updates');
+    expect(names()).toEqual(['caption', null, 'sort']);
+
+    setLegend('preferences');
+    flush();
+    expect(names()).toEqual(['preferences', null, 'sort']);
+
+    setLegend(undefined);
+    flush();
+    expect(names()).toEqual([null, null, 'sort']);
+  } finally {
+    dispose();
+  }
+});
+
+it('scopes legends to their fieldset without leaking names to nested groups', () => {
+  const host = document.createElement('div');
+  const dispose = render(
+    () => (
+      <Fieldset>
+        <FieldsetLegend id="outer">Filters</FieldsetLegend>
+        <CheckboxGroup>
+          <CheckboxGroup nested />
+          <Fieldset>
+            <FieldsetLegend id="inner">Order</FieldsetLegend>
+            <RadioGroup />
+          </Fieldset>
+        </CheckboxGroup>
+      </Fieldset>
+    ),
+    host,
+  );
+
+  try {
+    flush();
+    const [outer, nested, inner] = host.querySelectorAll('[role]');
+    expect(outer.getAttribute('aria-labelledby')).toBe('outer');
+    expect(nested.hasAttribute('aria-labelledby')).toBe(false);
+    expect(inner.getAttribute('aria-labelledby')).toBe('inner');
   } finally {
     dispose();
   }
