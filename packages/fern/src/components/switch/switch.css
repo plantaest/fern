@@ -1,0 +1,54 @@
+.fern-switch {
+  --fern-checkable-size: 1.25rem;
+  --fern-switch-offset: 0.5rem;
+
+  inline-size: calc(var(--fern-checkable-size) + 2 * var(--fern-switch-offset));
+  border-radius: var(--fern-radius-pill);
+
+  &::before {
+    content: "";
+    position: relative;
+    inset-inline-start: calc(-1 * var(--fern-switch-offset));
+    inline-size: var(--fern-switch-thumb-size, calc(var(--fern-checkable-size) - 0.375rem));
+    aspect-ratio: 1;
+    border: inherit;
+    border-radius: var(--fern-radius-circle);
+    background-color: var(--fern-background-color-base);
+  }
+
+  &:where(:disabled)::before {
+    background-color: transparent;
+  }
+
+  &:where(:checked)::before {
+    inset-inline-start: var(--fern-switch-offset);
+    background-color: currentColor;
+  }
+}
+
+.fern-switch-size--sm {
+  --fern-checkable-size: 1rem;
+  --fern-switch-offset: 0.375rem;
+}
+
+.fern-switch-size--lg {
+  --fern-checkable-size: 2rem;
+  --fern-switch-thumb-size: 1.25rem;
+}
+
+/* Reserve the space above the first line that the taller track occupies. */
+.fern-label:has(> .fern-switch-size--lg) {
+  padding-block-start: calc((2rem - var(--fern-line-height-small)) / 2);
+}
+
+/* Text before the switch stays at the start of the field, as does its description. */
+.fern-label:has(> * + .fern-switch) {
+  display: flex;
+}
+
+@media (forced-colors: active) {
+  .fern-switch::before {
+    border-color: currentColor;
+    background-color: currentColor;
+  }
+}

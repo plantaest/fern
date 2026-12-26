@@ -31,6 +31,7 @@ export default defineConfig({
         separator: 'src/components/separator/separator.tsx',
         skeleton: 'src/components/skeleton/skeleton.tsx',
         spinner: 'src/components/spinner/spinner.tsx',
+        switch: 'src/components/switch/switch.tsx',
         tabs: 'src/components/tabs/tabs.tsx',
         textarea: 'src/components/textarea/textarea.tsx',
         toast: 'src/components/toast/toast.tsx',

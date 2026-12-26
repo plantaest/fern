@@ -20,6 +20,7 @@ import * as RadioGroupPage from './pages/components/radio-group.mdx';
 import * as SeparatorPage from './pages/components/separator.mdx';
 import * as SkeletonPage from './pages/components/skeleton.mdx';
 import * as SpinnerPage from './pages/components/spinner.mdx';
+import * as SwitchPage from './pages/components/switch.mdx';
 import * as TabsPage from './pages/components/tabs.mdx';
 import * as TextareaPage from './pages/components/textarea.mdx';
 import * as ToastPage from './pages/components/toast.mdx';
@@ -67,6 +68,7 @@ export const pages = [
   page('Components', '/components/separator', SeparatorPage),
   page('Components', '/components/skeleton', SkeletonPage),
   page('Components', '/components/spinner', SpinnerPage),
+  page('Components', '/components/switch', SwitchPage),
   page('Components', '/components/tabs', TabsPage),
   page('Components', '/components/textarea', TextareaPage),
   page('Components', '/components/toast', ToastPage),

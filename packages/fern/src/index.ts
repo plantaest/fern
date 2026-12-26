@@ -176,6 +176,9 @@ export { Skeleton } from './components/skeleton/skeleton.jsx';
 export type { SpinnerProps, SpinnerSize } from './components/spinner/spinner.jsx';
 export { Spinner } from './components/spinner/spinner.jsx';
 
+export type { SwitchProps, SwitchSize } from './components/switch/switch.jsx';
+export { Switch } from './components/switch/switch.jsx';
+
 export type {
   TabsActivationMode,
   TabsContentProps,

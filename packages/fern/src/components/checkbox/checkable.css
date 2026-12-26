@@ -1,5 +1,6 @@
 .fern-checkbox,
-.fern-radio {
+.fern-radio,
+.fern-switch {
   appearance: none;
   display: inline-grid;
   place-items: center;
@@ -74,7 +75,8 @@
 }
 
 .fern-checkbox:where([aria-invalid="true"], .fern-checkbox-group[aria-invalid="true"] *),
-.fern-radio:where([aria-invalid="true"], .fern-radio-group[aria-invalid="true"] *) {
+.fern-radio:where([aria-invalid="true"], .fern-radio-group[aria-invalid="true"] *),
+.fern-switch:where([aria-invalid="true"]) {
   border-color: var(--fern-border-color-error);
   background-color: var(--fern-background-color-error-subtle);
 
@@ -118,7 +120,8 @@
 }
 
 .fern-checkbox:disabled,
-.fern-radio:disabled {
+.fern-radio:disabled,
+.fern-switch:disabled {
   border-color: var(--fern-border-color-disabled);
   background-color: var(--fern-background-color-disabled-subtle);
   color: var(--fern-color-disabled-emphasized);
@@ -136,7 +139,8 @@
 
 @media (forced-colors: active) {
   .fern-checkbox,
-  .fern-radio {
+  .fern-radio,
+  .fern-switch {
     /* Keep the marks painted with a system color instead of the forced background. */
     &::before {
       forced-color-adjust: none;
@@ -153,24 +157,24 @@
   }
 }
 
-.fern-label:has(> :is(.fern-checkbox, .fern-radio)) {
+.fern-label:has(> :is(.fern-checkbox, .fern-radio, .fern-switch)) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: calc(var(--fern-spacing) * 2);
   align-items: start;
   font-weight: var(--fern-font-weight-normal);
 
-  & > :is(.fern-checkbox, .fern-radio) {
+  & > :is(.fern-checkbox, .fern-radio, .fern-switch) {
     margin-block-start: calc((var(--fern-line-height-small) - var(--fern-checkable-size)) / 2);
   }
 }
 
-.fern-label:has(> :is(.fern-checkbox, .fern-radio):disabled) {
+.fern-label:has(> :is(.fern-checkbox, .fern-radio, .fern-switch):disabled) {
   color: var(--fern-color-disabled);
 }
 
 /* Align descriptions with the label text and let feedback span the field. */
-.fern-field:has(> .fern-label > :is(.fern-checkbox, .fern-radio)) {
+.fern-field:has(> .fern-label > :is(.fern-checkbox, .fern-radio, .fern-switch:first-child)) {
   grid-template-columns: auto minmax(0, 1fr);
 
   & > .fern-label {

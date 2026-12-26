@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- A reusable Solid package with AspectRatio, Avatar, Badge, Button, ButtonGroup, Card, Checkbox, CheckboxGroup, Collapsible, Field, Fieldset, Input, Kbd, Label, Message, NativeSelect, Pagination, Progress, Radio, RadioGroup, Separator, Skeleton, Spinner, Tabs, Textarea, Toast, ToggleButton, ToggleButtonGroup, decorative Codex Icons, public types, and compiled CSS.
+- A reusable Solid package with AspectRatio, Avatar, Badge, Button, ButtonGroup, Card, Checkbox, CheckboxGroup, Collapsible, Field, Fieldset, Input, Kbd, Label, Message, NativeSelect, Pagination, Progress, Radio, RadioGroup, Separator, Skeleton, Spinner, Switch, Tabs, Textarea, Toast, ToggleButton, ToggleButtonGroup, decorative Codex Icons, public types, and compiled CSS.
 - Light and Dark themes preserving Codex 2.9.0 colors and semantic roles, scoped to `.fern`. Independent typography tokens, shared spacing, radius, and transition tokens, document styles with visited link states and adjustable block spacing through `.fern-prose`, color data, and an optional Tailwind 4 adapter.
 - The Tailwind adapter provides utilities for the Codex palette and semantic color roles.
 - Avatar with image fallbacks, presence indicators, overlapping groups, and polymorphic rendering.
@@ -24,6 +24,7 @@
 - Separator with horizontal and vertical orientations and a decorative option.
 - Skeleton placeholders with a pulse that respects reduced motion.
 - Spinner loading indicators with four sizes and reduced-motion support.
+- Switch with three sizes, flexible label placement, native form submission, and Field feedback.
 - Tabs with underline and segmented variants, horizontal and vertical layouts, and support for linked triggers and persistent panels.
 - Textarea with outline, soft, and ghost variants, native resizing, optional CSS autosizing, and Field integration.
 - Toast notifications with a FIFO queue, up to five visible by default, per-toast placement, stable IDs, and loading and Promise feedback.

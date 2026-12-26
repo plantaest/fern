@@ -1,0 +1,125 @@
+---
+title: Switch
+description: Turn a setting on or off.
+---
+
+import { Example } from '../../ui';
+import {
+  SwitchPlayground,
+  switchBasicExample,
+  switchSizesExample,
+  switchDisabledExample,
+  switchLabelPlacementExample,
+  switchWithADescriptionExample,
+  switchUncontrolledExample,
+  switchControlledExample,
+  switchValidationExample,
+  switchSettingsExample,
+  switchReadingPreferencesExample,
+  switchCardStyleExample,
+  switchCustomizationExample,
+} from './switch-examples';
+
+## Playground
+
+<SwitchPlayground />
+
+## Examples
+
+### Basic
+
+Use a switch for immediate changes and a [Checkbox](/components/checkbox) for choices confirmed on submit. Wrap the switch and its text in a [Label](/components/label) to make both clickable.
+
+<Example demo={switchBasicExample} />
+
+### Sizes
+
+At a 16px root font size, `sm` measures 28 × 16px, `default` measures 36 × 20px, and `lg` measures 48 × 32px. Use `lg` to match the size of the [Codex ToggleSwitch](https://doc.wikimedia.org/codex/latest/components/demos/toggle-switch.html).
+
+<Example demo={switchSizesExample} />
+
+### Disabled
+
+Disabled switches keep their state and are excluded from form submission.
+
+<Example demo={switchDisabledExample} />
+
+### Label placement
+
+Place the switch before or after the text. When the text comes first, wrap it in a `span` so Fern can detect that the label comes first. Add `ms-auto` to the switch to push it to the end of the row.
+
+<Example demo={switchLabelPlacementExample} />
+
+### With a description
+
+Use [Field](/components/field) to link a description to the switch. The switch aligns with the first line of a long label.
+
+<Example demo={switchWithADescriptionExample} />
+
+### Uncontrolled
+
+Set the initial state with `defaultChecked`. Use `FormData.has()` to check whether the switch was on when the form was submitted. Reset restores the initial state.
+
+<Example demo={switchUncontrolledExample} />
+
+### Controlled
+
+Pass `checked` and read `event.currentTarget.checked` in `onChange`. To reset a controlled switch, update the signal in the form's `onReset` handler.
+
+<Example demo={switchControlledExample} />
+
+### Validation
+
+Use `required` when an action depends on a setting being on. Set `status="error"` on `Field` to mark the switch invalid automatically and explain the requirement with `FieldMessage`.
+
+<Example demo={switchValidationExample} />
+
+### Settings
+
+Group related settings in a [Fieldset](/components/fieldset). Give each switch its own `Field` to keep descriptions separate.
+
+<Example demo={switchSettingsExample} />
+
+### Reading preferences
+
+Pair a large switch with a 16px label for a prominent setting. Toggle the switch to preview the article font.
+
+<Example demo={switchReadingPreferencesExample} />
+
+### Card style
+
+Style the `Label` so clicking anywhere on the card toggles the switch. Use `has-checked` and `has-focus-visible` to show the setting's state and keyboard focus on the card.
+
+<Example demo={switchCardStyleExample} />
+
+### Customization
+
+Link each `Label` to its switch with `for` and `id` to place them in separate grid columns. Use `checked:` utilities to change the track color. On a large switch, use `peer-checked:` to move a decorative icon with the thumb.
+
+<Example demo={switchCustomizationExample} />
+
+## API Reference
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="api-reference" tabindex="0">
+
+| Prop             | Type                                         | Default     | Description                                                                                    |
+| ---------------- | -------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------- |
+| `size`           | `"sm"`<br />`\| "default"`<br />`\| "lg"`    | `"default"` | Sets the size of the switch.                                                                   |
+| `checked`        | `boolean`                                    | —           | Controls the switch state. Update it in `onChange`.                                            |
+| `defaultChecked` | `boolean`                                    | `false`     | Initial state of an uncontrolled switch.                                                       |
+| `onChange`       | `(event: Event) => void`                     | —           | Receives the native change event.                                                              |
+| `value`          | `string`                                     | `"on"`      | Value submitted when the switch is on.                                                         |
+| `name`           | `string`                                     | —           | Form field name.                                                                               |
+| `required`       | `boolean`                                    | `false`     | Requires the switch to be on.                                                                  |
+| `disabled`       | `boolean`                                    | `false`     | Prevents interaction and submission.                                                           |
+| `aria-invalid`   | `boolean`<br />`\| "true"`<br />`\| "false"` | —           | Marks the switch invalid. A Field with an error sets this automatically.                       |
+| `...props`       | Native `input` props                         | —           | Forwards attributes, events, class, style, and ref to the checkbox input with `role="switch"`. |
+
+</div>
+
+## Accessibility
+
+- Give the switch a stable name, preferably with a visible `Label`. Keep the same label in both states.
+- A switch has two states, on and off. Use a [Checkbox](/components/checkbox) if you need an indeterminate state.
+- Use Tab to reach a switch and Space or Enter to toggle it. Enter does not submit the form.
+- Describe errors in text with `FieldMessage` or link a visible message with `aria-describedby`.

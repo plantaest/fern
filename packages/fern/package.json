@@ -132,6 +132,11 @@
       "solid": "./dist/source/components/spinner/spinner.jsx",
       "default": "./dist/spinner.js"
     },
+    "./switch": {
+      "types": "./dist/source/components/switch/switch.d.ts",
+      "solid": "./dist/source/components/switch/switch.jsx",
+      "default": "./dist/switch.js"
+    },
     "./tabs": {
       "types": "./dist/source/components/tabs/tabs.d.ts",
       "solid": "./dist/source/components/tabs/tabs.jsx",
