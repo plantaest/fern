@@ -1,3 +1,8 @@
+.fern-native-select,
+.fern-input-group:where(:has(> .fern-native-select)) {
+  --fern-native-select-chevron-space: 1.25rem;
+}
+
 .fern-native-select {
   --fern-native-select-option-padding: calc(var(--fern-spacing) * 2);
 
@@ -5,7 +10,11 @@
   --fern-native-select-offset: calc(var(--fern-input-padding-inline) - 0.125rem);
 
   appearance: none;
-  padding-inline-end: calc(var(--fern-input-padding-inline) + 1.25rem);
+  padding-inline-end: calc(
+    var(--fern-input-padding-inline) +
+    var(--fern-native-select-chevron-space) +
+    var(--fern-input-group-inline-end, 0px)
+  );
   text-overflow: ellipsis;
 
   /* Codex cdxIconExpand with the subtle foreground colors for both schemes. */
@@ -23,7 +32,7 @@
     --fern-native-select-option-padding: calc(var(--fern-spacing) * 2.5);
   }
 
-  &:where(:has(> .fern-native-select-placeholder:checked):not(:disabled, [aria-invalid="true"])) {
+  &:where(:enabled:has(> .fern-native-select-placeholder:checked)) {
     color: var(--fern-color-subtle);
   }
 
@@ -130,7 +139,7 @@
       --fern-native-select-picker-padding-start: var(--fern-spacing);
 
       align-items: center;
-      column-gap: calc(var(--fern-spacing) * 2);
+      column-gap: calc(var(--fern-spacing) * 2 + var(--fern-input-group-inline-end, 0px));
 
       &:where(:not([multiple])) {
         padding-inline-end: var(--fern-native-select-offset);
@@ -194,8 +203,12 @@
         );
       }
 
-      &:where(:enabled:not([aria-invalid="true"]))::picker-icon {
+      &:where(:enabled)::picker-icon {
         color: var(--fern-color-subtle);
+      }
+
+      &:where(:enabled[aria-invalid="true"])::picker-icon {
+        color: var(--fern-color-error);
       }
 
       &::picker(select) {

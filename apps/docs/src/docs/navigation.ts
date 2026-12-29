@@ -10,6 +10,7 @@ import * as CollapsiblePage from './pages/components/collapsible.mdx';
 import * as FieldPage from './pages/components/field.mdx';
 import * as FieldsetPage from './pages/components/fieldset.mdx';
 import * as InputPage from './pages/components/input.mdx';
+import * as InputGroupPage from './pages/components/input-group.mdx';
 import * as KbdPage from './pages/components/kbd.mdx';
 import * as LabelPage from './pages/components/label.mdx';
 import * as MessagePage from './pages/components/message.mdx';
@@ -58,6 +59,7 @@ export const pages = [
   page('Components', '/components/field', FieldPage),
   page('Components', '/components/fieldset', FieldsetPage),
   page('Components', '/components/input', InputPage),
+  page('Components', '/components/input-group', InputGroupPage),
   page('Components', '/components/kbd', KbdPage),
   page('Components', '/components/label', LabelPage),
   page('Components', '/components/message', MessagePage),

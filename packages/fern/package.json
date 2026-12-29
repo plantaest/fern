@@ -82,6 +82,11 @@
       "solid": "./dist/source/components/input/input.jsx",
       "default": "./dist/input.js"
     },
+    "./input-group": {
+      "types": "./dist/source/components/input-group/input-group.d.ts",
+      "solid": "./dist/source/components/input-group/input-group.jsx",
+      "default": "./dist/input-group.js"
+    },
     "./kbd": {
       "types": "./dist/source/components/kbd/kbd.d.ts",
       "solid": "./dist/source/components/kbd/kbd.jsx",

@@ -1,0 +1,175 @@
+---
+title: InputGroup
+description: Add icons, text and actions to an input, textarea or select.
+---
+
+import { Example } from '../../ui';
+import {
+  InputGroupPlayground,
+  inputGroupBasicExample,
+  inputGroupVariantsExample,
+  inputGroupSizesExample,
+  inputGroupAlignmentExample,
+  inputGroupIconsExample,
+  inputGroupTextExample,
+  inputGroupBadgeExample,
+  inputGroupKeyboardShortcutExample,
+  inputGroupLoadingExample,
+  inputGroupDisabledAndReadOnlyExample,
+  inputGroupValidationExample,
+  inputGroupClearableExample,
+  inputGroupPasswordVisibilityExample,
+  inputGroupCopyToClipboardExample,
+  inputGroupCharacterCounterExample,
+  inputGroupAiPromptExample,
+  inputGroupCustomizationExample,
+} from './input-group-examples';
+
+## Playground
+
+<InputGroupPlayground />
+
+## Examples
+
+### Basic
+
+Wrap one [Input](/components/input), [Textarea](/components/textarea) or [NativeSelect](/components/native-select) dropdown in InputGroup. Use InputGroupAddon for icons, text or actions and [Field](/components/field) to associate the label with the control.
+
+<Example demo={inputGroupBasicExample} />
+
+### Variants
+
+Set `variant` on the control to style the entire group.
+
+<Example demo={inputGroupVariantsExample} />
+
+### Sizes
+
+Set `size` on the control. The group grows to fit larger addons.
+
+<Example demo={inputGroupSizesExample} />
+
+### Alignment
+
+Use `align` to position addons. Inline addons follow the text direction and align with the first line of a textarea by default. Override the vertical alignment with `self-center` or `self-end`.
+
+<Example demo={inputGroupAlignmentExample} />
+
+### Icons
+
+Place one or more [icons](/foundations/icons) in the same addon.
+
+<Example demo={inputGroupIconsExample} />
+
+### Text
+
+Add a fixed prefix, suffix or unit. Only the input value is submitted.
+
+<Example demo={inputGroupTextExample} />
+
+### Badge
+
+Show the article status in a [Badge](/components/badge) and connect it to the input with `aria-describedby`.
+
+<Example demo={inputGroupBadgeExample} />
+
+### Keyboard shortcut
+
+Use [Kbd](/components/kbd) to show the native search shortcut in browsers that support clearing with Escape.
+
+<Example demo={inputGroupKeyboardShortcutExample} />
+
+### Loading
+
+Type a page title to simulate a lookup. The input stays editable while the [Spinner](/components/spinner) is visible.
+
+<Example demo={inputGroupLoadingExample} />
+
+### Disabled and read-only
+
+Disable the control and its actions separately. A read-only input still allows text selection.
+
+<Example demo={inputGroupDisabledAndReadOnlyExample} />
+
+### Validation
+
+Set `status` on Field to `error` or `success` to show the result in a [FieldMessage](/components/field). The frame also responds to `aria-invalid` on the control.
+
+<Example demo={inputGroupValidationExample} />
+
+### Clearable
+
+Show a clear button when the control has a value and return focus to the control after clearing.
+
+<Example demo={inputGroupClearableExample} />
+
+### Password visibility
+
+Use an icon button to switch between `password` and `text`.
+
+<Example demo={inputGroupPasswordVisibilityExample} />
+
+### Copy to clipboard
+
+Copy a read-only link and announce the result. The link stays selectable if copying fails.
+
+<Example demo={inputGroupCopyToClipboardExample} />
+
+### Character counter
+
+Use `align="block-end"` to show a counter below the textarea. Set `maxlength` to enforce the limit.
+
+<Example demo={inputGroupCharacterCounterExample} />
+
+### AI prompt
+
+Combine article context, attachments and actions around an autosizing textarea. Limit its height to keep long prompts scrollable. This demo simulates sending without reading or uploading files.
+
+<Example demo={inputGroupAiPromptExample} />
+
+### Customization
+
+Use a background and a logical border to separate a prefix or suffix from the input in either text direction.
+
+<Example demo={inputGroupCustomizationExample} />
+
+## API Reference
+
+### InputGroup
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="inputgroup" tabindex="0">
+
+| Prop       | Type               | Default | Description                                                                                                                                             |
+| ---------- | ------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `children` | `JSX.Element`      | —       | One Input, Textarea or single-select NativeSelect dropdown and its addons as direct children, in any order. Set size, variant and state on the control. |
+| `...props` | Native `div` props | —       | Forwards attributes, events, class, style and ref to the frame. Call `event.preventDefault()` in `onClick` to skip automatic focus.                     |
+
+</div>
+
+**NativeSelect spacing**
+
+Use a single-selection dropdown without `multiple` or `rows`. Each inline addon reserves space for one icon, spinner or icon-only button.
+
+- For icon-only buttons, use `size="icon-sm"` for small and default selects or `size="icon"` for large selects.
+- Match the spinner size to the select.
+- For wider addons, set `--fern-input-group-inline-start` or `--fern-input-group-inline-end` on InputGroup to the addon's total width, including padding and gap.
+
+### InputGroupAddon
+
+<div class="fern-docs-api-table" role="region" aria-labelledby="inputgroupaddon" tabindex="0">
+
+| Prop       | Type                                                                                  | Default          | Description                                                     |
+| ---------- | ------------------------------------------------------------------------------------- | ---------------- | --------------------------------------------------------------- |
+| `align`    | `"inline-start"`<br />`\| "inline-end"`<br />`\| "block-start"`<br />`\| "block-end"` | `"inline-start"` | Places the addon relative to the control.                       |
+| `children` | `JSX.Element`                                                                         | —                | Group all content for one position in a single addon.           |
+| `...props` | Native `div` props                                                                    | —                | Forwards attributes, events, class, style and ref to the addon. |
+
+</div>
+
+## Accessibility
+
+- Place a visible [Label](/components/label) outside InputGroup and associate it with the control.
+- Give icon-only buttons accessible names. Use `type="submit"` only for actions that submit the form.
+- Include essential details such as units or search scope in the label or description.
+- Clicking static content or empty space focuses the control. Buttons and links keep their own behavior.
+- Tab follows DOM order, even when `align` changes the visual order. Arrange interactive elements in the order users should reach them.

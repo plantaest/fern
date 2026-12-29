@@ -1,6 +1,6 @@
-import { render } from '@solidjs/web';
+import { hydrate, render } from '@solidjs/web';
 import { createSignal, flush } from 'solid-js';
-import { expect, it } from 'vitest';
+import { expect, it, onTestFinished, vi } from 'vitest';
 import { Field, FieldDescription, FieldMessage } from '../field/field';
 import { Fieldset } from '../fieldset/fieldset';
 import { Label } from '../label/label';
@@ -483,4 +483,43 @@ it('uses rows for the native listbox size independently of the visual size', () 
   } finally {
     dispose();
   }
+});
+
+it.each([
+  { mode: 'single', props: { value: 0 }, expected: ['0'] },
+  { mode: 'multiple', props: { multiple: true as const, value: ['0', '2'] }, expected: ['0', '2'] },
+  { mode: 'empty multiple', props: { multiple: true as const, value: [] }, expected: [] },
+  { mode: 'uncontrolled', props: {}, expected: ['1'] },
+])('hydrates existing options ($mode)', ({ props, expected }) => {
+  // Solid marks the select and the regions for its button, placeholder and options.
+  vi.stubGlobal('_$HY', { r: {}, completed: new WeakSet(), events: [] });
+  const host = document.body.appendChild(document.createElement('div'));
+  onTestFinished(() => {
+    host.remove();
+    vi.unstubAllGlobals();
+  });
+
+  host.innerHTML =
+    '<select _hk="1" size="3"><!--$--><!--/--><!--$--><!--/--><!--$-->' +
+    '<option value="0">Article</option><option value="1">Talk</option>' +
+    '<option value="2">User</option><!--/--></select>';
+  const select = host.querySelector('select')!;
+  select.multiple = props.multiple ?? false;
+  select.value = '1';
+  const options = Array.from(select.options);
+  expect(select.value).toBe('1');
+
+  const dispose = hydrate(
+    () => (
+      <NativeSelect rows={3} {...props}>
+        {options}
+      </NativeSelect>
+    ),
+    host,
+  );
+  onTestFinished(dispose);
+  flush();
+
+  expect(host.querySelector('select')).toBe(select);
+  expect(Array.from(select.selectedOptions, (option) => option.value)).toEqual(expected);
 });

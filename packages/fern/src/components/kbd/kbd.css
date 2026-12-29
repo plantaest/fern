@@ -20,7 +20,7 @@
 
 .fern-kbd-variant--soft {
   color: var(--fern-color-subtle);
-  background-color: color-mix(in oklab, currentColor 10%, transparent);
+  background-color: color-mix(in oklab, currentColor 20%, transparent);
   border: 0;
   border-block-end: 1.5px solid color-mix(in oklab, currentColor 20%, transparent);
 }

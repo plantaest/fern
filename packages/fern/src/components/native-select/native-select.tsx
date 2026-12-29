@@ -1,6 +1,6 @@
 import type { JSX } from '@solidjs/web';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { createMemo, omit } from 'solid-js';
+import { createMemo, isHydrating, omit } from 'solid-js';
 import { useFieldControl } from '../field/field-control.js';
 
 const nativeSelectVariants = cva('fern-native-select', {
@@ -78,6 +78,7 @@ export function NativeSelect(props: NativeSelectProps) {
   const rest = omit(
     props,
     'multiple',
+    'ref',
     'variant',
     'size',
     'rows',
@@ -92,11 +93,29 @@ export function NativeSelect(props: NativeSelectProps) {
     'aria-describedby',
   );
 
+  // Solid skips value writes on hydration when the select already contains options.
+  function syncInitialValue(select: HTMLSelectElement) {
+    if (!isHydrating()) {
+      return;
+    }
+
+    const value = props.value;
+    if (Array.isArray(value)) {
+      const selected = new Set(value);
+      for (const option of select.options) {
+        option.selected = selected.has(option.value);
+      }
+    } else if (value !== undefined && select.value !== String(value)) {
+      select.value = String(value);
+    }
+  }
+
   return (
     <select
       multiple={props.multiple}
       size={props.multiple || rows() > 1 ? rows() : undefined}
       {...rest}
+      ref={[syncInitialValue, props.ref]}
       id={field.id()}
       disabled={field.disabled()}
       aria-describedby={field.ariaDescribedBy()}

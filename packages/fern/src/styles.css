@@ -16,6 +16,7 @@
 @import "./components/field/field.css" layer(components);
 @import "./components/fieldset/fieldset.css" layer(components);
 @import "./components/input/input-base.css" layer(components);
+@import "./components/input-group/input-group.css" layer(components);
 @import "./components/kbd/kbd.css" layer(components);
 @import "./components/label/label.css" layer(components);
 @import "./components/message/message.css" layer(components);

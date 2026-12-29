@@ -1,0 +1,200 @@
+.fern-input-group {
+  --fern-input-group-gap: calc(var(--fern-spacing) * 2);
+  --fern-input-group-inline-start: var(--fern-input-padding-inline);
+  --fern-input-group-inline-end: 0px;
+  --fern-input-group-button-size: 1.5rem;
+  --fern-input-group-icon-size: 1rem;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top top top"
+    "start control end"
+    "bottom bottom bottom";
+  align-items: center;
+  padding: 0;
+
+  &:has(> :is(.fern-input-size--sm, .fern-textarea-size--sm, .fern-native-select-size--sm)) {
+    --fern-input-group-icon-size: 0.875rem;
+  }
+
+  &:has(> :is(.fern-input-size--lg, .fern-textarea-size--lg, .fern-native-select-size--lg)) {
+    --fern-input-group-button-size: 2rem;
+    --fern-input-group-icon-size: 1.25rem;
+  }
+
+  /* The frame paints the border. Overlap its two pixels to preserve native rows and resize. */
+  & > :is(.fern-input, .fern-textarea) {
+    grid-area: control;
+    inline-size: 100%;
+    margin-block: -1px;
+    border-inline: 0;
+    border-block-color: transparent;
+    background: transparent;
+    outline: none;
+  }
+
+  /* Keep the entire dropdown clickable, including the chevron after the end addon. */
+  & > .fern-native-select:not([multiple], [size]) {
+    grid-area: control / start / control / end;
+    justify-self: stretch;
+    margin: -1px;
+    max-inline-size: none;
+    border-color: transparent;
+    background-color: transparent;
+    outline: none;
+    padding-inline-start: var(--fern-input-group-inline-start);
+  }
+
+  &:has(> .fern-input-group-addon-align--inline-start) > :is(.fern-input, .fern-textarea) {
+    padding-inline-start: var(--fern-input-group-gap);
+  }
+
+  &:has(> .fern-input-group-addon-align--inline-end) > :is(.fern-input, .fern-textarea) {
+    padding-inline-end: var(--fern-input-group-gap);
+  }
+
+  &:has(> :is(.fern-input, .fern-textarea, .fern-native-select)[aria-invalid="true"]) {
+    --fern-input-group-addon-color: var(--fern-color-error);
+  }
+
+  &:has(> :is(.fern-input, .fern-textarea, .fern-native-select:not([multiple], [size])):disabled) {
+    --fern-input-group-addon-color: var(--fern-color-disabled);
+  }
+}
+
+.fern-input-group-addon {
+  display: flex;
+  align-items: center;
+  gap: var(--fern-input-group-gap);
+  min-inline-size: 0;
+  line-height: var(--fern-line-height-small);
+  color: var(--fern-input-group-addon-color, var(--fern-color-subtle));
+
+  & > .fern-icon {
+    width: var(--fern-input-group-icon-size);
+    height: var(--fern-input-group-icon-size);
+  }
+
+  & > .fern-button:focus-visible {
+    outline-offset: 0;
+  }
+
+  &:has(> :is(button, .fern-button)) {
+    --fern-input-group-addon-inset: calc(var(--fern-spacing) - 1px);
+    padding-block: var(--fern-input-group-addon-inset);
+  }
+}
+
+.fern-input-group-addon:not(.fern-input-group-addon-align--inline-end) {
+  padding-inline-start: var(--fern-input-padding-inline);
+
+  &:where(:has(> :is(button, .fern-button):first-child)) {
+    padding-inline-start: var(--fern-input-group-addon-inset);
+  }
+}
+
+.fern-input-group-addon:not(.fern-input-group-addon-align--inline-start) {
+  padding-inline-end: var(--fern-input-padding-inline);
+
+  &:where(:has(> :is(button, .fern-button):last-child)) {
+    padding-inline-end: var(--fern-input-group-addon-inset);
+  }
+}
+
+.fern-input-group-addon-align--inline-start {
+  grid-area: start;
+}
+
+.fern-input-group-addon-align--inline-end {
+  grid-area: end;
+}
+
+.fern-input-group-addon-align--block-start {
+  grid-area: top;
+  flex-wrap: wrap;
+  padding-block: calc(var(--fern-spacing) * 2) var(--fern-spacing);
+}
+
+.fern-input-group-addon-align--block-end {
+  grid-area: bottom;
+  flex-wrap: wrap;
+  padding-block: var(--fern-spacing) calc(var(--fern-spacing) * 2);
+}
+
+.fern-input-group:has(> .fern-textarea) {
+  & > .fern-input-group-addon {
+    --fern-input-group-addon-inset: var(--fern-textarea-padding);
+  }
+
+  & > .fern-input-group-addon-align--block-start {
+    padding-block: var(--fern-textarea-padding) 0;
+  }
+
+  & > .fern-input-group-addon-align--block-end {
+    padding-block: 0 var(--fern-textarea-padding);
+  }
+
+  /* Keep inline addons at the first line as the textarea grows. */
+  & > :is(.fern-input-group-addon-align--inline-start, .fern-input-group-addon-align--inline-end) {
+    align-self: start;
+    line-height: inherit;
+    min-block-size: calc(1lh + 2 * var(--fern-textarea-padding));
+  }
+}
+
+.fern-input-group:has(> .fern-native-select:not([multiple], [size])) {
+  /* Reserve one icon or icon button plus the gap before the native chevron. */
+  &:has(> .fern-input-group-addon-align--inline-start) {
+    --fern-input-group-inline-start: calc(
+      var(--fern-input-padding-inline) +
+      var(--fern-input-group-icon-size) +
+      var(--fern-input-group-gap)
+    );
+  }
+
+  &:has(> .fern-input-group-addon-align--inline-end) {
+    --fern-input-group-inline-end: calc(
+      var(--fern-input-group-icon-size) +
+      var(--fern-input-group-gap)
+    );
+  }
+
+  &:has(> .fern-input-group-addon-align--inline-start > :is(button, .fern-button)) {
+    --fern-input-group-inline-start: calc(
+      var(--fern-input-group-button-size) +
+      var(--fern-spacing) +
+      var(--fern-input-group-gap)
+    );
+  }
+
+  &:has(> .fern-input-group-addon-align--inline-end > :is(button, .fern-button)) {
+    --fern-input-group-inline-end: calc(
+      var(--fern-input-group-button-size) +
+      var(--fern-input-group-gap)
+    );
+  }
+
+  & > .fern-input-group-addon-align--inline-start,
+  & > .fern-input-group-addon-align--inline-end {
+    z-index: 1;
+  }
+
+  & > .fern-input-group-addon-align--inline-start {
+    padding-inline-end: var(--fern-input-group-gap);
+  }
+
+  & > .fern-input-group-addon-align--inline-end {
+    margin-inline-end: calc(
+      var(--fern-input-padding-inline) +
+      var(--fern-native-select-chevron-space)
+    );
+    padding-inline: var(--fern-input-group-gap) 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .fern-input-group > :is(.fern-input, .fern-textarea) {
+    border-color: Canvas;
+  }
+}

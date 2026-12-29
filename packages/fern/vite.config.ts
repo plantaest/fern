@@ -2,7 +2,7 @@ import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  plugins: [solid()],
+  plugins: [solid({ solid: { hydratable: process.env.VITEST === 'true' } })],
   build: {
     emptyOutDir: false,
     lib: {
@@ -21,6 +21,7 @@ export default defineConfig({
         fieldset: 'src/components/fieldset/fieldset.tsx',
         icon: 'src/components/icon/icon.tsx',
         input: 'src/components/input/input.tsx',
+        'input-group': 'src/components/input-group/input-group.tsx',
         kbd: 'src/components/kbd/kbd.tsx',
         label: 'src/components/label/label.tsx',
         message: 'src/components/message/message.tsx',

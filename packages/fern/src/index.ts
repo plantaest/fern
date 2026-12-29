@@ -108,6 +108,13 @@ export { Icon } from './components/icon/icon.jsx';
 export type { InputProps, InputSize, InputVariant } from './components/input/input.jsx';
 export { Input } from './components/input/input.jsx';
 
+export type {
+  InputGroupAddonAlign,
+  InputGroupAddonProps,
+  InputGroupProps,
+} from './components/input-group/input-group.jsx';
+export { InputGroup, InputGroupAddon } from './components/input-group/input-group.jsx';
+
 export type { KbdProps, KbdSize, KbdVariant } from './components/kbd/kbd.jsx';
 export { Kbd } from './components/kbd/kbd.jsx';
 

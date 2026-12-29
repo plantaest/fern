@@ -27,6 +27,7 @@ const styles = (
       'src/components/field/field.css',
       'src/components/fieldset/fieldset.css',
       'src/components/input/input-base.css',
+      'src/components/input-group/input-group.css',
       'src/components/kbd/kbd.css',
       'src/components/label/label.css',
       'src/components/message/message.css',

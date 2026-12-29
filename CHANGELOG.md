@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- A reusable Solid package with AspectRatio, Avatar, Badge, Button, ButtonGroup, Card, Checkbox, CheckboxGroup, Collapsible, Field, Fieldset, Input, Kbd, Label, Message, NativeSelect, Pagination, Progress, Radio, RadioGroup, Separator, Skeleton, Spinner, Switch, Tabs, Textarea, Toast, ToggleButton, ToggleButtonGroup, decorative Codex Icons, public types, and compiled CSS.
+- A reusable Solid package with AspectRatio, Avatar, Badge, Button, ButtonGroup, Card, Checkbox, CheckboxGroup, Collapsible, Field, Fieldset, Input, InputGroup, Kbd, Label, Message, NativeSelect, Pagination, Progress, Radio, RadioGroup, Separator, Skeleton, Spinner, Switch, Tabs, Textarea, Toast, ToggleButton, ToggleButtonGroup, decorative Codex Icons, public types, and compiled CSS.
 - Light and Dark themes preserving Codex 2.9.0 colors and semantic roles, scoped to `.fern`. Independent typography tokens, shared spacing, radius, and transition tokens, document styles with visited link states and adjustable block spacing through `.fern-prose`, color data, and an optional Tailwind 4 adapter.
 - The Tailwind adapter provides utilities for the Codex palette and semantic color roles.
 - Avatar with image fallbacks, presence indicators, overlapping groups, and polymorphic rendering.
@@ -14,6 +14,7 @@
 - Collapsible disclosures that preserve content and form values when closed.
 - Field with linked labels, descriptions, and validation messages.
 - Fieldset with a shared legend and native disabled behavior for related form controls.
+- InputGroup with inline and block addons for Input, Textarea and single-select NativeSelect dropdowns.
 - Input with outline, soft, and ghost variants, three sizes, and native text, number, date, and time fields.
 - Label with composable LabelRequired and LabelOptional indicators and disabled styling.
 - Message with five block variants, four feedback types, an inline layout, optional titles and custom icons, and an app-controlled close button.
