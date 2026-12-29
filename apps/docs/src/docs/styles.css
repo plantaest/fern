@@ -17,6 +17,12 @@
     }
   }
 
+  /* Match the dark Fern surface during overscroll. */
+  html:has(.fern-docs[data-theme="dark"]) {
+    background-color: #101418;
+    color-scheme: dark;
+  }
+
   html:has(#mobile-navigation[open]) {
     overflow: hidden;
   }
